@@ -17,7 +17,7 @@ jobs:
 
       - uses: actions/setup-python@v2
         with:
-          python-version: 3.10
+          python-version: 3.10.15
 
       - name: setup env variables
         run: echo "DATABASE_URI=${{ secrets.STAGING_DATABASE_URI }}" >> $GITHUB_ENV
