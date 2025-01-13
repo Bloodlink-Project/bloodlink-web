@@ -5,6 +5,7 @@ load_dotenv(dotenv_path=dotenv_path)
 
 from bloodlink_api.persistance.database import Base
 from bloodlink_api.persistance.models.donation import *
+from bloodlink_api.persistance.models.token import Token
 
 from logging.config import fileConfig
 
