@@ -5,7 +5,7 @@ on:
     inputs:
       environment:
         type: choice
-        description: Select environment
+        description: 'Select environment'
         options:
           - Staging
           - Production
