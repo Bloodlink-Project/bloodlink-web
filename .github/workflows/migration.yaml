@@ -1,3 +1,5 @@
+name: Migrations
+
 on:
   workflow_dispatch:
     inputs:
