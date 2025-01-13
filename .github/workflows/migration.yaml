@@ -21,11 +21,11 @@ jobs:
 
       - name: setup env variables
         run: echo "DATABASE_URI=${{ secrets.STAGING_DATABASE_URI }}" >> $GITHUB_ENV
-        if: ${{ github.event.inputs.environment }} == 'Staging'
+        if: ${{ github.event.inputs.environment == 'Staging' }}
 
       - name: setup env variables
         run: echo "DATABASE_URI=${{ secrets.PRODUCTION_DATABASE_URI }}" >> $GITHUB_ENV
-        if: ${{ github.event.inputs.environment }} == 'Production'
+        if: ${{ github.event.inputs.environment == 'Production' }}
 
       - name: cache poetry install
         uses: actions/cache@v2
@@ -53,6 +53,5 @@ jobs:
       - run: poetry install --no-interaction
         working-directory: ./bloodlink-api
 
-      - run: |
-          alembic upgrade head
+      - run: alembic upgrade head
         working-directory: ./bloodlink-api
