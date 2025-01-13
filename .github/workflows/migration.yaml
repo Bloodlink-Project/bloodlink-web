@@ -8,8 +8,6 @@ on:
         options:
           - Staging
           - Production
-      message:
-        required: true
 
 jobs:
   migration:
