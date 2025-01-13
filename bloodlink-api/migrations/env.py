@@ -1,3 +1,8 @@
+from dotenv import load_dotenv, find_dotenv
+
+dotenv_path = find_dotenv()
+load_dotenv(dotenv_path=dotenv_path)
+
 from bloodlink_api.persistance.database import Base
 from bloodlink_api.persistance.models.donation import *
 
