@@ -4,7 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        type: Select environment
+        type: choice
+        description: Select environment
         options:
           - Staging
           - Production
