@@ -46,13 +46,13 @@ jobs:
           path: .venv
           key: pydeps-${{ hashFiles('**/poetry.lock') }}
 
-      - run: |
-          cd bloodlink-api
-
       - run: poetry install --no-interaction --no-root
+        working-directory: ./bloodlink-api
         if: steps.cache-deps.outputs.cache-hit != 'true'
 
       - run: poetry install --no-interaction
+        working-directory: ./bloodlink-api
 
       - run: |
           alembic upgrade head
+        working-directory: ./bloodlink-api
