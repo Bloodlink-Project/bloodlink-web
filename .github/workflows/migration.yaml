@@ -54,5 +54,7 @@ jobs:
       - run: poetry install --no-interaction
         working-directory: ./bloodlink-api
 
-      - run: alembic upgrade head
+      - run: |
+          poetry shell
+          alembic upgrade head
         working-directory: ./bloodlink-api
