@@ -1,3 +1,5 @@
+# Setup
+
 ## Install dependencies
 
 `poetry install`
@@ -8,8 +10,18 @@
 
 ## Run the project
 
-`uvicorn main:app --reload`
+`uvicorn bloodlink_api.server:app --reload`
 
 ## Swagger Docs
 
 `localhost:8000/docs`
+
+# Migrations
+
+### Create Migration
+
+`alembic revision --autogenerate -m "<migration message>"`
+
+### Apply Migrations
+
+`alembic upgrade head`
