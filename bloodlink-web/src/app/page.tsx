@@ -1,101 +1,142 @@
+'use client'
 import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import React from 'react'
+import CircleCard from "../../components/ui/CircleCard";
+import CTACard from "../../components/ui/CTACard";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faBars, faTimes } from "@fortawesome/free-solid-svg-icons";
+import HowItWorks from "../../components/ui/how";
 
-export default function Home() {
+const Home = () => {
+  const [showMenu, setShowMenu] = useState(false);
+  const handleClick = () => {
+    setShowMenu(!showMenu);
+  }
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div>
+      <div className="relative bg-gradient-to-br from-[#FFCBD7] to-[#BFC2FF] h-screen m-2 rounded-lg">
+        
+        {/* Web nav */}
+        <nav className="flex justify-between items-center py-4 px-10">
+          <div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            <h1 className="font-semibold">Bloodlink</h1>
+          </div>
+
+          <div className=" hidden md:block">
+            <ul className="flex justify-between items-center gap-10">
+              <li className="bg-white px-4 py-1 rounded-2xl">
+                <Link href={'/'}>Home</Link>
+              </li>
+              <li>
+                <Link href={'/'}>About</Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-button text-white py-1 px-3 rounded-2xl hidden md:block">
+            <Link href={'/'}>Sign Up</Link>
+          </div>
+
+        </nav>
+
+        {/* Mobile nav */}
+        <div onClick={handleClick} className="sm:hidden absolute right-8 z-10 top-4">
+        {showMenu ? (
+          <FontAwesomeIcon icon={faTimes} />
+        ) : (
+            <FontAwesomeIcon icon={faBars} />
+
+        )}
+      </div>
+
+      {/* Mobile Menu */}
+      <ul
+        className={
+          showMenu
+            ? "absolute top-0 left-0 w-full h-screen bg-[#cfdbed] bg-opacity-95 backdrop-blur flex flex-col justify-center items-center"
+            : "hidden"
+        }
+      >
+        <li className="py-6 text-4xl">Home</li>
+        <li className="py-6 text-4xl">About</li>
+        <li className="py-6 text-4xl">Sign Up</li>
+        </ul>
+        
+        <Image src='/Heroimage2.png' alt="Picture of blood donation" width={450} height={400} className="absolute -bottom-1 md:-top-1 right-0 w-64 md:w-[463px]" />
+        <div className="ml-10 mt-28">
+
+          <h1 className="text-3xl md:text-6xl w-full font-semibold">Saving Lives</h1>
+          <h1 className="text-3xl md:text-6xl w-full font-semibold pt-8">Through Bloodlink</h1>
+          <p className="w-full md:w-[500px] text-xl font-light pt-5 leading-10 px-3">Empowering donors to save lives and hospitals to ensure blood availability during emergencies</p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        <div className="flex items-end gap-10">
+          <button className="bg-white py-2 px-5 rounded-xl mt-10 ml-10 shadow-md">Donate</button>
+          <div className="flex items-center gap-2 py-2">
+
+            <Image src='/invicon.png' alt="this is an icon" width={20} height={20} /> 
+            <p>Manage Inventory</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="relative ">
+        <h1 className="font-bold text-center mx-auto text-4xl md:text-5xl my-20">Why chooose us?</h1>
+        <div>
+
+            <div className="flex justify-between mx-10">
+
+              <CircleCard icon="/reminder.png" title="Reminder" description="Find your next donation date with ease." />
+              <CircleCard icon="/prediction.png" title="Prediction" description="Access predictive analytics to manage blood inventory."/>
+            </div>
+          
+            <div className="flex justify-between items-start md:mx-32 mt-10 mx-10">
+          
+              <CircleCard icon="/tracking.png" title="Tracking" description="Track where your blood saves lives."/>
+              <CircleCard icon="/reminder.png" title="Real-time Requests" description="Make real-time emergency donor requests."/>
+            </div>
+          
+            <div className="flex items-center justify-center gap-10 mt-10">
+              <CircleCard icon="/location.png" title="Location" description="stay informed about donation drives near you."/>
+              <CircleCard icon="/manage.png" title="Management" description="View and manage blood supply effectively."/>
+          </div>
+        </div>
+          <Image src='/blooddrop.png' alt="Picture of a blood drop" width={400} height={400} className="absolute top-32 left-[450px] hidden md:block" />
+      </div>
+
+      <div className="flex flex-col md:flex-row items-center justify-center my-20 gap-10">
+        <CTACard title="Donate now" description="Join BloodLink Today – Start Saving Lives!" button="Donate" image="/heart.png" link="/"/>
+        <CTACard title="Partner with us" description="Partner with BloodLink for Reliable Blood Supply Management." button="Register" image="/globe.png" link="/"/>
+      </div>
+
+      <div className="bg-[#791818] w-full md:w-1/2 text-white p-10 my-44 relative">
+        <h1 className="font-bold text-4xl">Download the app</h1>
+        <div className="flex items-center gap-14 mb-80">
+          <div className="flex items-center gap-3 mt-10">
+            <Image src='/appstore.png' alt="this is an icon" width={70} height={70} />
+            <div>
+              <p>DOWNLOAD ON THE</p>
+              <h1 className="font-bold text-2xl">App Store</h1>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 mt-10">
+            <Image src='/playStore.png' alt="this is an icon" width={70} height={70} />
+            <div>
+              <p>GET IT ON</p>
+              <h1 className="font-bold text-2xl">Google Play</h1>
+            </div>
+          </div>
+        </div>
+
+        <Image src='/Device 13PM.png' alt="Picture of a phone" width={400} height={400} className="bottom-0 left-0 absolute"/>
+
+      </div>
     </div>
-  );
+  )
 }
+
+export default Home
