@@ -1,9 +1,13 @@
-name: Tests
+name: Backend Tests
 
 on:
   push:
     branches: [main]
+    paths:
+      - 'bloodlink-api/**'
   pull_request:
+    paths:
+      - 'bloodlink-api/**'
 
 jobs:
   test:
