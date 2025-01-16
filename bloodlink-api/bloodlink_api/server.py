@@ -1,12 +1,16 @@
 """Bloodlink API server module."""
 
-from fastapi import FastAPI
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 
-load_dotenv()
+dotenv_path = find_dotenv()
+load_dotenv(dotenv_path=dotenv_path)
+
+from fastapi import FastAPI
+from bloodlink_api.auth.routers.auth_router import auth_router
 
 app = FastAPI()
 
+app.include_router(auth_router)
 
 @app.get("/")
 async def health():
