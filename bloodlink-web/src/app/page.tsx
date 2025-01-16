@@ -7,7 +7,7 @@ import CircleCard from "../../components/ui/CircleCard";
 import CTACard from "../../components/ui/CTACard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faTimes } from "@fortawesome/free-solid-svg-icons";
-import HowItWorks from "../../components/ui/how";
+import Footer from "../../components/shared/Footer";
 
 const Home = () => {
   const [showMenu, setShowMenu] = useState(false);
@@ -20,7 +20,7 @@ const Home = () => {
       <div className="relative bg-gradient-to-br from-[#FFCBD7] to-[#BFC2FF] h-screen m-2 rounded-lg">
         
         {/* Web nav */}
-        <nav className="flex justify-between items-center py-4 px-10">
+        <nav className="flex justify-between items-center py-4 px-10 z-20">
           <div>
 
             <h1 className="font-semibold">Bloodlink</h1>
@@ -32,14 +32,16 @@ const Home = () => {
                 <Link href={'/'}>Home</Link>
               </li>
               <li>
-                <Link href={'/'}>About</Link>
+                <Link href={'/signup'}>About</Link>
               </li>
             </ul>
           </div>
 
-          <div className="bg-button text-white py-1 px-3 rounded-2xl hidden md:block">
-            <Link href={'/'}>Sign Up</Link>
+            <Link href={'/'}>
+          <div className="bg-button text-white py-1 px-3 rounded-2xl hidden md:block z-20">
+              Sign Up
           </div>
+          </Link>
 
         </nav>
 
@@ -66,7 +68,7 @@ const Home = () => {
         <li className="py-6 text-4xl">Sign Up</li>
         </ul>
         
-        <Image src='/Heroimage2.png' alt="Picture of blood donation" width={450} height={400} className="absolute -bottom-1 md:-top-1 right-0 w-64 md:w-[463px]" />
+        <Image src='/Heroimage2.png' alt="Picture of blood donation" width={450} height={400} className="absolute -bottom-1 md:-top-1 right-0 w-64 md:w-[463px] z-0" />
         <div className="ml-10 mt-28">
 
           <h1 className="text-3xl md:text-6xl w-full font-semibold">Saving Lives</h1>
@@ -135,6 +137,8 @@ const Home = () => {
         <Image src='/Device 13PM.png' alt="Picture of a phone" width={400} height={400} className="bottom-0 left-0 absolute"/>
 
       </div>
+      <Footer />
+
     </div>
   )
 }
