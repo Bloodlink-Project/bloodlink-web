@@ -14,7 +14,11 @@ export default {
         button: "#DD2804",
         
       },
+      fontFamily:{
+        poppins: ['Poppins', 'sans-serif']
+      }
     },
+
   },
   plugins: [],
 } satisfies Config;
