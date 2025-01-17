@@ -6,6 +6,7 @@ from sqlalchemy.future import select
 from typing import List, Optional
 from sqlalchemy.future import select
 from sqlalchemy.sql import func
+from sqlalchemy.orm import joinedload
 from typing import Dict
 
 
@@ -69,28 +70,53 @@ class DonationService:
         :param limit: Number of records to fetch for pagination.
         :return: A dictionary containing donations and pagination metadata.
         """
-        try:
-            # Query to count the total number of donations
-            count_stmt = select(func.count(Donation.id))
-            total_count_result = await self.db.execute(count_stmt)
-            total_count = total_count_result.scalar()
+        # Query to count the total number of donations
+        count_stmt = select(func.count(Donation.id))
+        total_count_result = await self.db.execute(count_stmt)
+        total_count = total_count_result.scalar()
 
-            # Query to retrieve donations with offset and limit
-            stmt = select(Donation).offset(skip).limit(limit)
-            result = await self.db.execute(stmt)
-            donations = result.scalars().all()
+        # Query to retrieve donations with offset and limit
+        stmt = select(Donation).offset(skip).limit(limit)
+        result = await self.db.execute(stmt)
+        donations = result.scalars().all()
 
-            # Pagination metadata
-            pagination = {
-                "total": total_count,
-                "skip": skip,
-                "limit": limit,
-                "has_more": skip + limit < total_count,
+        # Pagination metadata
+        pagination = {
+            "total": total_count,
+            "skip": skip,
+            "limit": limit,
+            "has_more": skip + limit < total_count,
+        }
+
+        return {
+            "donations": donations,
+            "pagination": pagination
             }
+    
 
-            return {"donations": donations, "pagination": pagination}
-        except Exception as e:
-            raise RuntimeError(f"Failed to retrieve donations: {e}")
+    async def get_donations_by_status(self, status: DonationStatus, skip: int = 0, limit: int = 10) -> List[Donation]:
+        """
+        Retrieve donations filtered by status with pagination.
+
+        :param status: The status to filter donations by.
+        :param skip: Number of records to skip for pagination.
+        :param limit: Number of records to fetch for pagination.
+        :return: List of donations with the specified status.
+        """
+        stmt = (
+            select(Donation)
+            .where(Donation.status == status)
+            .options(joinedload(Donation.donor), joinedload(Donation.donation_center))
+            .offset(skip)
+            .limit(limit)
+        )
+        result = await self.db.execute(stmt)
+        donations = result.scalars().all()
+
+        if not donations:
+            raise DonationNotFoundException()
+        return donations
+            
 
         
     async def create_donation(self, donor_id: str, donation_center_id: str, quantity: float) -> Donation:

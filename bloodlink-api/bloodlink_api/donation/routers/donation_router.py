@@ -50,6 +50,25 @@ async def get_all_donations(
         raise e
     
 
+@donation_router.get("/status/{status}")
+async def get_donations_by_status(
+    status: DonationStatus, 
+    skip: int = 0, 
+    limit: int = 10, 
+    db: AsyncSession = Depends(get_db)
+):
+    """
+    Retrieve donations filtered by status.
+    """
+    donation_service = DonationService(db)
+    try:
+        donations = await donation_service.get_donations_by_status(status, skip=skip, limit=limit)
+        return {"message": f"Donations with status {status.name} retrieved successfully", "data": donations}
+    except Exception as e:
+        raise e
+
+    
+
 @donation_router.get("/{donation_id}")
 async def get_donation(donation_id: str, db: AsyncSession = Depends(get_db)):
     """
@@ -99,7 +118,7 @@ async def update_donation_status(
             "data": updated_donation,
         }
     except Exception as e:
-        
+
         raise e
 
 
