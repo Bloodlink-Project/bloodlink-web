@@ -41,3 +41,12 @@ class InvalidUUIDException(HTTPException):
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"The provided donation ID '{donation_id}' is not a valid UUID"
         )
+
+class InvalidStatusTransitionException(HTTPException):
+    def __init__(self, current_status, new_status):
+        self.current_status = current_status
+        self.new_status = new_status
+        super().__init__(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Cannot transition from {current_status.name} to {new_status.name}"
+        )
