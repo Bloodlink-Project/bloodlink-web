@@ -20,6 +20,7 @@ site_build
 venv
 docs.zip
 archive.zip
+poetry.lock
 
 # vim temporary files
 *~
