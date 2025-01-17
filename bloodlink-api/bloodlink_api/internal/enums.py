@@ -1,6 +1,6 @@
 """Enums for the domain layer."""
 
-from enum import Enum
+from enum import Enum, IntEnum
 
 
 class BloodType(Enum):
@@ -16,7 +16,7 @@ class BloodType(Enum):
     O_NEGATIVE = "O-"
 
 
-class DonationStatus(Enum):
+class DonationStatus(IntEnum):
     """Enum for donation process status."""
 
     PENDING = 1
