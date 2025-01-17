@@ -1,6 +1,7 @@
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 from bloodlink_api.auth.jwt_bearer import JWTBearer
+from bloodlink_api.donation.dtos.update_donation_dto import UpdateDonationDto
 from bloodlink_api.persistance.database import get_db
 from bloodlink_api.donation.services.donation_service import DonationService
 from bloodlink_api.donation.dtos.create_donation_dto import CreateDonationDto
@@ -121,6 +122,21 @@ async def update_donation_status(
 
         raise e
 
+@donation_router.put("/{donation_id}")
+async def update_donation(
+    donation_id: str, 
+    payload: UpdateDonationDto, 
+    db: AsyncSession = Depends(get_db)
+):
+    """
+    Update donation details.
+    """
+    donation_service = DonationService(db)
+    try:
+        updated_donation = await donation_service.update_donation(donation_id, payload)
+        return {"message": "Donation updated successfully", "data": updated_donation}
+    except Exception as e:
+        raise e
 
 @donation_router.delete("/{donation_id}")
 async def delete_donation(donation_id: str, db: AsyncSession = Depends(get_db)):

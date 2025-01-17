@@ -10,6 +10,8 @@ from sqlalchemy.orm import joinedload
 from typing import Dict
 
 
+from bloodlink_api.donation.dtos.create_donation_dto import CreateDonationDto
+from bloodlink_api.donation.dtos.update_donation_dto import UpdateDonationDto
 from bloodlink_api.persistance.models.donation import Donation
 from bloodlink_api.persistance.models.user import DonorUser
 from bloodlink_api.persistance.models.donation_center import DonationCenter
@@ -50,6 +52,35 @@ class DonationService:
         if not donation:
             raise DonationNotFoundException()
         
+        return donation
+    
+    # update donation
+    async def update_donation(self, donation_id: str, payload: UpdateDonationDto) -> Donation:
+        donation = await self.get_donation(donation_id)
+        if not donation:
+            raise DonationNotFoundException()
+
+        if (payload.donor_id):
+            donor = await self.db.get(DonorUser, payload.donor_id)
+            if not donor:
+                raise DonorNotFoundException(payload.donor_id)
+            donation.donor = donor
+
+        if (payload.donation_center_id):
+            donation_center = await self.db.get(DonationCenter, payload.donation_center_id)
+            if not donation_center:
+                raise DonationCenterNotFoundException(payload.donation_center_id)
+            donation.donation_center = donation_center
+
+        if (payload.quantity):
+            donation.quantity = payload.quantity
+
+        
+        donation.updated_at = datetime.utcnow()
+
+        await self.db.commit()
+        await self.db.refresh(donation)
+
         return donation
         
     async def get_donations_by_user(self, user_id: str) -> List[Donation]:
