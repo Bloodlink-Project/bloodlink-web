@@ -1,4 +1,5 @@
 from sqlalchemy import Column, String, Boolean, Enum
+from sqlalchemy.orm import relationship
 from ..database import Base, BaseModelMixin
 from ...internal.enums import BloodType
 
@@ -17,6 +18,7 @@ class DonorUser(Base, BaseModelMixin):
     address = Column(String)
     is_verified = Column(Boolean)
 
+    donations = relationship("Donation", back_populates="donor")
 
 class HospitalUser(Base, BaseModelMixin):
     """Hospital table."""

@@ -7,10 +7,12 @@ load_dotenv(dotenv_path=dotenv_path)
 
 from fastapi import FastAPI
 from bloodlink_api.auth.routers.auth_router import auth_router
+from bloodlink_api.donation.routers.donation_router import donation_router
 
 app = FastAPI()
 
 app.include_router(auth_router)
+app.include_router(donation_router)
 
 @app.get("/")
 async def health():
