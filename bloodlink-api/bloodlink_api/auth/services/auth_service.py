@@ -9,12 +9,13 @@ from typing import Union, Any, Optional
 
 from bloodlink_api.persistance import models
 from bloodlink_api.auth.exceptions.auth_exceptions import InvalidCredentialsException, UserAlreadyExistsException
+from bloodlink_api.shared.security.security import pwd_context
 
 from ...persistance.models.user import DonorUser
 from ..dtos.email_registration_dto import EmailRegistrationDto
 
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
 
 class AuthService:
     def __init__(self, db: AsyncSession):
