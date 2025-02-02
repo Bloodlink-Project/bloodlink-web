@@ -8,6 +8,7 @@ interface DashboardButtonProps {
   active?: boolean;
   activeImage: string;
   inactiveImage: string;
+  sideBarOpen?: boolean;
   onClick?: () => void;
 }
 
@@ -17,7 +18,7 @@ const DashboardButton = (props: DashboardButtonProps) => {
       href={`${props.href ? props.href : "#"}`}
       className={`flex items-center p-2 rounded-lg text-sm ${
         props.active
-          ? "text-[#DD2804] font-semibold sm:bg-[#FFE2E5] w-fit sm:w-full"
+          ? `text-[#DD2804] font-semibold ${props.sideBarOpen && "sm:bg-[#FFE2E5]"} w-fit sm:w-full`
           : "text-[#737791] font-thin hover:bg-gray-50"
       }`}
       onClick={props.onClick}
@@ -29,7 +30,7 @@ const DashboardButton = (props: DashboardButtonProps) => {
         height={26}
         className="mr-1 transition duration-75"
       />
-      <span className="ms-3 hidden sm:block">{props.text}</span>
+      <span className={`ms-3 hidden ${props.sideBarOpen &&" sm:block"}`}>{props.text}</span>
     </Link>
   );
 };

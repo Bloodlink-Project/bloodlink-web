@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import DashboardButton from "../Button/DashboardButton";
 import ContactDeveloper from "../ui/ContactDeveloper";
 import Image from "next/image";
+import { Dispatch } from "react";
+import { SetStateAction } from "react";
 
 interface ButtonData {
   text: string;
@@ -63,21 +65,71 @@ const sidebarButtons: ButtonData[] = [
   },
 ];
 
-const Sidebar = () => {
+interface SidebarProps {
+  isSidebarCollapsed: boolean;
+  setIsSidebarCollapse: (value: boolean) => void;
+}
+
+const Sidebar = (props: SidebarProps) => {
   const [activeButton, setActiveButton] = useState<string>("Dashboard");
   return (
     <aside
       id="default-sidebar"
-      className="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-3/4 sm:translate-x-0 bg-white border-r border-white shadow-sm"
+      className={`fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-3/4 ${
+        !props.isSidebarCollapsed && "sm:translate-x-0"
+      } bg-white border-r border-white `}
       aria-label="Sidebar"
     >
       <div className="h-full px-3 py-4 overflow-y-auto ">
-        <ul className="space-y-2 font-medium flex flex-col items-end sm:items-stretch justify-between h-full">
+        <ul
+          className={`space-y-2 font-medium flex flex-col items-end ${
+            !props.isSidebarCollapsed && "sm:items-stretch"
+          } justify-between h-full`}
+        >
           <div>
-            <h1 className="flex text-2xl font-medium mb-7 items-end">
-              {/* <Image src={""} alt="Logo" width={36} height={36}/> */}
-              <span className="hidden sm:block">BloodLink</span>
+            {/* <span className="flex justify-between items-center"> */}
+            <h1 className="flex justify-between items-center text-2xl font-medium mb-7 ">
+              <span
+                className={`items-center hidden ${
+                  !props.isSidebarCollapsed && "sm:flex"
+                }`}
+              >
+                <Image
+                  src={"/Logo.svg"}
+                  alt="Logo"
+                  width={36}
+                  height={36}
+                  className=" self-end"
+                />
+                <span
+                  className={`hidden ${!props.isSidebarCollapsed && "sm:block"}`}
+                >
+                  BloodLink
+                </span>
+              </span>
+
+              {!props.isSidebarCollapsed ? (
+                <Image
+                  src={"/left-arrow.png"}
+                  alt="close sidebar icon"
+                  width={24}
+                  height={24}
+                  onClick={() => props.setIsSidebarCollapse(true)}
+                  className="hidden sm:block"
+                />
+              ) : (
+                <Image
+                  src={"/right-arrow.png"}
+                  alt="open sidebar icon"
+                  width={24}
+                  height={24}
+                  className="ml-2 hidden sm:block"
+                  onClick={() => props.setIsSidebarCollapse(false)}
+                />
+              )}
             </h1>
+            {/* </span> */}
+
             {sidebarButtons.map(
               ({ text, value, activeImage, inactiveImage }) => (
                 <li key={value}>
@@ -86,13 +138,14 @@ const Sidebar = () => {
                     active={activeButton === value}
                     activeImage={activeImage}
                     inactiveImage={inactiveImage}
+                    sideBarOpen={!props.isSidebarCollapsed}
                     onClick={() => setActiveButton(value)}
                   />
                 </li>
               )
             )}
           </div>
-          <div className="hidden sm:block">
+          <div className={`hidden ${!props.isSidebarCollapsed && "sm:block"}`}>
             <li>
               <ContactDeveloper />
             </li>
