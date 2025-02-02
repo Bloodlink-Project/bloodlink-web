@@ -1,6 +1,6 @@
-import Image from "next/image";
-import Link from "next/link";
-import React from "react";
+import Image from 'next/image';
+import Link from 'next/link';
+import React from 'react';
 
 interface DashboardButtonProps {
   text: string;
@@ -9,27 +9,37 @@ interface DashboardButtonProps {
   activeImage: string;
   inactiveImage: string;
   onClick?: () => void;
+  prefetch?: boolean;
 }
 
-const DashboardButton = (props: DashboardButtonProps) => {
+const DashboardButton = ({
+  text,
+  href,
+  active,
+  activeImage,
+  inactiveImage,
+  onClick,
+  prefetch = true,
+}: DashboardButtonProps) => {
   return (
     <Link
-      href={`${props.href ? props.href : "#"}`}
+      prefetch={prefetch}
+      href={`${href ? href : '#'}`}
       className={`flex items-center p-2 rounded-lg text-sm ${
-        props.active
-          ? "text-[#DD2804] font-semibold sm:bg-[#FFE2E5] w-fit sm:w-full"
-          : "text-[#737791] font-thin hover:bg-gray-50"
+        active
+          ? 'text-[#DD2804] font-semibold sm:bg-[#FFE2E5] w-fit sm:w-full'
+          : 'text-[#737791] font-thin hover:bg-gray-50'
       }`}
-      onClick={props.onClick}
+      onClick={onClick}
     >
       <Image
-        src={props.active ? props.activeImage : props.inactiveImage}
-        alt={`${props.text} icon`}
+        src={active ? activeImage : inactiveImage}
+        alt={`${text} icon`}
         width={26}
         height={26}
         className="mr-1 transition duration-75"
       />
-      <span className="ms-3 hidden sm:block">{props.text}</span>
+      <span className="ms-3 hidden sm:block">{text}</span>
     </Link>
   );
 };

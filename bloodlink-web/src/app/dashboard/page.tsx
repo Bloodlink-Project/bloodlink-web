@@ -1,6 +1,7 @@
-import React from "react";
-import Sidebar from "../../../components/Navigation/Sidebar";
-import Profile from "../profile/page";
+'use client';
+import Profile from '../profile/page';
+import React from 'react';
+import Sidebar from '../../../components/Navigation/Sidebar';
 
 const Dashboard = () => {
   return (
@@ -12,7 +13,9 @@ const Dashboard = () => {
 
       {/* Main Content */}
       <div className="flex-1 bg-[#FAFBFC]">
-        <div><Profile /></div>
+        <div>
+          <Profile />
+        </div>
       </div>
     </div>
   );
