@@ -87,6 +87,7 @@ const Sidebar = () => {
             <li>
               <DashboardButton
                 href="/api/auth/logout"
+                prefetch={false}
                 text="Sign Out"
                 activeImage={'/SignOutActive.png'}
                 inactiveImage={'/SignOutInactive.png'}
