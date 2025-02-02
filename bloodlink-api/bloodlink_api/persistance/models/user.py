@@ -16,6 +16,7 @@ class DonorUser(Base, BaseModelMixin):
     blood_type = Column(Enum(BloodType))
     phone_number = Column(String)
     address = Column(String)
+    date_of_birth = Column(String)
     is_verified = Column(Boolean)
 
     donations = relationship("Donation", back_populates="donor")

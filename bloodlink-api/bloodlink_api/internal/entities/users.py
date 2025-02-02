@@ -17,6 +17,7 @@ class DonorUser:
     blood_type: str
     phone_number: str
     address: str
+    date_of_birth: datetime
     is_verified: bool
     created_at: datetime
     updated_at: datetime

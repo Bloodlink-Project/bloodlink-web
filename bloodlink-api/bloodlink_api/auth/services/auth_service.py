@@ -8,6 +8,12 @@ from datetime import datetime, timedelta
 from typing import Union, Any, Optional
 
 from bloodlink_api.auth.dtos.email_registration_dto import EmailRegistrationDto
+from bloodlink_api.persistance import models
+from bloodlink_api.auth.exceptions.auth_exceptions import (
+    InvalidCredentialsException,
+    UserAlreadyExistsException,
+)
+from bloodlink_api.shared.security.security import pwd_context
 
 from bloodlink_api.persistance import models
 from bloodlink_api.auth.exceptions.auth_exceptions import (
@@ -15,9 +21,6 @@ from bloodlink_api.auth.exceptions.auth_exceptions import (
     UserAlreadyExistsException,
 )
 from bloodlink_api.persistance.models.user import DonorUser
-
-
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 
 class AuthService:
