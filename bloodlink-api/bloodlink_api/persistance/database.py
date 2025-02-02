@@ -1,16 +1,20 @@
-from sqlalchemy import create_engine, DateTime, Column
+import os
+import uuid
+from sqlalchemy import DateTime, Column
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 import sqlalchemy.sql.functions as func
+from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.dialects.postgresql import UUID
-import uuid
-import os
 
 
-SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL")
+# Ensure your database URL uses asyncpg
+print("DATABASE_URL", os.getenv("DATABASE_URL"))
+SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL").replace("postgresql://", "postgresql+asyncpg://")
 
-engine = create_engine(SQLALCHEMY_DATABASE_URL)
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+engine = create_async_engine(SQLALCHEMY_DATABASE_URL, future=True, echo=True) 
+AsyncSessionLocal = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
+
 
 Base = declarative_base()
 
@@ -25,9 +29,9 @@ class BaseModelMixin:
     )
 
 
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
+async def get_db(): 
+    async with AsyncSessionLocal() as session: 
+        try: 
+            yield session 
+        finally: 
+            await session.close()
