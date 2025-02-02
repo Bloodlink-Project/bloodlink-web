@@ -1,67 +1,43 @@
 'use client';
-import React, { ChangeEvent, useState } from 'react';
+
+import React, { useState } from 'react';
 import GradientButton from '../../../../components/Button/GradientButton';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Image from 'next/image';
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
+import { useForm } from 'react-hook-form';
+import { SignupDto, signupSchema } from '@/lib/schemas/auth';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormMessage,
+} from '@/components/ui/form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { signup } from '@/actions/auth';
+import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
 
 const Signup = () => {
-  const [formValues, setFormValues] = useState({
-    email: '',
-    password: '',
-    firstName: '',
-    lastName: '',
-    confirmPassword: '',
-  });
-
-  const [formErrors, setFormErrors] = useState({
-    email: '',
-    password: '',
-    firstName: '',
-    lastName: '',
-    confirmPassword: '',
-  });
-
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const { toast } = useToast();
 
-  const validateEmail = (email: string) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-  };
-
-  const validatePassword = (password: string) => {
-    return password.length > 6;
-  };
-
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-
-    setFormValues({
-      ...formValues,
-      [name]: value,
-    });
-
-    let error = '';
-    if (name === 'email') {
-      error = validateEmail(value) ? '' : 'Email is invalid';
-    }
-    if (name === 'password') {
-      error = validatePassword(value) ? '' : 'Password is too short';
-    }
-    if (name === 'confirmPassword' && formValues.password) {
-      error = value === formValues.password ? '' : 'Passwords do not match';
-    }
-    if (name === 'firstName' || name === 'lastName') {
-      error = value ? '' : 'Field is required';
-    }
-
-    setFormErrors({
-      ...formErrors,
-      [name]: error,
-    });
-  };
+  const form = useForm<SignupDto>({
+    resolver: zodResolver(signupSchema),
+    defaultValues: {
+      first_name: '',
+      last_name: '',
+      email: '',
+      password: '',
+      confirm_password: '',
+    },
+  });
+  const router = useRouter();
 
   const handleVisibility = () => {
     setShowPassword(!showPassword);
@@ -71,42 +47,24 @@ const Signup = () => {
     setShowConfirmPassword(!showConfirmPassword);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    const errors = { ...formErrors };
-
-    if (!formValues.firstName.trim()) {
-      errors.firstName = 'First name is required';
-    }
-    if (!formValues.lastName.trim()) {
-      errors.lastName = 'Last name is required';
-    }
-    if (!formValues.email || !validateEmail(formValues.email)) {
-      errors.email = 'Please enter a valid email';
-    }
-    if (!formValues.password) {
-      errors.password = 'Password is required';
-    }
-    if (formValues.password !== formValues.confirmPassword) {
-      errors.confirmPassword = 'Passwords do not match';
-    }
-    if (!validatePassword(formValues.password)) {
-      errors.password = 'Password is too short';
-    }
-    if (!formValues.confirmPassword) {
-      errors.confirmPassword = 'Please confirm your password';
-    }
-    setFormErrors({ ...errors });
-
-    if (Object.values(errors).every((error) => error === '')) {
-      setFormValues({
-        email: '',
-        password: '',
-        firstName: '',
-        lastName: '',
-        confirmPassword: '',
-      });
+  const onSubmit = async (data: SignupDto) => {
+    try {
+      const response = await signup(data);
+      if (response.status === 200) {
+        router.push('/login');
+        toast({
+          title: 'Account created successfully!',
+          description: 'You can now login to your account.',
+        });
+      } else {
+        toast({
+          title: response.message ? 'Error' : 'Unable to create account.',
+          variant: 'destructive',
+          description: response.message,
+        });
+      }
+    } catch {
+      toast({ title: 'Unable to create account.', variant: 'destructive' });
     }
   };
 
@@ -133,114 +91,145 @@ const Signup = () => {
         />
 
         <h1 className="font-semibold text-3xl mb-8">Create your account</h1>
-        <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
-          <div className="flex items-center justify-between w-full gap-10">
-            <div className="flex flex-col gap-1">
-              <label>First name</label>
-              <input
-                type="text"
-                name="firstName"
-                placeholder="First name"
-                value={formValues.firstName}
-                onChange={handleChange}
-                className="border border-gray-300 w-56 rounded-md pl-3 placeholder:text-black placeholder:text-opacity-30 py-1  focus:outline-none"
-              />
-              {formErrors.firstName && (
-                <p className="text-red-500 text-sm">{formErrors.firstName}</p>
-              )}
+        <Form {...form}>
+          <form
+            onSubmit={form.handleSubmit(onSubmit)}
+            className="flex flex-col gap-3"
+          >
+            <div className="flex items-start justify-between w-full gap-10">
+              <div className="flex flex-col gap-1">
+                <Label>First name</Label>
+                <FormField
+                  control={form.control}
+                  name="first_name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <Input
+                          autoComplete="name"
+                          className="text-sm placeholder:text-md"
+                          placeholder="First Name"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage className="" />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <div className="flex flex-col gap-1">
+                <Label>Last name</Label>
+                <FormField
+                  control={form.control}
+                  name="last_name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <Input
+                          autoComplete="name"
+                          className="text-sm placeholder:text-md"
+                          placeholder="Last Name"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
             </div>
 
             <div className="flex flex-col gap-1">
-              <label>Last name</label>
-              <input
-                type="text"
-                placeholder="Last name"
-                name="lastName"
-                id="lastName"
-                value={formValues.lastName}
-                onChange={handleChange}
-                className="border border-gray-300 w-56 rounded-md pl-3 placeholder:text-black placeholder:text-opacity-30 py-1  focus:outline-none"
+              <Label>Email</Label>
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <Input
+                        autoComplete="email"
+                        className="text-sm placeholder:text-md"
+                        placeholder="Email"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage className="" />
+                  </FormItem>
+                )}
               />
-              {formErrors.lastName && (
-                <p className="text-red-500 text-sm">{formErrors.lastName}</p>
-              )}
             </div>
-          </div>
 
-          <div className="flex flex-col gap-1">
-            <label>Email</label>
-            <input
-              type="email"
-              id="email"
-              placeholder="Email"
-              onChange={handleChange}
-              name="email"
-              value={formValues.email}
-              className="border border-gray-300 w-full rounded-md pl-3 placeholder:text-black placeholder:text-opacity-30 py-1  focus:outline-none"
-            />
-            {formErrors.email && (
-              <p className="text-red-500 text-sm">{formErrors.email}</p>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-1">
-            <label>Password</label>
-            <div className="relative">
-              <input
-                type={showPassword ? 'text' : 'password'}
-                placeholder="Password"
+            <div className="flex flex-col gap-1">
+              <Label>Password</Label>
+              <FormField
+                control={form.control}
                 name="password"
-                value={formValues.password}
-                onChange={handleChange}
-                className="border border-gray-300 w-full rounded-md pl-3 placeholder:text-black placeholder:text-opacity-30 py-1  focus:outline-none"
-              />
-
-              {formErrors.password && (
-                <p className="text-red-500 text-sm">{formErrors.password}</p>
-              )}
-              <FontAwesomeIcon
-                icon={showPassword ? faEyeSlash : faEye}
-                onClick={handleVisibility}
-                className="absolute right-3 top-2 text-gray-400 cursor-pointer"
-              />
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-1">
-            <label>Re-enter password</label>
-            <div className="relative">
-              <input
-                type={showConfirmPassword ? 'text' : 'password'}
-                placeholder="Re-enter password"
-                name="confirmPassword"
-                value={formValues.confirmPassword}
-                onChange={handleChange}
-                className="border border-gray-300 w-full rounded-md pl-3 placeholder:text-black placeholder:text-opacity-30 py-1  focus:outline-none"
-              />
-              {formErrors.confirmPassword && (
-                <p className="text-red-500 text-sm">
-                  {formErrors.confirmPassword}
-                </p>
-              )}
-              <FontAwesomeIcon
-                icon={showConfirmPassword ? faEyeSlash : faEye}
-                onClick={handleReVisibility}
-                className="absolute right-3 top-2 text-gray-400 cursor-pointer"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <div className="relative">
+                        <Input
+                          type={showPassword ? 'text' : 'password'}
+                          autoComplete="name"
+                          className="text-sm placeholder:text-md"
+                          placeholder="Password"
+                          {...field}
+                        />
+                        <FontAwesomeIcon
+                          icon={showPassword ? faEyeSlash : faEye}
+                          onClick={handleVisibility}
+                          className="absolute top-1/2 -translate-y-1/2 right-3 text-gray-400 cursor-pointer"
+                        />
+                      </div>
+                    </FormControl>
+                    <FormMessage className="" />
+                  </FormItem>
+                )}
               />
             </div>
-          </div>
 
-          <GradientButton text="Create account" type="submit" />
+            <div className="flex flex-col gap-1">
+              <Label>Confirm Password</Label>
+              <FormField
+                control={form.control}
+                name="confirm_password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <div className="relative">
+                        <Input
+                          type={showConfirmPassword ? 'text' : 'password'}
+                          autoComplete="name"
+                          className="text-sm placeholder:text-md"
+                          placeholder="Re-enter password"
+                          {...field}
+                        />
+                        <FontAwesomeIcon
+                          icon={showPassword ? faEyeSlash : faEye}
+                          onClick={handleReVisibility}
+                          className="absolute top-1/2 -translate-y-1/2 right-3 text-gray-400 cursor-pointer"
+                        />
+                      </div>
+                    </FormControl>
+                    <FormMessage className="" />
+                  </FormItem>
+                )}
+              />
+            </div>
 
-          <div>
-            <p className="text-center">
-              Already have an account?{' '}
-              <span className="text-[#DD2804]">
-                <Link href="/login">Login</Link>
-              </span>
-            </p>
-          </div>
-        </form>
+            <GradientButton text="Create account" type="submit" />
+
+            <div>
+              <p className="text-center">
+                Already have an account?{' '}
+                <span className="text-[#DD2804]">
+                  <Link href="/login">Login</Link>
+                </span>
+              </p>
+            </div>
+          </form>
+        </Form>
       </div>
     </div>
   );

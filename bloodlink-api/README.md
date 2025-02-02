@@ -10,7 +10,7 @@
 
 ## Run the project
 
-`uvicorn bloodlink_api.server:app --reload`
+`uvicorn bloodlink_api.server:app  --host 127.0.0.1 --port 8000 --reload`
 
 ## Swagger Docs
 
