@@ -1,9 +1,8 @@
-"use client";
+'use client';
 
-import React, { useState } from "react";
-import DashboardButton from "../Button/DashboardButton";
-import ContactDeveloper from "../ui/ContactDeveloper";
-import Image from "next/image";
+import React, { useState } from 'react';
+import DashboardButton from '../Button/DashboardButton';
+import ContactDeveloper from '../ui/ContactDeveloper';
 
 interface ButtonData {
   text: string;
@@ -14,57 +13,51 @@ interface ButtonData {
 
 const sidebarButtons: ButtonData[] = [
   {
-    text: "Dashboard",
-    value: "Dashboard",
-    activeImage: "/DashboardActive.png",
-    inactiveImage: "/DashboardInactive.png",
+    text: 'Dashboard',
+    value: 'Dashboard',
+    activeImage: '/DashboardActive.png',
+    inactiveImage: '/DashboardInactive.png',
   },
   {
-    text: "Donors",
-    value: "Donors",
-    activeImage: "/DonorActive.png",
-    inactiveImage: "/DonorInactive.png",
+    text: 'Donors',
+    value: 'Donors',
+    activeImage: '/DonorActive.png',
+    inactiveImage: '/DonorInactive.png',
   },
   {
-    text: "Add User",
-    value: "AddUser",
-    activeImage: "/AddUserActive.png",
-    inactiveImage: "/AddUserInactive.png",
+    text: 'Add User',
+    value: 'AddUser',
+    activeImage: '/AddUserActive.png',
+    inactiveImage: '/AddUserInactive.png',
   },
   {
-    text: "Inventory",
-    value: "Inventory",
-    activeImage: "/InventoryActive.png",
-    inactiveImage: "/InventoryInactive.png",
+    text: 'Inventory',
+    value: 'Inventory',
+    activeImage: '/InventoryActive.png',
+    inactiveImage: '/InventoryInactive.png',
   },
   {
-    text: "Donation Report",
-    value: "DonationReport",
-    activeImage: "/DonationReportActive.png",
-    inactiveImage: "/DonationReportInactive.png",
+    text: 'Donation Report',
+    value: 'DonationReport',
+    activeImage: '/DonationReportActive.png',
+    inactiveImage: '/DonationReportInactive.png',
   },
   {
-    text: "Recommendations",
-    value: "Recommendations",
-    activeImage: "/RecommendationActive.png",
-    inactiveImage: "/RecommendationInactive.png",
+    text: 'Recommendations',
+    value: 'Recommendations',
+    activeImage: '/RecommendationActive.png',
+    inactiveImage: '/RecommendationInactive.png',
   },
   {
-    text: "Settings",
-    value: "Settings",
-    activeImage: "/SettingActive.png",
-    inactiveImage: "/SettingInactive.png",
-  },
-  {
-    text: "Sign Out",
-    value: "SignOut",
-    activeImage: "/SignOutActive.png",
-    inactiveImage: "/SignOutInactive.png",
+    text: 'Settings',
+    value: 'Settings',
+    activeImage: '/SettingActive.png',
+    inactiveImage: '/SettingInactive.png',
   },
 ];
 
 const Sidebar = () => {
-  const [activeButton, setActiveButton] = useState<string>("Dashboard");
+  const [activeButton, setActiveButton] = useState<string>('Dashboard');
   return (
     <aside
       id="default-sidebar"
@@ -91,6 +84,14 @@ const Sidebar = () => {
                 </li>
               )
             )}
+            <li>
+              <DashboardButton
+                href="/api/auth/logout"
+                text="Sign Out"
+                activeImage={'/SignOutActive.png'}
+                inactiveImage={'/SignOutInactive.png'}
+              />
+            </li>
           </div>
           <div className="hidden sm:block">
             <li>

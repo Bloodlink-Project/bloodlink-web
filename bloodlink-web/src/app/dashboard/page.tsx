@@ -1,5 +1,6 @@
-import React from "react";
-import Sidebar from "../../../components/Navigation/Sidebar";
+'use client';
+import React from 'react';
+import Sidebar from '../../../components/Navigation/Sidebar';
 
 const Dashboard = () => {
   return (
