@@ -13,6 +13,21 @@ user_router = APIRouter(
     dependencies=[Depends(JWTBearer())],
 )
 
+@user_router.get("/")
+async def get_all_users(skip: int = 0, limit: int = 10, db: AsyncSession = Depends(get_db)):
+    """
+    Retrieve all users.
+    """
+    user_service = UserService(db)
+    try:
+        users = await user_service.get_all_users(skip, limit)
+        return {
+            "message": "Users retrieved successfully",
+            "data": users,
+        }
+    except Exception as e:
+        raise e
+
 
 @user_router.get("/{user_id}")
 async def get_user(user_id: str, db: AsyncSession = Depends(get_db)):

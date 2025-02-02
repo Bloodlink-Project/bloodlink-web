@@ -58,3 +58,9 @@ class UserService:
         return user
     
 
+    async def get_all_users(self, skip: int = 0, limit: int = 10):
+        stmt = select(DonorUser).offset(skip).limit(limit)
+        result = await self.db.execute(stmt)
+        users = result.scalars().all()
+        return users
+
