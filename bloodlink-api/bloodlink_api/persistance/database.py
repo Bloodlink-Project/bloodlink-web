@@ -9,6 +9,7 @@ from sqlalchemy.dialects.postgresql import UUID
 
 
 # Ensure your database URL uses asyncpg
+print("DATABASE_URL", os.getenv("DATABASE_URL"))
 SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL").replace("postgresql://", "postgresql+asyncpg://")
 
 engine = create_async_engine(SQLALCHEMY_DATABASE_URL, future=True, echo=True) 
