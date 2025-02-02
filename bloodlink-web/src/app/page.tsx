@@ -39,7 +39,7 @@ const Home = () => {
           </div>
 
           {user ? (
-            <Link href="/api/auth/logout" className="z-10">
+            <Link href="/api/auth/logout" className="z-10" prefetch={false}>
               <div className="bg-button text-white py-1 px-3 rounded-2xl hidden md:block z-20">
                 Sign Out
               </div>
