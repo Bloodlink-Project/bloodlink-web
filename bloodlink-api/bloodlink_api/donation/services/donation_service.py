@@ -1,6 +1,7 @@
 from uuid import uuid4
 import uuid
 from datetime import datetime
+from bloodlink_api.shared.exceptions.exceptions import InvalidUUIDException
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from typing import List, Optional
@@ -21,7 +22,6 @@ from bloodlink_api.donation.exceptions.donation_exceptions import (
     DonorNotFoundException,
     DonationCenterNotFoundException,
     InvalidStatusTransitionException,
-    InvalidUUIDException,
 )
 
 class DonationService:
