@@ -8,6 +8,7 @@ interface DashboardButtonProps {
   active?: boolean;
   activeImage: string;
   inactiveImage: string;
+  sideBarOpen?: boolean;
   onClick?: () => void;
   prefetch?: boolean;
 }
@@ -19,6 +20,7 @@ const DashboardButton = ({
   activeImage,
   inactiveImage,
   onClick,
+  sideBarOpen,
   prefetch = true,
 }: DashboardButtonProps) => {
   return (
@@ -39,7 +41,9 @@ const DashboardButton = ({
         height={26}
         className="mr-1 transition duration-75"
       />
-      <span className="ms-3 hidden sm:block">{text}</span>
+      <span className={`ms-3 hidden ${sideBarOpen && ' sm:block'}`}>
+        {text}
+      </span>
     </Link>
   );
 };
