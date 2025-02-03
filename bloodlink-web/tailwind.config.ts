@@ -15,6 +15,7 @@ export default {
         border: 'var(--border)',
         input: 'var(--input)',
         ring: 'transparent',
+        button: '#DD2804',
         background: 'var(--background)',
         foreground: 'var(--foreground)',
         primary: {
