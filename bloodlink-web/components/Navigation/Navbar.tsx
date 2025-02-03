@@ -1,8 +1,8 @@
-import React from "react";
-import Search from "../ui/Search";
-import LanguageDropDownButton from "../Button/LanguageDropDownButton";
-import Notification from "../ui/Notification";
-import Profile from "../ui/Profile";
+import React from 'react';
+import Search from '../ui/Search';
+import LanguageDropDownButton from '../Button/LanguageDropDownButton';
+import Notification from '../ui/Notification';
+import Profile from '../ui/Profile';
 
 const Navbar = () => {
   return (
@@ -12,7 +12,7 @@ const Navbar = () => {
         <Search />
         <LanguageDropDownButton />
         <Notification count={1} />
-        <Profile profileImage="/profile.png" name="Mufiq" role="Admin" />
+        <Profile profileImage="/profile.png" name="Abebe" role="Admin" />
       </div>
     </div>
   );

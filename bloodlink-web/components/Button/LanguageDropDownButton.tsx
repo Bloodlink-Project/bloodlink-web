@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
-import Image from "next/image";
+import React, { useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
+import Image from 'next/image';
 
 interface Language {
   code: string;
@@ -14,9 +14,9 @@ interface Language {
 const LanguageDropDownButton = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
   const [selectedLanguage, setSelectedLanguage] = useState<Language>({
-    name: "Eng (US)",
-    flag: "/English.svg",
-    code: "en",
+    name: 'Eng (US)',
+    flag: '/English.svg',
+    code: 'en',
   });
 
   const toggleDropdown = () => {
@@ -24,9 +24,8 @@ const LanguageDropDownButton = () => {
   };
 
   const languages: Language[] = [
-    { code: "en", name: "Eng (US)", flag: "/English.svg" },
-    { code: "fr", name: "Fra", flag: "/French.svg" },
-    { code: "es", name: "Esp", flag: "/Spanish.svg" },
+    { code: 'en', name: 'Eng (US)', flag: '/English.svg' },
+    { code: 'et-am', name: 'Amh', flag: '/French.svg' },
   ];
 
   return (
@@ -38,7 +37,12 @@ const LanguageDropDownButton = () => {
         className="font-medium text-sm text-center inline-flex items-center justify-center px-4 py-2 rounded-md hover:bg-gray-50 focus:outline-none"
         type="button"
       >
-        <Image src={selectedLanguage.flag} alt={selectedLanguage.name} width={20} height={20} />
+        <Image
+          src={selectedLanguage.flag}
+          alt={selectedLanguage.name}
+          width={20}
+          height={20}
+        />
         <span className="mx-2 hidden lg:block">{selectedLanguage.name}</span>
         <FontAwesomeIcon className="text-[#A098AE]" icon={faChevronDown} />
       </button>
