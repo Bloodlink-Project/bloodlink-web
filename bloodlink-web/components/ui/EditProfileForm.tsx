@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
-import React, { useState } from "react";
-import { Input } from "@/components/ui/input";
+import React, { useState } from 'react';
+import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
-import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+} from '@/components/ui/select';
+import { Button } from '@/components/ui/button';
+import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 interface EditProfileFormProps {
   type: string;
@@ -20,9 +20,9 @@ const EditProfileForm = (props: EditProfileFormProps) => {
   const [showOldPassword, setShowOldPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const initialFormValues =
-    props.type === "user"
-      ? { name: "", typeOfHospital: "" }
-      : { firstName: "", lastName: "" };
+    props.type === 'user'
+      ? { name: '', typeOfHospital: '' }
+      : { firstName: '', lastName: '' };
 
   interface FormValues {
     name?: string;
@@ -38,20 +38,20 @@ const EditProfileForm = (props: EditProfileFormProps) => {
 
   const [formValues, setFormValues] = useState<FormValues>({
     ...initialFormValues,
-    email: "",
-    address: "",
-    contactNumber: "",
-    oldPassword: "",
-    newPassword: "",
+    email: '',
+    address: '',
+    contactNumber: '',
+    oldPassword: '',
+    newPassword: '',
   });
 
   const [formErrors, setFormErrors] = useState({
     ...initialFormValues,
-    email: "",
-    address: "",
-    contactNumber: "",
-    oldPassword: "",
-    newPassword: "",
+    email: '',
+    address: '',
+    contactNumber: '',
+    oldPassword: '',
+    newPassword: '',
   });
 
   const validateEmail = (email: string) => {
@@ -67,21 +67,22 @@ const EditProfileForm = (props: EditProfileFormProps) => {
       [name]: value,
     });
 
-    let error = "";
-    if (name === "email") {
-      error = validateEmail(value) ? "" : "Email is invalid";
+    let error = '';
+    if (name === 'email') {
+      error = validateEmail(value) ? '' : 'Email is invalid';
     }
     if (
-      name === "firstName" ||
-      name === "lastName" ||
-      name === "address" ||
-      name === "contactNumber" ||
-      name === "typeOfHospital"
+      name === 'firstName' ||
+      name === 'lastName' ||
+      name === 'address' ||
+      name === 'contactNumber' ||
+      name === 'typeOfHospital'
     ) {
-      error = value ? "" : "Field is required";
+      error = value ? '' : 'Field is required';
     }
-    if (name === "newPassword") {
-      error = value.length > 6 ? "" : "Password is too short";
+    if (name === 'newPassword') {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      error = value.length > 6 ? '' : 'Password is too short';
     }
   };
 
@@ -99,45 +100,45 @@ const EditProfileForm = (props: EditProfileFormProps) => {
     const errors = { ...formErrors };
 
     if (!formValues.name) {
-      errors.name = "Name is required";
+      errors.name = 'Name is required';
     }
     if (!formValues.typeOfHospital) {
-      errors.typeOfHospital = "Type of hospital is required";
+      errors.typeOfHospital = 'Type of hospital is required';
     }
     if (!formValues.email) {
-      errors.email = "Email is required";
+      errors.email = 'Email is required';
     }
     if (!formValues.address) {
-      errors.address = "Address is required";
+      errors.address = 'Address is required';
     }
     if (!formValues.contactNumber) {
-      errors.contactNumber = "Contact number is required";
+      errors.contactNumber = 'Contact number is required';
     }
     if (!formValues.oldPassword) {
-      errors.oldPassword = "Old password is required";
+      errors.oldPassword = 'Old password is required';
     }
     if (!formValues.newPassword) {
-      errors.newPassword = "New password is required";
+      errors.newPassword = 'New password is required';
     }
 
     setFormErrors(errors);
 
     if (Object.values(errors).every((error) => !error)) {
       setFormValues({
-        name: "",
-        typeOfHospital: "",
-        email: "",
-        address: "",
-        contactNumber: "",
-        oldPassword: "",
-        newPassword: "",
+        name: '',
+        typeOfHospital: '',
+        email: '',
+        address: '',
+        contactNumber: '',
+        oldPassword: '',
+        newPassword: '',
       });
     }
   };
 
   const handleCancel = () => {
     // Add your cancel logic here
-    console.log("Cancel button clicked");
+    console.log('Cancel button clicked');
   };
 
   return (
@@ -145,7 +146,7 @@ const EditProfileForm = (props: EditProfileFormProps) => {
       <h1 className="text-2xl font-semibold mb-6">Edit Profile</h1>
 
       <div className="space-y-7">
-        {props.type === "user" ? (
+        {props.type === 'user' ? (
           <div className="flex justify-between w-full">
             <div className="w-1/2 pr-2">
               <label
@@ -213,7 +214,7 @@ const EditProfileForm = (props: EditProfileFormProps) => {
               >
                 <SelectTrigger
                   className={`mt-1 p-2 w-full border border-gray-300 rounded-md ${
-                    !formValues.typeOfHospital ? "text-gray-400" : "text-black"
+                    !formValues.typeOfHospital ? 'text-gray-400' : 'text-black'
                   }`}
                 >
                   <SelectValue placeholder="Type Of Hospital" />
@@ -277,7 +278,7 @@ const EditProfileForm = (props: EditProfileFormProps) => {
           </label>
           <Input
             id="oldPassword"
-            type={showOldPassword ? "text" : "password"}
+            type={showOldPassword ? 'text' : 'password'}
             name="oldPassword"
             placeholder="Old Password"
             className="mt-1 pr-10 text-sm"
@@ -295,7 +296,7 @@ const EditProfileForm = (props: EditProfileFormProps) => {
           </label>
           <Input
             id="newPassword"
-            type={showNewPassword ? "text" : "password"}
+            type={showNewPassword ? 'text' : 'password'}
             name="newPassword"
             placeholder="New Password"
             className="mt-1 pr-10 text-sm"
