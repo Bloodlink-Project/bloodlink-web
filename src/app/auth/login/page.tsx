@@ -10,6 +10,8 @@ import { useRouter } from 'next/navigation';
 import { LoginDto, loginSchema } from '@/lib/schemas/auth/auth.schema';
 import { notifications } from '@mantine/notifications';
 import { Button, PasswordInput, TextInput } from '@mantine/core';
+import { useAppDispatch } from '@/lib/hooks';
+import { setToken, setUser } from '@/lib/state/auth/slice';
 
 const Login = () => {
   const form = useForm<LoginDto>({
@@ -21,12 +23,16 @@ const Login = () => {
   });
 
   const router = useRouter();
+  const dispatch = useAppDispatch();
 
   const onSubmit = async (data: LoginDto) => {
     try {
       const response = await login(data);
+
       if (response.status === 200) {
-        router.push('/dashboard');
+        router.push('/bloodbank/dashboard');
+        dispatch(setToken(response.token));
+        dispatch(setUser(response.user));
         notifications.show({
           title: 'Welcome back!',
           message: 'You have successfully logged in.',
@@ -34,8 +40,8 @@ const Login = () => {
         });
       } else {
         notifications.show({
-          title: response.message ? 'Error' : 'Unable to create account.',
-          message: response.message,
+          title: response.message ? 'Error' : 'Unable to login.',
+          message: 'Invalid credentials.',
           color: 'red',
         });
       }

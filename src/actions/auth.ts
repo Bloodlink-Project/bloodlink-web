@@ -6,7 +6,7 @@ import { loadUser } from '@/lib/state/auth/utils';
 import { cookies } from 'next/headers';
 
 export const login = async (data: LoginDto) => {
-    const response = await fetch(`${constants.apiBaseUrl}/auth/login`, {
+    const response = await fetch(`${constants.apiBaseUrl}/auth/sign-in`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -68,14 +68,13 @@ export const login = async (data: LoginDto) => {
 };
 
 export const signup = async (data: SignupDto) => {
-    const response = await fetch(`${constants.apiBaseUrl}/auth/register`, {
+    const response = await fetch(`${constants.apiBaseUrl}/auth/sign-up`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-            first_name: data.first_name,
-            last_name: data.last_name,
+            name: `${data.first_name} ${data.last_name}`,
             email: data.email,
             password: data.password,
         }),

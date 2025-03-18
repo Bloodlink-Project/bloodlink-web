@@ -14,6 +14,7 @@ export const makeStore = () => configureStore({
     middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware().concat(
             ...middleware,
+            authApi.middleware
         ),
 });
 

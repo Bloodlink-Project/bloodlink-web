@@ -26,11 +26,10 @@ const Signup = () => {
   const router = useRouter();
 
   const onSubmit = async (data: SignupDto) => {
-    console.log('data', data);
     try {
       const response = await signup(data);
       if (response.status === 200) {
-        router.push('/login');
+        router.push('/auth/login');
         notifications.show({
           title: 'Account created successfully!',
           message: 'You can now login to your account.',

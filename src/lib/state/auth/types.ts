@@ -1,9 +1,4 @@
-export interface User {
-    id: number;
-    email: string;
-    name: string;
-    role: string;
-}
+import { User } from "@/lib/schemas/user/user.schema";
 
 export const Auth = 'auth';
 

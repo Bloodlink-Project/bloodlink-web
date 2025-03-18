@@ -1,6 +1,8 @@
 import { constants, cookieNames, headerNames } from '@/config';
 import { NextRequest, NextResponse } from 'next/server';
 
+const protectedRoutePrefixes = ['/bloodbank', '/hospital'];
+
 export const refreshTokenMiddleware = async (
     req: NextRequest
 ): Promise<NextResponse> => {
@@ -8,11 +10,11 @@ export const refreshTokenMiddleware = async (
     const accessToken = cookies.get(cookieNames.accessToken)?.value;
     const refreshToken = cookies.get(cookieNames.refreshToken)?.value;
 
-    if (!refreshToken) {
-        return NextResponse.next();
-    }
-
     if (!accessToken) {
+        if (protectedRoutePrefixes.some(route => req.nextUrl.pathname.startsWith(route))) {
+            return NextResponse.redirect(new URL('/auth/login', req.url))
+        }
+
         try {
             const apiResponse = await fetch(`${constants.apiBaseUrl}/auth/refresh`, {
                 method: 'POST',
@@ -48,12 +50,7 @@ export const refreshTokenMiddleware = async (
 };
 
 export async function middleware(req: NextRequest) {
-    let response = await refreshTokenMiddleware(req);
-
-    const { pathname } = req.nextUrl;
-    response = NextResponse.next();
-    response.headers.set(headerNames.pathname, pathname);
-
+    const response = await refreshTokenMiddleware(req);
     return response;
 }
 

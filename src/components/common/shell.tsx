@@ -18,20 +18,14 @@ import {
   Box,
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import {
-  ReactNode,
-  // useEffect, useState
-} from 'react';
+import { ReactNode } from 'react';
 import classes from './navbar.module.css';
 import { IconSearch, IconBell } from '@tabler/icons-react';
-import {
-  usePathname,
-  // useRouter
-} from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { LanguagePicker } from './language-picker/language-picker';
 import DashboardButton from './dashboard-button';
 import ContactDeveloper from './contact-developer';
-// import { useAuth } from '../contexts/auth.context';
+import { useAppSelector } from '@/lib/hooks';
 
 export function Shell({
   children,
@@ -42,10 +36,8 @@ export function Shell({
 }) {
   const [mobileOpened, { toggle: toggleMobile }] = useDisclosure(false);
   const [desktopOpened, { toggle: toggleDesktop }] = useDisclosure(true);
-  //   const { user } = useAuth();
-  //   const router = useRouter();
+  const user = useAppSelector((state) => state.auth.user);
   const pathname = usePathname();
-  const user = { firstName: 'User' };
 
   return (
     <AppShell
@@ -163,7 +155,7 @@ export function Shell({
               </Menu>
 
               <Avatar color="black" variant="default">
-                {user?.firstName?.charAt(0) ?? 'U'}
+                {user?.name?.charAt(0) ?? 'U'}
               </Avatar>
             </Group>
           </Group>

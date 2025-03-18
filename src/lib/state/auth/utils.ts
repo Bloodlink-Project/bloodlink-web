@@ -1,6 +1,7 @@
 import { constants, cookieNames, headerNames } from '@/config';
 import { cookies, headers } from 'next/headers';
-import { Session, User } from './types';
+import { Session } from './types';
+import { User } from '@/lib/schemas/user/user.schema';
 
 export async function auth(): Promise<Session | null> {
     const reqCookies = await cookies();
