@@ -1,23 +1,36 @@
-# BloodLink
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-BloodLink is a modern blood donation and management platform designed to bridge the gap between donors, hospitals, and blood banks. It provides real-time blood supply management, request tracking, and donor engagement features, ensuring life-saving blood reaches those in need.
+## Getting Started
 
-## 🌟 Features
+First, run the development server:
 
-### For Donors:
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-- **Simple Sign-Up Process:** Create your profile in minutes and join the donor community.
-- **Donation Tracking:** View your donation history and eligibility for the next donation.
-- **Notifications:** Stay informed about donation opportunities and urgent requests in your area.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-### For Hospitals:
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-- **Blood Inventory Management:** Track blood supply levels by type and expiration date.
-- **Request Blood:** Submit requests to nearby blood banks and monitor their status.
-- **Analytics Dashboard:** Get insights into usage patterns, stock levels, and more.
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-### For Blood Banks:
+## Learn More
 
-- **Real-Time Monitoring:** Manage donations and inventory with accurate, up-to-date data.
-- **Donor Matching:** Find compatible donors quickly for specific blood type needs.
-- **Reports:** Generate detailed reports on supply, demand, and donor activity.
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
