@@ -21,11 +21,11 @@ import { useDisclosure } from '@mantine/hooks';
 import { ReactNode } from 'react';
 import classes from './navbar.module.css';
 import { IconSearch, IconBell } from '@tabler/icons-react';
-import { usePathname } from 'next/navigation';
 import { LanguagePicker } from './language-picker/language-picker';
 import DashboardButton from './dashboard-button';
 import ContactDeveloper from './contact-developer';
 import { useAppSelector } from '@/lib/hooks';
+import { usePathname } from '@/i18n/navigations';
 
 export function Shell({
   children,

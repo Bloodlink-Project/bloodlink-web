@@ -1,6 +1,5 @@
 'use client';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useState } from 'react';
 import React from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -9,6 +8,7 @@ import { useAppSelector } from '@/lib/hooks';
 import Footer from '@/components/common/footer';
 import CTACard from '@/components/home/cta-card';
 import CircleCard from '@/components/home/circle-card';
+import { Link } from '@/i18n/navigations';
 
 const Home = () => {
   const [showMenu, setShowMenu] = useState(false);

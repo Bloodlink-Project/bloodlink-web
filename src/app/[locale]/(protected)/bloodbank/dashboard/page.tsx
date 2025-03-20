@@ -3,38 +3,23 @@ import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import React from 'react';
 
-const AreaGraph = dynamic(
-  () => import('../../../../components/dashboard/area-chart'),
-  {
-    ssr: false,
-  }
-);
-const BarGraph = dynamic(
-  () => import('../../../../components/dashboard/bar-chart'),
-  {
-    ssr: false,
-  }
-);
-const InvGraph = dynamic(
-  () => import('../../../../components/dashboard/inv-chart'),
-  {
-    ssr: false,
-  }
-);
-const LineGraph = dynamic(
-  () => import('../../../../components/dashboard/line-chart'),
-  {
-    ssr: false,
-  }
-);
-const PieGraph = dynamic(
-  () => import('../../../../components/dashboard/pie-chart'),
-  {
-    ssr: false,
-  }
-);
+const AreaGraph = dynamic(() => import('@/components/dashboard/area-chart'), {
+  ssr: false,
+});
+const BarGraph = dynamic(() => import('@/components/dashboard/bar-chart'), {
+  ssr: false,
+});
+const InvGraph = dynamic(() => import('@/components/dashboard/inv-chart'), {
+  ssr: false,
+});
+const LineGraph = dynamic(() => import('@/components/dashboard/line-chart'), {
+  ssr: false,
+});
+const PieGraph = dynamic(() => import('@/components/dashboard/pie-chart'), {
+  ssr: false,
+});
 const RecentCampaigns = dynamic(
-  () => import('../../../../components/dashboard/rec-camp'),
+  () => import('@/components/dashboard/rec-camp'),
   {
     ssr: false,
   }
