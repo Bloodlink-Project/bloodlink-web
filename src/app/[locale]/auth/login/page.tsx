@@ -7,14 +7,14 @@ import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { login } from '@/actions/auth';
 import { useRouter } from 'next/navigation';
-import { LoginDto, loginSchema } from '@/lib/schemas/auth/auth.schema';
+import { LoginSchema, loginSchema } from '@/lib/schemas/auth/auth.schema';
 import { notifications } from '@mantine/notifications';
-import { Button, Loader, PasswordInput, TextInput } from '@mantine/core';
+import { Button, PasswordInput, TextInput } from '@mantine/core';
 import { useAppDispatch } from '@/lib/hooks';
 import { setToken, setUser } from '@/lib/state/auth/slice';
 
 const Login = () => {
-  const form = useForm<LoginDto>({
+  const form = useForm<LoginSchema>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       email: '',
@@ -26,7 +26,7 @@ const Login = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
 
-  const onSubmit = async (data: LoginDto) => {
+  const onSubmit = async (data: LoginSchema) => {
     try {
       setIsLoading(true);
       const response = await login(data);
@@ -116,8 +116,9 @@ const Login = () => {
             }}
             variant="gradient"
             type="submit"
+            loading={isLoading}
           >
-            <>{isLoading ? <Loader size={'sm'} /> : 'Login'}</>
+            Login
           </Button>
 
           <div>

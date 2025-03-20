@@ -10,10 +10,10 @@ import { signup } from '@/actions/auth';
 import { useRouter } from 'next/navigation';
 import { Button, Loader, PasswordInput, TextInput } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
-import { SignupDto, signupSchema } from '@/lib/schemas/auth/auth.schema';
+import { SignupSchema, signupSchema } from '@/lib/schemas/auth/auth.schema';
 
 const Signup = () => {
-  const form = useForm<SignupDto>({
+  const form = useForm<SignupSchema>({
     resolver: zodResolver(signupSchema),
     defaultValues: {
       first_name: '',
@@ -26,7 +26,7 @@ const Signup = () => {
   const router = useRouter();
   const [isLoading, setIsLoading] = React.useState(false);
 
-  const onSubmit = async (data: SignupDto) => {
+  const onSubmit = async (data: SignupSchema) => {
     try {
       setIsLoading(true);
       const response = await signup(data);
@@ -174,8 +174,9 @@ const Signup = () => {
             }}
             variant="gradient"
             type="submit"
+            loading={isLoading}
           >
-            <>{isLoading ? <Loader size={'sm'} /> : 'Create Account'}</>
+            Create Account
           </Button>
 
           <div>
