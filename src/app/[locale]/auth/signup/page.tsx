@@ -8,7 +8,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { signup } from '@/actions/auth';
 import { useRouter } from 'next/navigation';
-import { Button, PasswordInput, TextInput } from '@mantine/core';
+import { Button, Loader, PasswordInput, TextInput } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { SignupDto, signupSchema } from '@/lib/schemas/auth/auth.schema';
 
@@ -24,9 +24,11 @@ const Signup = () => {
     },
   });
   const router = useRouter();
+  const [isLoading, setIsLoading] = React.useState(false);
 
   const onSubmit = async (data: SignupDto) => {
     try {
+      setIsLoading(true);
       const response = await signup(data);
       if (response.status === 200) {
         router.push('/auth/login');
@@ -48,6 +50,8 @@ const Signup = () => {
         message: 'Please try again later.',
         color: 'red',
       });
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -171,7 +175,7 @@ const Signup = () => {
             variant="gradient"
             type="submit"
           >
-            Create Account
+            <>{isLoading ? <Loader size={'sm'} /> : 'Create Account'}</>
           </Button>
 
           <div>

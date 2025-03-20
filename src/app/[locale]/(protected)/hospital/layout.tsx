@@ -10,9 +10,15 @@ const menu = [
   },
   {
     label: 'Requests',
-    url: '/hospital/inventory',
+    url: '/hospital/requests',
     activeImage: '/DonorActive.png',
     inactiveImage: '/DonorInactive.png',
+  },
+  {
+    label: 'Inventory',
+    url: '/hospital/inventory',
+    activeImage: '/InventoryActive.png',
+    inactiveImage: '/InventoryInactive.png',
   },
   {
     label: 'Recommendations',
@@ -33,5 +39,9 @@ export default function BloodbankLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <Shell menu={menu}>{children}</Shell>;
+  return (
+    <Shell menu={menu}>
+      <div className="px-8 py-5">{children}</div>
+    </Shell>
+  );
 }

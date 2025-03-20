@@ -9,7 +9,7 @@ import { login } from '@/actions/auth';
 import { useRouter } from 'next/navigation';
 import { LoginDto, loginSchema } from '@/lib/schemas/auth/auth.schema';
 import { notifications } from '@mantine/notifications';
-import { Button, PasswordInput, TextInput } from '@mantine/core';
+import { Button, Loader, PasswordInput, TextInput } from '@mantine/core';
 import { useAppDispatch } from '@/lib/hooks';
 import { setToken, setUser } from '@/lib/state/auth/slice';
 
@@ -22,11 +22,13 @@ const Login = () => {
     },
   });
 
+  const [isLoading, setIsLoading] = React.useState(false);
   const router = useRouter();
   const dispatch = useAppDispatch();
 
   const onSubmit = async (data: LoginDto) => {
     try {
+      setIsLoading(true);
       const response = await login(data);
 
       if (response.status === 200) {
@@ -51,6 +53,8 @@ const Login = () => {
         message: 'Please try again later.',
         color: 'red',
       });
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -113,7 +117,7 @@ const Login = () => {
             variant="gradient"
             type="submit"
           >
-            Login
+            <>{isLoading ? <Loader size={'sm'} /> : 'Login'}</>
           </Button>
 
           <div>

@@ -15,12 +15,6 @@ const menu = [
     inactiveImage: '/DonorInactive.png',
   },
   {
-    label: 'Add User',
-    url: '/bloodbank/donors/+',
-    activeImage: '/AddUserActive.png',
-    inactiveImage: '/AddUserInactive.png',
-  },
-  {
     label: 'Inventory',
     url: '/bloodbank/inventory',
     activeImage: '/InventoryActive.png',
@@ -37,6 +31,12 @@ const menu = [
     url: '/bloodbank/recommendations',
     activeImage: '/RecommendationActive.png',
     inactiveImage: '/RecommendationInactive.png',
+  },
+  {
+    label: 'Staff',
+    url: '/bloodbank/staff',
+    activeImage: '/AddUserActive.png',
+    inactiveImage: '/AddUserInactive.png',
   },
   {
     label: 'Settings',

@@ -84,7 +84,6 @@ export const theme: Partial<MantineThemeOverride> = {
         Button: {
             defaultProps: {
                 size: "sm",
-                c: "white",
             },
             styles: { root: { paddingLeft: 48, paddingRight: 48 } },
         },
