@@ -8,7 +8,7 @@ export const loginSchema = z.object({
         message: 'Please enter your password',
     }),
 });
-export type LoginDto = z.infer<typeof loginSchema>;
+export type LoginSchema = z.infer<typeof loginSchema>;
 
 export const signupSchema = z
     .object({
@@ -35,4 +35,4 @@ export const signupSchema = z
             });
         }
     });
-export type SignupDto = z.infer<typeof signupSchema>;
+export type SignupSchema = z.infer<typeof signupSchema>;

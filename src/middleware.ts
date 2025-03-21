@@ -1,10 +1,16 @@
 import { constants, cookieNames, headerNames } from '@/config';
 import { NextRequest, NextResponse } from 'next/server';
 
+import createMiddleware from 'next-intl/middleware';
+import { routing } from './i18n/routing';
+
+export const intlMiddleware = createMiddleware(routing);
+
 const protectedRoutePrefixes = ['/bloodbank', '/hospital'];
 
 export const refreshTokenMiddleware = async (
-    req: NextRequest
+    req: NextRequest,
+    res: NextResponse
 ): Promise<NextResponse> => {
     const cookies = req.cookies;
     const accessToken = cookies.get(cookieNames.accessToken)?.value;
@@ -25,35 +31,34 @@ export const refreshTokenMiddleware = async (
             if (apiResponse.ok) {
                 const { accessToken } = await apiResponse.json();
 
-                const newResponse = NextResponse.next();
-                newResponse.headers.set(headerNames.accessToken, accessToken);
-                newResponse.cookies.set(cookieNames.accessToken, accessToken, {
+                res.headers.set(headerNames.accessToken, accessToken);
+                res.cookies.set(cookieNames.accessToken, accessToken, {
                     httpOnly: true,
                     sameSite: 'strict',
                     secure: true,
                     expires: new Date(Date.now() + constants.accessTokenMaxAge),
                 });
 
-                return newResponse;
+                return res;
             }
         } catch (error) {
             console.error('Error refreshing token:', error);
         }
     }
 
-    const response = NextResponse.next();
     if (accessToken) {
-        response.headers.set(headerNames.accessToken, accessToken);
+        res.headers.set(headerNames.accessToken, accessToken);
     }
 
-    return response;
+    return res;
 };
 
 export async function middleware(req: NextRequest) {
-    const response = await refreshTokenMiddleware(req);
+    const intlResponse = intlMiddleware(req);
+    const response = await refreshTokenMiddleware(req, intlResponse);
     return response;
 }
 
 export const config = {
-    matcher: ['/', '/:path*'],
+    matcher: '/((?!api|trpc|_next|_vercel|.*\\..*).*)'
 };

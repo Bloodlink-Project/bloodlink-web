@@ -2,21 +2,28 @@ import { useState } from 'react';
 import { IconChevronDown } from '@tabler/icons-react';
 import { Group, Image, Menu, UnstyledButton } from '@mantine/core';
 import classes from './language-picker.module.css';
+import { usePathname, useRouter } from '@/i18n/navigations';
+import { useLocale } from 'next-intl';
 
 const data = [
-  { label: 'Eng (US)', image: '/Logo.svg' },
-  { label: 'አማርኛ', image: '/Logo.svg' },
+  { locale: 'en', label: 'Eng (US)', image: '/assets/flags/gb.svg' },
+  { locale: 'am', label: 'አማርኛ', image: '/assets/flags/et.svg' },
 ];
 
 export function LanguagePicker() {
   const [opened, setOpened] = useState(false);
-  const [selected, setSelected] = useState(data[0]);
+  const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const selected = data.find((item) => item.locale === locale) || data[0];
+
   const items = data.map((item) => (
     <Menu.Item
       leftSection={
         <Image src={item.image} width={18} height={18} alt="Language flag" />
       }
-      onClick={() => setSelected(item)}
+      onClick={() => router.replace(pathname, { locale: item.locale })}
       key={item.label}
     >
       {item.label}

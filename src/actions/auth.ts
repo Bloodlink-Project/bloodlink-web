@@ -1,11 +1,11 @@
 'use server';
 
 import { constants, cookieNames } from '@/config';
-import { LoginDto, SignupDto } from '@/lib/schemas/auth/auth.schema';
+import { LoginSchema, SignupSchema } from '@/lib/schemas/auth/auth.schema';
 import { loadUser } from '@/lib/state/auth/utils';
 import { cookies } from 'next/headers';
 
-export const login = async (data: LoginDto) => {
+export const login = async (data: LoginSchema) => {
     const response = await fetch(`${constants.apiBaseUrl}/auth/sign-in`, {
         method: 'POST',
         headers: {
@@ -67,7 +67,7 @@ export const login = async (data: LoginDto) => {
     };
 };
 
-export const signup = async (data: SignupDto) => {
+export const signup = async (data: SignupSchema) => {
     const response = await fetch(`${constants.apiBaseUrl}/auth/sign-up`, {
         method: 'POST',
         headers: {
