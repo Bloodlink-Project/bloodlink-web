@@ -8,7 +8,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { signup } from '@/actions/auth';
 import { useRouter } from 'next/navigation';
-import { Button, Loader, PasswordInput, TextInput } from '@mantine/core';
+import { Button, PasswordInput, TextInput } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { SignupSchema, signupSchema } from '@/lib/schemas/auth/auth.schema';
 
