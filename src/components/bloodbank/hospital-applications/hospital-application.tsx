@@ -48,8 +48,6 @@ export default function HospitalApplicationReviewFormComponent({
     closeReject();
   };
 
-  console.log(hospital, '<<<');
-
   return (
     <Stack>
       <ConfirmDialog

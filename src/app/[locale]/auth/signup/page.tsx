@@ -48,7 +48,6 @@ const Signup = () => {
       'confirm_password',
     ]);
 
-    console.log(form.formState.errors);
     if (
       !form.formState.errors.hospital_name &&
       !form.formState.errors.location &&
