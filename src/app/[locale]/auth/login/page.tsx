@@ -9,9 +9,15 @@ import { login } from '@/actions/auth';
 import { useRouter } from 'next/navigation';
 import { LoginSchema, loginSchema } from '@/lib/schemas/auth/auth.schema';
 import { notifications } from '@mantine/notifications';
-import { Button, PasswordInput, TextInput } from '@mantine/core';
+import {
+  Button,
+  PasswordInput,
+  SegmentedControl,
+  TextInput,
+} from '@mantine/core';
 import { useAppDispatch } from '@/lib/hooks';
 import { setToken, setUser } from '@/lib/state/auth/slice';
+import { AccountType } from '@/lib/schemas/user/user.schema';
 
 const Login = () => {
   const form = useForm<LoginSchema>({
@@ -22,6 +28,10 @@ const Login = () => {
     },
   });
 
+  const [accountType, setAccountType] = React.useState<AccountType>(
+    AccountType.Bloodbank
+  );
+
   const [isLoading, setIsLoading] = React.useState(false);
   const router = useRouter();
   const dispatch = useAppDispatch();
@@ -29,10 +39,10 @@ const Login = () => {
   const onSubmit = async (data: LoginSchema) => {
     try {
       setIsLoading(true);
-      const response = await login(data);
+      const response = await login(data, accountType);
 
       if (response.status === 200) {
-        router.push('/bloodbank/dashboard');
+        router.push(`/${accountType.toLocaleLowerCase()}/dashboard`);
         dispatch(setToken(response.token));
         dispatch(setUser(response.user));
         notifications.show({
@@ -75,6 +85,17 @@ const Login = () => {
           onSubmit={form.handleSubmit(onSubmit)}
           className="flex flex-col gap-5 w-full max-w-[450px]"
         >
+          <div className="flex justify-end items-center w-full">
+            <SegmentedControl
+              value={accountType}
+              onChange={(value) => setAccountType(value as AccountType)}
+              data={[
+                { label: 'Bloodbank', value: 'Bloodbank' },
+                { label: 'Hospital', value: 'Hospital' },
+              ]}
+            />
+          </div>
+
           <Controller
             control={form.control}
             name="email"

@@ -151,7 +151,7 @@ export const theme: Partial<MantineThemeOverride> = {
             },
             styles: {
                 root: {
-                    backgroundColor: "#FEF3C7",
+                    backgroundColor: "#ffece6",
                     paddingLeft: "10px",
                     paddingRight: "10px",
                     paddingTop: "7px",

@@ -1,3 +1,8 @@
+export enum AccountType {
+    Bloodbank = "Bloodbank",
+    Hospital = 'Hospital',
+    Donor = 'Donor'
+};
 export interface User {
     id: number;
     email: string;

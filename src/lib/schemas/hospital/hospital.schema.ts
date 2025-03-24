@@ -1,0 +1,18 @@
+import { z } from "zod";
+
+export const hospitalSchema = z.object({
+    id: z.string().optional().nullable().default(null),
+    name: z.string().min(1, {
+        message: 'Please enter your hospital name',
+    }),
+    location: z.string().min(1, {
+        message: 'Please enter your hospital location',
+    }),
+    license_document: z.string().min(1, {
+        message: 'Please upload your license document or attach link'
+    }),
+    status: z.string().min(1, {
+        message: 'Please select application status',
+    })
+})
+export type HospitalSchema = z.infer<typeof hospitalSchema>;

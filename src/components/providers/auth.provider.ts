@@ -2,8 +2,9 @@
 
 import { useLazyGetCurrentUserQuery } from '@/lib/api/auth/auth';
 import { useAppDispatch, useAppSelector } from '@/lib/hooks';
-import { setToken, setUser } from '@/lib/state/auth/slice';
+import { setAccountType, setToken, setUser } from '@/lib/state/auth/slice';
 import React, { useEffect } from 'react';
+import { jwtDecode } from "jwt-decode";
 
 
 export default function AuthProvider({
@@ -39,6 +40,12 @@ export default function AuthProvider({
             .then((res) => res.json())
             .then((data) => {
                 dispatch(setToken(data.token));
+                if (data.token) {
+                    const payload = jwtDecode(data.token) as any;
+                    if (payload && payload.account_type) {
+                        dispatch(setAccountType(payload.account_type))
+                    }
+                }
             });
     }, [dispatch]);
 

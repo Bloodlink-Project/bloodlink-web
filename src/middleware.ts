@@ -1,4 +1,7 @@
-import { constants, cookieNames, headerNames } from '@/config';
+import {
+    //  constants, 
+    cookieNames, headerNames
+} from '@/config';
 import { NextRequest, NextResponse } from 'next/server';
 
 import createMiddleware from 'next-intl/middleware';
@@ -14,7 +17,6 @@ export const refreshTokenMiddleware = async (
 ): Promise<NextResponse> => {
     const cookies = req.cookies;
     const accessToken = cookies.get(cookieNames.accessToken)?.value;
-    const refreshToken = cookies.get(cookieNames.refreshToken)?.value;
 
     if (!accessToken) {
         if (protectedRoutePrefixes.some(route => req.nextUrl.pathname.startsWith(route))) {
@@ -22,25 +24,12 @@ export const refreshTokenMiddleware = async (
         }
 
         try {
-            const apiResponse = await fetch(`${constants.apiBaseUrl}/auth/refresh`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ refreshToken }),
-            });
-
-            if (apiResponse.ok) {
-                const { accessToken } = await apiResponse.json();
-
+            if (accessToken) {
                 res.headers.set(headerNames.accessToken, accessToken);
-                res.cookies.set(cookieNames.accessToken, accessToken, {
-                    httpOnly: true,
-                    sameSite: 'strict',
-                    secure: true,
-                    expires: new Date(Date.now() + constants.accessTokenMaxAge),
-                });
-
-                return res;
             }
+
+            return res;
+
         } catch (error) {
             console.error('Error refreshing token:', error);
         }

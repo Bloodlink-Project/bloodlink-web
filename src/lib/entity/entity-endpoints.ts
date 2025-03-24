@@ -33,7 +33,7 @@ export const createEntitySlice = <T extends Entity>(
                     providesTags: (result) =>
                         result
                             ? [
-                                ...result.items.map(({ id }) => ({ type: entityName, id })),
+                                ...result?.items?.map(({ id }) => ({ type: entityName, id })),
                                 { type: entityName, id: 'LIST' },
                             ]
                             : [{ type: entityName, id: 'LIST' }],

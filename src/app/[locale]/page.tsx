@@ -9,6 +9,7 @@ import Footer from '@/components/common/footer';
 import CTACard from '@/components/home/cta-card';
 import CircleCard from '@/components/home/circle-card';
 import { Link } from '@/i18n/navigations';
+import { AccountType } from '@/lib/schemas/user/user.schema';
 
 const Home = () => {
   const [showMenu, setShowMenu] = useState(false);
@@ -17,6 +18,7 @@ const Home = () => {
   };
 
   const user = useAppSelector((state) => state.auth.user);
+  const accountType = useAppSelector((state) => state.auth.accountType);
 
   return (
     <div>
@@ -99,9 +101,19 @@ const Home = () => {
         </div>
 
         <div className="flex items-end gap-10">
-          <button className="bg-white py-2 px-5 rounded-xl mt-10 ml-10 shadow-md">
-            Donate
-          </button>
+          <Link
+            href={
+              accountType === AccountType.Donor
+                ? '/'
+                : accountType === AccountType.Bloodbank
+                ? '/bloodbank/dashboard'
+                : '/hospital/dashboard'
+            }
+          >
+            <button className="bg-white py-2 px-5 rounded-xl mt-10 ml-10 shadow-md">
+              {accountType === AccountType.Donor ? 'Donate' : 'Dashboard'}
+            </button>
+          </Link>
           <div className="flex items-center gap-2 py-2">
             <Image
               src="/invicon.png"
