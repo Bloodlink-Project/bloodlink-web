@@ -9,6 +9,12 @@ const menu = [
     inactiveImage: '/DashboardInactive.png',
   },
   {
+    label: 'Hospitals',
+    url: '/bloodbank/hospitals',
+    activeImage: '/DonorActive.png',
+    inactiveImage: '/DonorInactive.png',
+  },
+  {
     label: 'Donors',
     url: '/bloodbank/donors',
     activeImage: '/DonorActive.png',
@@ -51,5 +57,9 @@ export default function BloodbankLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <Shell menu={menu}>{children}</Shell>;
+  return (
+    <Shell menu={menu} title="Blood Bank Dashboard">
+      <div className="px-8 py-5">{children}</div>
+    </Shell>
+  );
 }

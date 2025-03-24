@@ -1,4 +1,8 @@
+'use client';
+
 import { Shell } from '@/components/common/shell';
+import { useAppSelector } from '@/lib/hooks';
+import { LoadingOverlay } from '@mantine/core';
 import React from 'react';
 
 const menu = [
@@ -34,13 +38,20 @@ const menu = [
   },
 ];
 
-export default function BloodbankLayout({
+export default function HospitalLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { user } = useAppSelector((state) => state.auth);
+  const hospital = (user as any)?.hospital;
+
   return (
-    <Shell menu={menu}>
+    <Shell
+      menu={menu}
+      title={hospital ? `${hospital?.name} Hospital` : 'Hospital Dashboard'}
+    >
+      <LoadingOverlay visible={!user} />
       <div className="px-8 py-5">{children}</div>
     </Shell>
   );

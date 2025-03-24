@@ -28,9 +28,11 @@ import { useAppSelector } from '@/lib/hooks';
 import { usePathname } from '@/i18n/navigations';
 
 export function Shell({
+  title,
   children,
   menu,
 }: {
+  title?: string;
   children: ReactNode;
   menu: any[];
 }) {
@@ -94,7 +96,7 @@ export function Shell({
             px="sm"
           >
             <Text size="lg" fw={700}>
-              Dashboard
+              {title ? title : ''}
             </Text>
 
             <Flex align="center" gap="sm">

@@ -170,7 +170,7 @@ export default function BloodRequestFormComponent({
               type="submit"
               className="ml-auto hover:bg-primary-400 transition-all"
             >
-              Continue
+              Submit
             </Button>
           </Stack>
         </form>

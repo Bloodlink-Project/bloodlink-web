@@ -2,11 +2,12 @@
 
 import { constants, cookieNames } from '@/config';
 import { LoginSchema, SignupSchema } from '@/lib/schemas/auth/auth.schema';
+import { AccountType } from '@/lib/schemas/user/user.schema';
 import { loadUser } from '@/lib/state/auth/utils';
 import { cookies } from 'next/headers';
 
-export const login = async (data: LoginSchema) => {
-    const response = await fetch(`${constants.apiBaseUrl}/auth/sign-in`, {
+export const login = async (data: LoginSchema, accountType: AccountType) => {
+    const response = await fetch(`${constants.apiBaseUrl}/auth/${accountType.toLowerCase()}/sign-in`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -67,16 +68,20 @@ export const login = async (data: LoginSchema) => {
     };
 };
 
-export const signup = async (data: SignupSchema) => {
-    const response = await fetch(`${constants.apiBaseUrl}/auth/sign-up`, {
+export const signup = async (data: SignupSchema, accountType: AccountType) => {
+    const response = await fetch(`${constants.apiBaseUrl}/auth/${accountType.toLocaleLowerCase()}/sign-up`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-            name: `${data.first_name} ${data.last_name}`,
+            first_name: data.first_name,
+            last_name: data.last_name,
             email: data.email,
             password: data.password,
+            hospital_name: data.hospital_name,
+            location: data.location,
+            license_document: data.license_document,
         }),
     });
 

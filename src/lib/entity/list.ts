@@ -4,7 +4,7 @@ import { EntityStoreConfig } from './api';
 export const ENTITY_LIST: EntityStoreConfig[] = [
     {
         entity: 'hospitals',
-        baseUrl: constants.apiBaseUrl,
+        baseUrl: `${constants.apiBaseUrl}`,
     },
 
 ]
