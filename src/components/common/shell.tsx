@@ -157,7 +157,7 @@ export function Shell({
               </Menu>
 
               <Avatar color="black" variant="default">
-                {user?.name?.charAt(0) ?? 'U'}
+                {user?.first_name?.charAt(0) ?? 'U'}
               </Avatar>
             </Group>
           </Group>

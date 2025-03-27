@@ -1,6 +1,7 @@
 import entityApi from "@/lib/entity/api";
 import { createEntitySlice } from "@/lib/entity/entity-endpoints";
 import { Hospital, HospitalAccountStatus } from "@/lib/schemas/hospital/hospital.schema";
+import { User } from "@/lib/schemas/user/user.schema";
 
 const hospitalApi = entityApi.entitySliceApi["hospitals"];
 
@@ -9,6 +10,10 @@ const slice =
 
 export const hospitalSliceApi = slice.injectEndpoints({
     endpoints: (builder) => ({
+        getHospitalContactPerson: builder.query<User, { hospitalId: string }>({
+            query: (data) => `/hospitals/${data?.hospitalId}/contact`,
+        }),
+
         approveHospital: builder.mutation<Hospital, { hospitalId: string }>({
             query: (data) => ({
                 url: `/hospitals/${data?.hospitalId}`,
@@ -51,4 +56,5 @@ export const {
     useDeleteMutation,
     useApproveHospitalMutation,
     useRejectHospitalMutation,
+    useGetHospitalContactPersonQuery
 } = hospitalSliceApi;

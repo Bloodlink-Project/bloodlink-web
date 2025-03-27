@@ -15,6 +15,7 @@ import {
 import React from 'react';
 import {
   useApproveHospitalMutation,
+  useGetHospitalContactPersonQuery,
   useReadQuery as useHospitalReadQuery,
   useRejectHospitalMutation,
 } from '@/lib/api/hospital/hospital.api';
@@ -45,6 +46,12 @@ export default function HospitalApplicationReviewFormComponent({
   const { data: hospital, isLoading: isHospitalLoading } = useHospitalReadQuery(
     id,
     { skip: !user }
+  );
+  const { data: hospitalContactPerson } = useGetHospitalContactPersonQuery(
+    { hospitalId: id },
+    {
+      skip: !user,
+    }
   );
   const [approveOpened, { toggle: toggleApprove, close: closeApprove }] =
     useDisclosure(false);
@@ -91,7 +98,6 @@ export default function HospitalApplicationReviewFormComponent({
     }
   };
 
-  console.log(hospital);
   return (
     <Stack>
       <ConfirmDialog
@@ -178,35 +184,18 @@ export default function HospitalApplicationReviewFormComponent({
                   </Title>
                 </Grid.Col>
                 <Grid.Col span={1}>
-                  <Text className="w-1/2">{hospital?.name}</Text>
+                  <Text className="w-1/2">
+                    {hospitalContactPerson?.first_name}{' '}
+                    {hospitalContactPerson?.last_name}
+                  </Text>
                 </Grid.Col>
 
                 <Grid.Col span={1}>
                   <Title className="w-1/2" c="dimmed" size="md">
-                    Address
+                    Email
                   </Title>
                 </Grid.Col>
-                <Grid.Col span={1}>
-                  <Text className="w-1/2">{hospital?.location}</Text>
-                </Grid.Col>
-
-                <Grid.Col span={1}>
-                  <Title className="w-1/2" c="dimmed" size="md">
-                    License Document
-                  </Title>
-                </Grid.Col>
-                <Grid.Col span={1}>
-                  <Link
-                    className="cursor-pointer rounded-full bg-[#fdad9d] p-2 px-4 font-semibold text-sm"
-                    href={
-                      hospital?.license_document?.startsWith('http')
-                        ? hospital?.license_document
-                        : `https://${hospital?.license_document}`
-                    }
-                  >
-                    View Document
-                  </Link>
-                </Grid.Col>
+                <Grid.Col span={1}>{hospitalContactPerson?.email}</Grid.Col>
               </Grid>
             </Flex>
           </Stack>

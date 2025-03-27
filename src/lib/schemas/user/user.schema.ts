@@ -1,3 +1,5 @@
+import { Hospital } from "../hospital/hospital.schema";
+
 export enum AccountType {
     Bloodbank = "Bloodbank",
     Hospital = 'Hospital',
@@ -6,9 +8,11 @@ export enum AccountType {
 export interface User {
     id: number;
     email: string;
-    name: string;
+    first_name: string;
+    last_name: string;
     is_active: boolean;
     is_superuser: boolean;
     user_token: string;
     created_at: Date | string
+    hospital?: Hospital
 }
