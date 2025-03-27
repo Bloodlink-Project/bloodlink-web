@@ -6,6 +6,7 @@ interface ConfirmDialogProps {
   confirm: () => void;
   description: string;
   confirmText?: string;
+  isActionLoading?: boolean;
 }
 
 export function ConfirmDialog({
@@ -13,6 +14,7 @@ export function ConfirmDialog({
   confirm,
   description,
   confirmText,
+  isActionLoading,
 }: ConfirmDialogProps) {
   return (
     <Modal
@@ -27,7 +29,7 @@ export function ConfirmDialog({
       <Text>{description}</Text>
 
       <Flex justify="end">
-        <Button onClick={confirm} mt={8}>
+        <Button onClick={confirm} mt={8} loading={isActionLoading}>
           {confirmText ?? 'Continue'}
         </Button>
       </Flex>

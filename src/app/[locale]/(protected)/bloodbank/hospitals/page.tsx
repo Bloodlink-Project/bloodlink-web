@@ -6,6 +6,7 @@ import { theme } from '@/config/theme';
 import { useRouter } from '@/i18n/navigations';
 import { useListQuery as useGetHospitalsQuery } from '@/lib/api/hospital/hospital.api';
 import { useAppSelector } from '@/lib/hooks';
+import { statusColors } from '@/shared/status-colors';
 import { Badge, Stack } from '@mantine/core';
 import React from 'react';
 
@@ -83,16 +84,8 @@ export default function Hospitals() {
               sortable: true,
               render: (value) => (
                 <div className="cursor-pointer">
-                  <Badge
-                    color={
-                      value?.status === 'Pending'
-                        ? 'yellow'
-                        : value?.status === 'Approved'
-                        ? 'green'
-                        : 'red'
-                    }
-                  >
-                    {value?.status}
+                  <Badge color={statusColors[value.status]}>
+                    {value.status}
                   </Badge>
                 </div>
               ),

@@ -16,3 +16,18 @@ export const hospitalSchema = z.object({
     })
 })
 export type HospitalSchema = z.infer<typeof hospitalSchema>;
+
+export enum HospitalAccountStatus {
+    Verified = 'Verified',
+    Pending = 'Pending',
+    Rejected = 'Rejected',
+}
+export interface Hospital {
+    id: string;
+    name: string;
+    location: string;
+    license_document: string;
+    status: HospitalAccountStatus;
+    created_at: string | Date;
+}
+

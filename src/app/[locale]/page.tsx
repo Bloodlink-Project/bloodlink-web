@@ -9,6 +9,7 @@ import Footer from '@/components/common/footer';
 import CTACard from '@/components/home/cta-card';
 import CircleCard from '@/components/home/circle-card';
 import { Link } from '@/i18n/navigations';
+import NextLink from 'next/link';
 import { AccountType } from '@/lib/schemas/user/user.schema';
 
 const Home = () => {
@@ -41,11 +42,11 @@ const Home = () => {
           </div>
 
           {user ? (
-            <Link href="/api/auth/logout" className="z-10" prefetch={false}>
+            <NextLink href="/api/auth/logout" className="z-10" prefetch={false}>
               <div className="bg-button text-white py-1 px-3 rounded-2xl hidden md:block z-20">
                 Sign Out
               </div>
-            </Link>
+            </NextLink>
           ) : (
             <Link href="/auth/signup" className="z-10">
               <div className="bg-primary text-white py-1 px-3 rounded-2xl hidden md:block z-20">

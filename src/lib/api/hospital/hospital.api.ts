@@ -1,23 +1,39 @@
-// import { Department } from "@/models/department/department.model";
-
 import entityApi from "@/lib/entity/api";
-import { createEntitySlice, EntitySliceApi } from "@/lib/entity/entity-endpoints";
-
+import { createEntitySlice } from "@/lib/entity/entity-endpoints";
+import { Hospital, HospitalAccountStatus } from "@/lib/schemas/hospital/hospital.schema";
 
 const hospitalApi = entityApi.entitySliceApi["hospitals"];
 
-export let hospitalSliceApi: typeof EntitySliceApi =
-    createEntitySlice<any>(hospitalApi, "hospitals");
+const slice =
+    createEntitySlice<Hospital>(hospitalApi, "hospitals");
 
-hospitalSliceApi = hospitalSliceApi.injectEndpoints({
+export const hospitalSliceApi = slice.injectEndpoints({
     endpoints: (builder) => ({
-        approveHospital: builder.mutation<any, { hospitalId: string }>({
+        approveHospital: builder.mutation<Hospital, { hospitalId: string }>({
             query: (data) => ({
-                url: `/hospitals/${data?.hospitalId}/approve`,
-                method: "PUT",
+                url: `/hospitals/${data?.hospitalId}`,
+                method: "PATCH",
+                body: {
+                    status: HospitalAccountStatus.Verified
+                }
             }),
             invalidatesTags: (result, error, { hospitalId }) => [
-                { type: 'hospitals', id: hospitalId },
+                { type: 'hospitals' as any, id: hospitalId },
+                { type: 'hospitals' as any, id: 'LIST' },
+            ],
+        }),
+
+        rejectHospital: builder.mutation<Hospital, { hospitalId: string }>({
+            query: (data) => ({
+                url: `/hospitals/${data?.hospitalId}`,
+                method: "PATCH",
+                body: {
+                    status: HospitalAccountStatus.Rejected
+                }
+            }),
+            invalidatesTags: (result, error, { hospitalId }) => [
+                { type: 'hospitals' as any, id: hospitalId },
+                { type: 'hospitals' as any, id: 'LIST' },
             ],
         }),
     })

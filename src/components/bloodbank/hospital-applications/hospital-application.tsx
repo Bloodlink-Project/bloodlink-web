@@ -1,5 +1,8 @@
+'use client';
+
 import DetailHeader from '@/components/common/detail-header';
 import {
+  Badge,
   Button,
   Card,
   Flex,
@@ -10,12 +13,19 @@ import {
   Title,
 } from '@mantine/core';
 import React from 'react';
-import { useReadQuery as useHospitalReadQuery } from '@/lib/api/hospital/hospital.api';
+import {
+  useApproveHospitalMutation,
+  useReadQuery as useHospitalReadQuery,
+  useRejectHospitalMutation,
+} from '@/lib/api/hospital/hospital.api';
 import { useAppSelector } from '@/lib/hooks';
 
 import { Link } from '@/i18n/navigations';
 import { useDisclosure } from '@mantine/hooks';
 import { ConfirmDialog } from '@/components/common/dialog';
+import { notifications } from '@mantine/notifications';
+import { HospitalAccountStatus } from '@/lib/schemas/hospital/hospital.schema';
+import { statusColors } from '@/shared/status-colors';
 
 interface HospitalApplicationReviewFormProps {
   id: string;
@@ -28,7 +38,7 @@ export default function HospitalApplicationReviewFormComponent({
     title: 'Review Hospital Application',
     subTitle: 'Review the hospital application details',
     showBack: true,
-    backUrl: '/bloodbank/hosptials',
+    backUrl: '/bloodbank/hospitals',
   };
 
   const user = useAppSelector((state) => state.auth.user);
@@ -41,24 +51,60 @@ export default function HospitalApplicationReviewFormComponent({
   const [rejectOpened, { toggle: toggleReject, close: closeReject }] =
     useDisclosure(false);
 
-  const onApprove = () => {
-    closeApprove();
-  };
-  const onReject = () => {
-    closeReject();
+  const [approveHospital, { isLoading: isHospitalApprovalLoading }] =
+    useApproveHospitalMutation();
+  const [rejectHospital, { isLoading: isHospitalRejectionLoading }] =
+    useRejectHospitalMutation();
+
+  const onApprove = async () => {
+    try {
+      await approveHospital({ hospitalId: id });
+      notifications.show({
+        message: 'Hospital application approved successfully',
+        color: 'green',
+      });
+    } catch (error) {
+      console.log(error);
+      notifications.show({
+        message: 'Failed to approve hospital application',
+      });
+    } finally {
+      closeApprove();
+    }
   };
 
+  const onReject = async () => {
+    try {
+      await rejectHospital({ hospitalId: id });
+
+      notifications.show({
+        message: 'Hospital application rejected successfully',
+        color: 'green',
+      });
+    } catch (error) {
+      console.log(error);
+      notifications.show({
+        message: 'Failed to reject hospital application',
+      });
+    } finally {
+      closeReject();
+    }
+  };
+
+  console.log(hospital);
   return (
     <Stack>
       <ConfirmDialog
         confirm={onApprove}
         opened={approveOpened}
         description="Would you like to approve hospital application?"
+        isActionLoading={isHospitalApprovalLoading}
       />
       <ConfirmDialog
         confirm={onReject}
         opened={rejectOpened}
         description="Would you like to reject hospital application?"
+        isActionLoading={isHospitalRejectionLoading}
       />
 
       <DetailHeader config={config} />
@@ -104,6 +150,19 @@ export default function HospitalApplicationReviewFormComponent({
                   >
                     View Document
                   </Link>
+                </Grid.Col>
+
+                <Grid.Col span={1}>
+                  <Title className="w-1/2" c="dimmed" size="md">
+                    Account Status
+                  </Title>
+                </Grid.Col>
+                <Grid.Col span={1}>
+                  {hospital && (
+                    <Badge color={statusColors[hospital.status]} w="42%">
+                      {hospital.status}
+                    </Badge>
+                  )}
                 </Grid.Col>
               </Grid>
             </Flex>
@@ -154,20 +213,27 @@ export default function HospitalApplicationReviewFormComponent({
 
           <Flex justify={'end'}>
             <Flex className="w-fit gap-4">
-              <Button
-                type="submit"
-                className="ml-auto hover:bg-primary-400 transition-all"
-                onClick={toggleApprove}
-              >
-                Approve
-              </Button>
-              <Button
-                type="submit"
-                className="ml-auto hover:bg-primary-400 transition-all"
-                onClick={toggleReject}
-              >
-                Reject
-              </Button>
+              {hospital &&
+                hospital.status !== HospitalAccountStatus.Verified && (
+                  <Button
+                    type="submit"
+                    className="ml-auto hover:bg-primary-400 transition-all"
+                    onClick={toggleApprove}
+                  >
+                    Approve
+                  </Button>
+                )}
+
+              {hospital &&
+                hospital.status !== HospitalAccountStatus.Rejected && (
+                  <Button
+                    type="submit"
+                    className="ml-auto hover:bg-primary-400 transition-all"
+                    onClick={toggleReject}
+                  >
+                    Reject
+                  </Button>
+                )}
             </Flex>
           </Flex>
         </Stack>
