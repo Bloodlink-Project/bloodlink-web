@@ -53,7 +53,7 @@ export function Shell({
       padding="md"
     >
       <AppShell.Header className="backdrop-blur-3xl bg-white/100 border-b-0 pt-3">
-        <Box className="sm:hidden">
+        <Box className="md:hidden">
           <AppShell.Section>
             <div className="flex items-center justify-between h-full flex-wrap px-4">
               <Flex className="items-center justify-start gap-2">
@@ -88,7 +88,7 @@ export function Shell({
           </AppShell.Section>
         </Box>
 
-        <Box className="hidden sm:block">
+        <Box className="hidden md:block">
           <Group
             align="center"
             justify="space-between"

@@ -12,7 +12,7 @@ export interface User {
     last_name: string;
     is_active: boolean;
     is_superuser: boolean;
-    user_token: string;
+    phone_number?: string
     created_at: Date | string
     hospital?: Hospital
 }

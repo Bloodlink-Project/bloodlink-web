@@ -14,6 +14,65 @@ export const hospitalSliceApi = slice.injectEndpoints({
             query: (data) => `/hospitals/${data?.hospitalId}/contact`,
         }),
 
+        getHospitalStaff: builder.query<any, { hospitalId: string }>({
+            query: (data) => `/hospitals/${data?.hospitalId}/staff`,
+            providesTags: (result, error, { hospitalId }) => [
+                { type: 'hospital-staff' as any, id: hospitalId },
+                { type: 'hospital-staff' as any, id: 'LIST' },
+            ],
+        }),
+
+        getHospitalUser: builder.query<any, { hospitalId: string, staffId: string }>({
+            query: (data) => `/hospitals/${data?.hospitalId}/staff/${data?.staffId}`,
+            providesTags: (result, error, { hospitalId }) => [
+                { type: 'hospital-staff' as any, id: hospitalId },
+                { type: 'hospital-staff' as any, id: 'LIST' },
+            ],
+        }),
+
+        getHospitalRoles: builder.query<any, { hospitalId: string }>({
+            query: (data) => `/hospitals/${data?.hospitalId}/roles`,
+            providesTags: (result, error, { hospitalId }) => [
+                { type: 'hospital-roles' as any, id: hospitalId },
+                { type: 'hospital-roles' as any, id: 'LIST' },
+            ],
+        }),
+
+        createHospitalStaff: builder.mutation<User, { hospitalId: string, data: Partial<User> }>({
+            query: (data) => ({
+                url: `/hospitals/${data?.hospitalId}/staff`,
+                method: "POST",
+                body: data.data
+            }),
+            invalidatesTags: (result, error, { hospitalId }) => [
+                { type: 'hospital-staff' as any, id: hospitalId },
+                { type: 'hospital-staff' as any, id: 'LIST' },
+            ],
+        }),
+
+        updateHospitalStaff: builder.mutation<User, { hospitalId: string, staffId: string, data: Partial<User> }>({
+            query: (data) => ({
+                url: `/hospitals/${data?.hospitalId}/staff/${data?.staffId}`,
+                method: "PATCH",
+                body: data.data
+            }),
+            invalidatesTags: (result, error, { hospitalId }) => [
+                { type: 'hospital-staff' as any, id: hospitalId },
+                { type: 'hospital-staff' as any, id: 'LIST' },
+            ],
+        }),
+
+        deleteHospitalStaff: builder.mutation<{ success: boolean; id: string }, { hospitalId: string, staffId: string }>({
+            query: (data) => ({
+                url: `/hospitals/${data?.hospitalId}/staff/${data?.staffId}`,
+                method: "DELETE",
+            }),
+            invalidatesTags: (result, error, { hospitalId }) => [
+                { type: 'hospital-staff' as any, id: hospitalId },
+                { type: 'hospital-staff' as any, id: 'LIST' },
+            ],
+        }),
+
         approveHospital: builder.mutation<Hospital, { hospitalId: string }>({
             query: (data) => ({
                 url: `/hospitals/${data?.hospitalId}`,
@@ -45,16 +104,20 @@ export const hospitalSliceApi = slice.injectEndpoints({
 });
 
 export const {
-    useListQuery,
-    useListByIdQuery,
-    useLazyListQuery,
-    useLazyListByIdQuery,
-    useReadQuery,
-    useLazyReadQuery,
-    useCreateMutation,
-    useUpdateMutation,
-    useDeleteMutation,
+    useListQuery: useGetHospitalsQuery,
+    useLazyListQuery: useLazyGetHospitalsQuery,
+    useReadQuery: useReadHospitalQuery,
+    useLazyReadQuery: useLazyGetHospitalQuery,
+    useCreateMutation: useCreateHospitalMutation,
+    useUpdateMutation: useUpdateHospitalMutation,
+    useDeleteMutation: useDeleteHospitalMutation,
     useApproveHospitalMutation,
     useRejectHospitalMutation,
-    useGetHospitalContactPersonQuery
+    useGetHospitalContactPersonQuery,
+    useGetHospitalStaffQuery,
+    useGetHospitalUserQuery,
+    useGetHospitalRolesQuery,
+    useCreateHospitalStaffMutation,
+    useUpdateHospitalStaffMutation,
+    useDeleteHospitalStaffMutation
 } = hospitalSliceApi;

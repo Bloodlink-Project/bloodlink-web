@@ -8,6 +8,9 @@ export const staffSchema = z.object({
     last_name: z.string({ message: 'Please enter last name' }).min(1, {
         message: 'Please enter last name',
     }),
+    email: z.string({ message: 'Please enter email' }).email({
+        message: 'Please enter valid email',
+    }),
     role: z.string({ message: 'Please enter position' }).min(1, {
         message: 'Please enter position',
     }),

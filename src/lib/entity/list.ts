@@ -5,6 +5,14 @@ export const ENTITY_LIST: EntityStoreConfig[] = [
     {
         entity: 'hospitals',
         baseUrl: `${constants.apiBaseUrl}`,
+        tags: ['hospitals', 'hospital-staff', 'hospital-roles'],
     },
-
+    {
+        entity: 'bloodbank-roles',
+        baseUrl: `${constants.apiBaseUrl}`,
+    },
+    {
+        entity: 'hospital-roles',
+        baseUrl: `${constants.apiBaseUrl}`,
+    }
 ]
