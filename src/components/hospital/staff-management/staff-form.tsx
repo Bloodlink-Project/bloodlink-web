@@ -60,7 +60,7 @@ export default function HospitalStaffFormComponent({
       email: '',
       role: '',
       gender: '',
-      phone_number: '',
+      phone_number: '+251',
     },
   });
 
@@ -99,7 +99,7 @@ export default function HospitalStaffFormComponent({
           hospitalId: user?.hospital?.id ?? '',
           staffId: id,
           data: { ...data, role_id: data.role },
-        });
+        }).unwrap();
         notifications.show({
           message: 'User information updated successfully',
           color: 'green',
@@ -108,7 +108,7 @@ export default function HospitalStaffFormComponent({
         await createStaff({
           hospitalId: user?.hospital?.id ?? '',
           data: { ...data, role_id: data.role },
-        });
+        }).unwrap();
         notifications.show({
           message: 'New user added successfully',
           color: 'green',

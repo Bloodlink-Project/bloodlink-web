@@ -2,11 +2,24 @@
 import BloodBankRoleManagement from '@/components/bloodbank/roles/role-management';
 import BloodbankStaffManagement from '@/components/bloodbank/staff-management/staff-management';
 import { Tabs } from '@mantine/core';
+import { useSearchParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 export default function Settings() {
+  const [currentTab, setCurrentTab] = useState<string | null>('roles');
+
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    if (searchParams.get('tab')) {
+      const tab = searchParams.get('tab') as string;
+      setCurrentTab(tab);
+    }
+  }, [searchParams]);
+
   return (
     <div>
-      <Tabs defaultValue="roles">
+      <Tabs value={currentTab} onChange={(value) => setCurrentTab(value)}>
         <Tabs.List>
           <Tabs.Tab value="roles">Roles and Permissions</Tabs.Tab>
           <Tabs.Tab value="staff">Staff Management</Tabs.Tab>

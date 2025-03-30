@@ -1,4 +1,5 @@
 import { Hospital } from "../hospital/hospital.schema";
+import { BloodBankRole, HospitalRole } from "../role/role.schema";
 
 export enum AccountType {
     Bloodbank = "Bloodbank",
@@ -6,7 +7,7 @@ export enum AccountType {
     Donor = 'Donor'
 };
 export interface User {
-    id: number;
+    id: string;
     email: string;
     first_name: string;
     last_name: string;
@@ -15,4 +16,5 @@ export interface User {
     phone_number?: string
     created_at: Date | string
     hospital?: Hospital
+    role?: HospitalRole | BloodBankRole
 }

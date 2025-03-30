@@ -1,9 +1,11 @@
 'use client';
 
 import { Shell } from '@/components/common/shell';
+import { useRouter } from '@/i18n/navigations';
 import { useAppSelector } from '@/lib/hooks';
+import { AccountType } from '@/lib/schemas/user/user.schema';
 import { LoadingOverlay } from '@mantine/core';
-import React from 'react';
+import React, { useEffect } from 'react';
 
 const menu = [
   {
@@ -43,8 +45,16 @@ export default function HospitalLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { user } = useAppSelector((state) => state.auth);
+  const { user, accountType } = useAppSelector((state) => state.auth);
   const hospital = (user as any)?.hospital;
+
+  const router = useRouter();
+
+  useEffect(() => {
+    if (accountType && accountType !== AccountType.Hospital) {
+      router.push('/dashboard');
+    }
+  }, [accountType, router]);
 
   return (
     <Shell
