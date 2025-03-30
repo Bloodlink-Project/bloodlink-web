@@ -1,5 +1,10 @@
+'use client';
+
 import { Shell } from '@/components/common/shell';
-import React from 'react';
+import { useRouter } from '@/i18n/navigations';
+import { useAppSelector } from '@/lib/hooks';
+import { AccountType } from '@/lib/schemas/user/user.schema';
+import React, { useEffect } from 'react';
 
 const menu = [
   {
@@ -57,6 +62,15 @@ export default function BloodbankLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const router = useRouter();
+  const { accountType } = useAppSelector((state) => state.auth);
+
+  useEffect(() => {
+    if (accountType && accountType !== AccountType.Bloodbank) {
+      router.push('/dashboard');
+    }
+  }, [accountType, router]);
+
   return (
     <Shell menu={menu} title="Blood Bank Dashboard">
       <div className="px-8 py-5">{children}</div>

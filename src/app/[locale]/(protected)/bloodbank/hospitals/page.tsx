@@ -4,7 +4,7 @@ import DetailHeader from '@/components/common/detail-header';
 import { Table } from '@/components/data-tables/table';
 import { theme } from '@/config/theme';
 import { useRouter } from '@/i18n/navigations';
-import { useListQuery as useGetHospitalsQuery } from '@/lib/api/hospital/hospital.api';
+import { useGetHospitalsQuery } from '@/lib/api/hospital/hospital.api';
 import { useAppSelector } from '@/lib/hooks';
 import { statusColors } from '@/shared/status-colors';
 import { Badge, Stack } from '@mantine/core';

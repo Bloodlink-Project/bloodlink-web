@@ -5,6 +5,7 @@ import { baseQuery } from '../base-query';
 export interface EntityStoreConfig {
     entity: string;
     baseUrl: string;
+    tags?: string[]
 }
 
 interface EntityApi {
@@ -19,10 +20,10 @@ const entityApi: EntityApi = {
     middleware: [],
 };
 
-ENTITY_LIST.forEach(({ entity, baseUrl }: EntityStoreConfig) => {
+ENTITY_LIST.forEach(({ entity, baseUrl, tags = [] }: EntityStoreConfig) => {
     const api = createApi({
         reducerPath: entity,
-        tagTypes: [entity],
+        tagTypes: [entity, ...tags],
         baseQuery: baseQuery(baseUrl),
         endpoints: () => ({}),
     });

@@ -8,6 +8,7 @@ export default function StaffForm() {
 
   return (
     <StaffFormComponent
+      id={decodeURIComponent(id)}
       mode={decodeURIComponent(id) === '+' ? 'create' : 'update'}
     />
   );
