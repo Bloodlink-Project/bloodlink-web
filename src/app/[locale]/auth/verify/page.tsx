@@ -66,7 +66,7 @@ export default function ConfirmPasswordReset() {
       }).unwrap();
       notifications.show({
         title: 'Success!',
-        message: 'Your password is updated. Please logged in.',
+        message: 'Your password is updated. Please log in.',
         color: 'green',
       });
       router.push('/auth/login?type=' + accountType);
