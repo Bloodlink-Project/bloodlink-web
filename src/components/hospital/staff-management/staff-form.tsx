@@ -105,10 +105,6 @@ export default function HospitalStaffFormComponent({
           color: 'green',
         });
       } else {
-        console.log({
-          hospitalId: user?.hospital?.id ?? '',
-          data: { ...data, role_id: data.role },
-        });
         await createStaff({
           hospitalId: user?.hospital?.id ?? '',
           data: { ...data, role_id: data.role },

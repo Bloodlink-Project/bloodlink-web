@@ -114,6 +114,20 @@ export const createEntitySlice = <T extends Entity>(
                         const { id, ...body } = data;
                         return {
                             url: `/${entityName.toLowerCase()}/${id}`,
+                            method: 'PATCH',
+                            body,
+                        };
+                    },
+                    invalidatesTags: (result, error, { id }) => [
+                        { type: entityName, id },
+                    ],
+                }),
+
+                wholeUpdate: builder.mutation<T, Partial<T>>({
+                    query(data) {
+                        const { id, ...body } = data;
+                        return {
+                            url: `/${entityName.toLowerCase()}/${id}`,
                             method: 'PUT',
                             body,
                         };

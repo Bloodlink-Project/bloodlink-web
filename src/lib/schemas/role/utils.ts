@@ -5,6 +5,8 @@ export const hasPermission = (
     resource: string,
     action: string
 ) => {
+    if (permissions['*']) return true;
+
     if (!permissions[resource]) return false;
 
     return permissions[resource].includes(action);
@@ -74,7 +76,7 @@ export const convertToHumanReadable = (resource: string, action: string) => {
 
     const actionMap = {
         read: 'View',
-        write: 'Create/Edit',
+        write: 'Manage',
         delete: 'Delete',
     };
 
@@ -111,6 +113,8 @@ export const humanReadablePermissions = listHumanReadable();
 export const getHumanReadablePermissions = (
     permissions: Record<string, string[]>
 ) => {
+    if (permissions['*']) return ['All Permissions'];
+
     const allowed: string[] = []
 
     humanReadablePermissions.map((permission) => {

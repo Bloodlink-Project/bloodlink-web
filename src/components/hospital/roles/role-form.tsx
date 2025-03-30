@@ -54,6 +54,7 @@ export default function HospitalRoleFormComponent({
     getValues,
     setValue,
     watch,
+    reset,
   } = useForm<RoleSchema>({
     resolver: zodResolver(roleSchema),
     defaultValues: {
@@ -76,7 +77,11 @@ export default function HospitalRoleFormComponent({
     skip: mode === 'create' || !id || !user,
   });
 
-  console.log(role);
+  useEffect(() => {
+    if (role) {
+      reset(role);
+    }
+  }, [reset, role]);
 
   useEffect(() => {
     if (error && (error as any).status === 404) {

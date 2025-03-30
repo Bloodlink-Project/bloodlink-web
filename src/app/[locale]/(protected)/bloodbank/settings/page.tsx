@@ -1,4 +1,5 @@
 'use client';
+import BloodBankRoleManagement from '@/components/bloodbank/roles/role-management';
 import BloodbankStaffManagement from '@/components/bloodbank/staff-management/staff-management';
 import { Tabs } from '@mantine/core';
 
@@ -14,7 +15,7 @@ export default function Settings() {
         </Tabs.List>
 
         <Tabs.Panel value="roles" mt="xl">
-          Roles and Permissions settings (Coming Soon)
+          <BloodBankRoleManagement />
         </Tabs.Panel>
         <Tabs.Panel value="staff" mt="xl">
           <BloodbankStaffManagement />
