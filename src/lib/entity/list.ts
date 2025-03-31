@@ -20,4 +20,12 @@ export const ENTITY_LIST: EntityStoreConfig[] = [
         baseUrl: `${constants.apiBaseUrl}/bloodbank`,
         tags: ['staff'],
     },
+    {
+        entity: 'blood-test-types',
+        baseUrl: `${constants.apiBaseUrl}`
+    },
+    {
+        entity: 'blood-tests',
+        baseUrl: `${constants.apiBaseUrl}`
+    },
 ]

@@ -32,6 +32,12 @@ const menu = [
     inactiveImage: '/InventoryInactive.png',
   },
   {
+    label: 'Blood Tests',
+    url: '/bloodbank/blood-test-types',
+    activeImage: '/InventoryActive.png',
+    inactiveImage: '/InventoryInactive.png',
+  },
+  {
     label: 'Donation Report',
     url: '/bloodbank/donation-report',
     activeImage: '/DonationReportActive.png',
@@ -43,12 +49,14 @@ const menu = [
     activeImage: '/RecommendationActive.png',
     inactiveImage: '/RecommendationInactive.png',
   },
-  {
-    label: 'Staff',
-    url: '/bloodbank/staff',
-    activeImage: '/AddUserActive.png',
-    inactiveImage: '/AddUserInactive.png',
-  },
+
+  // {
+  //   label: 'Staff',
+  //   url: '/bloodbank/staff',
+  //   activeImage: '/AddUserActive.png',
+  //   inactiveImage: '/AddUserInactive.png',
+  // },
+
   {
     label: 'Settings',
     url: '/bloodbank/settings',

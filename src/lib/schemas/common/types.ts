@@ -12,3 +12,6 @@ export type PriorityType = typeof PriorityTypes[number];
 
 export const StatusTypes = ['Pending', 'Completed', 'Cancelled', 'Approved'] as const;
 export type StatusType = typeof StatusTypes[number];
+
+export const FieldTypes = ['Text', 'Number', 'Date'] as const
+export type FieldType = typeof FieldTypes[number];
