@@ -16,3 +16,13 @@ export function previousYear(date: Date | null) {
 
     return new Date(d.setFullYear(d.getFullYear() - 1));
 }
+
+export function getFormattedDate(date: Date | string | null) {
+    if (!date) return '';
+
+    return new Date(date).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+    })
+}
