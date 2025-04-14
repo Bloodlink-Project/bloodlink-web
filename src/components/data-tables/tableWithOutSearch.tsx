@@ -1,15 +1,14 @@
-"use client"
+'use client';
 
-import { useState } from "react";
-import cx from "clsx";
-import { ScrollArea, Table } from "@mantine/core";
-import { IconExternalLink, IconEye } from "@tabler/icons-react"; 
-import { useRouter } from "next/navigation"; 
-import classes from "./TableScrollArea.module.css";
+import cx from 'clsx';
+import { Table } from '@mantine/core';
+import { IconExternalLink } from '@tabler/icons-react';
+import { useRouter } from 'next/navigation';
+import classes from './TableScrollArea.module.css';
 
 interface Column {
   key: string;
-  label?: string; 
+  label?: string;
 }
 
 interface TableProps {
@@ -18,45 +17,46 @@ interface TableProps {
   height?: number;
 }
 
-export function CustomTable({ columns, data, height = 300 }: TableProps) {
+export function CustomTable({ columns, data }: TableProps) {
   const router = useRouter();
 
   return (
-      <Table miw={500}>
-        <Table.Thead className={cx(classes.header)}>
-          <Table.Tr>
-            {columns.map((col, index) => (
-              <Table.Th key={col.key}>{col.label || (index === columns.length - 1 ? "" : col.label)}</Table.Th>
+    <Table miw={500}>
+      <Table.Thead className={cx(classes.header)}>
+        <Table.Tr>
+          {columns.map((col, index) => (
+            <Table.Th key={col.key}>
+              {col.label || (index === columns.length - 1 ? '' : col.label)}
+            </Table.Th>
+          ))}
+        </Table.Tr>
+      </Table.Thead>
+      <Table.Tbody>
+        {data.map((row, rowIndex) => (
+          <Table.Tr
+            key={rowIndex}
+            onClick={() => router.push(`bloodbank/inventory/detail/${row.id}`)}
+            className={`cursor-pointer transition-all duration-300 ${
+              rowIndex % 2 === 0
+                ? 'bg-gray-500 hover:bg-gray-100'
+                : 'bg-white hover:bg-gray-200'
+            } !important`}
+          >
+            {columns.map((col, colIndex) => (
+              <Table.Td key={col.key}>
+                {colIndex === columns.length - 1 ? (
+                  <IconExternalLink
+                    className="text-blue-300 hover:text-blue-500 cursor-pointer"
+                    onClick={() => router.push(`/details/${row.id}`)}
+                  />
+                ) : (
+                  row[col.key]
+                )}
+              </Table.Td>
             ))}
           </Table.Tr>
-        </Table.Thead>
-        <Table.Tbody>
-          {data.map((row, rowIndex) => (
-            <Table.Tr
-              key={rowIndex}
-              onClick={() => router.push(`bloodbank/inventory/detail/${row.id}`)}
-              className={`cursor-pointer transition-all duration-300 ${
-                rowIndex % 2 === 0 ? "bg-gray-500 hover:bg-gray-100" : "bg-white hover:bg-gray-200"
-              } !important`}
-
-            >
-              {columns.map((col, colIndex) => (
-                <Table.Td
-                  key={col.key}
-                >
-                  {colIndex === columns.length - 1 ? (
-                    <IconExternalLink
-                      className="text-blue-300 hover:text-blue-500 cursor-pointer"
-                      onClick={() => router.push(`/details/${row.id}`)}
-                    />
-                  ) : (
-                    row[col.key]
-                  )}
-                </Table.Td>
-              ))}
-            </Table.Tr>
-          ))}
-        </Table.Tbody>
-      </Table>
+        ))}
+      </Table.Tbody>
+    </Table>
   );
 }
