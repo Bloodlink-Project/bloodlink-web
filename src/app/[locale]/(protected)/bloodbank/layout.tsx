@@ -33,6 +33,12 @@ const menu = [
     inactiveImage: '/DonationReportInactive.png',
   },
   {
+    label: 'Donation Center',
+    url: '/bloodbank/donation-centers',
+    activeImage: '/CollectionCenterActive.png',
+    inactiveImage: '/CollectionCenterInactive.png',
+  },
+  {
     label: 'Recommendations',
     url: '/bloodbank/recommendations',
     activeImage: '/RecommendationActive.png',
