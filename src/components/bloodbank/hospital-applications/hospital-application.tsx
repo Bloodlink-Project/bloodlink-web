@@ -16,7 +16,7 @@ import React from 'react';
 import {
   useApproveHospitalMutation,
   useGetHospitalContactPersonQuery,
-  useReadQuery as useHospitalReadQuery,
+  useReadHospitalQuery,
   useRejectHospitalMutation,
 } from '@/lib/api/hospital/hospital.api';
 import { useAppSelector } from '@/lib/hooks';
@@ -43,7 +43,7 @@ export default function HospitalApplicationReviewFormComponent({
   };
 
   const user = useAppSelector((state) => state.auth.user);
-  const { data: hospital, isLoading: isHospitalLoading } = useHospitalReadQuery(
+  const { data: hospital, isLoading: isHospitalLoading } = useReadHospitalQuery(
     id,
     { skip: !user }
   );

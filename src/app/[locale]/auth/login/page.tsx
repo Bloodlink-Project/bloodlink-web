@@ -1,12 +1,12 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from '@/i18n/navigations';
 import Image from 'next/image';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { login } from '@/actions/auth';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { LoginSchema, loginSchema } from '@/lib/schemas/auth/auth.schema';
 import { notifications } from '@mantine/notifications';
 import {
@@ -28,6 +28,7 @@ const Login = () => {
     },
   });
 
+  const searchParams = useSearchParams();
   const [accountType, setAccountType] = React.useState<AccountType>(
     AccountType.Bloodbank
   );
@@ -35,6 +36,17 @@ const Login = () => {
   const [isLoading, setIsLoading] = React.useState(false);
   const router = useRouter();
   const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    const types = {
+      hospital: 'Hospital',
+      donor: 'Donor',
+      bloodbank: 'Bloodbank',
+    };
+    if (Object.keys(types).includes(searchParams.get('type') ?? '')) {
+      setAccountType(types[searchParams.get('type') ?? ''] as AccountType);
+    }
+  }, [searchParams]);
 
   const onSubmit = async (data: LoginSchema) => {
     try {

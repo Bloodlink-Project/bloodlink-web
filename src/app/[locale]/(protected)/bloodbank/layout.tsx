@@ -1,5 +1,10 @@
+'use client';
+
 import { Shell } from '@/components/common/shell';
-import React from 'react';
+import { useRouter } from '@/i18n/navigations';
+import { useAppSelector } from '@/lib/hooks';
+import { AccountType } from '@/lib/schemas/user/user.schema';
+import React, { useEffect } from 'react';
 
 const menu = [
   {
@@ -27,6 +32,12 @@ const menu = [
     inactiveImage: '/InventoryInactive.png',
   },
   {
+    label: 'Blood Tests',
+    url: '/bloodbank/blood-test-types',
+    activeImage: '/InventoryActive.png',
+    inactiveImage: '/InventoryInactive.png',
+  },
+  {
     label: 'Donation Report',
     url: '/bloodbank/donation-report',
     activeImage: '/DonationReportActive.png',
@@ -44,12 +55,14 @@ const menu = [
     activeImage: '/RecommendationActive.png',
     inactiveImage: '/RecommendationInactive.png',
   },
-  {
-    label: 'Staff',
-    url: '/bloodbank/staff',
-    activeImage: '/AddUserActive.png',
-    inactiveImage: '/AddUserInactive.png',
-  },
+
+  // {
+  //   label: 'Staff',
+  //   url: '/bloodbank/staff',
+  //   activeImage: '/AddUserActive.png',
+  //   inactiveImage: '/AddUserInactive.png',
+  // },
+
   {
     label: 'Settings',
     url: '/bloodbank/settings',
@@ -63,6 +76,15 @@ export default function BloodbankLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const router = useRouter();
+  const { accountType } = useAppSelector((state) => state.auth);
+
+  useEffect(() => {
+    if (accountType && accountType !== AccountType.Bloodbank) {
+      router.push('/dashboard');
+    }
+  }, [accountType, router]);
+
   return (
     <Shell menu={menu} title="Blood Bank Dashboard">
       <div className="px-8 py-5">{children}</div>

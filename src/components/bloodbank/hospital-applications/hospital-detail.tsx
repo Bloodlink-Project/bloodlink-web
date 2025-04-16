@@ -14,7 +14,7 @@ import {
 import React from 'react';
 import {
   useGetHospitalContactPersonQuery,
-  useReadQuery as useHospitalReadQuery,
+  useReadHospitalQuery,
 } from '@/lib/api/hospital/hospital.api';
 import { useAppSelector } from '@/lib/hooks';
 
@@ -36,7 +36,7 @@ export default function HospitalDetail({
   };
 
   const user = useAppSelector((state) => state.auth.user);
-  const { data: hospital, isLoading: isHospitalLoading } = useHospitalReadQuery(
+  const { data: hospital, isLoading: isHospitalLoading } = useReadHospitalQuery(
     id,
     { skip: !user }
   );

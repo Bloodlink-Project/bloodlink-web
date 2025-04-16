@@ -21,7 +21,28 @@ export const authApi = createApi({
         getCurrentUser: builder.query<User, void>({
             query: () => 'auth/me',
         }),
-    }),
+
+        resetPassword: builder.mutation<void, { accountType: string, email: string }>({
+            query: ({ accountType, email }) => ({
+                url: `auth/${accountType}/reset-password`,
+                method: 'POST',
+                body: { email },
+            }),
+        }),
+
+        verifyPasswordReset: builder.mutation<void, { email: string, accountType: string, token: string; password: string }>({
+            query: ({ accountType, email, token, password }) => ({
+                url: `auth/${accountType}/confirm-reset-password`,
+                method: 'POST',
+                body: { password, email, token },
+            }),
+        }),
+    })
 });
 
-export const { useLazyGetCurrentUserQuery } = authApi;
+
+export const {
+    useLazyGetCurrentUserQuery,
+    useResetPasswordMutation,
+    useVerifyPasswordResetMutation,
+} = authApi;

@@ -38,11 +38,9 @@ export const createEntitySlice = <T extends Entity>(
                             ]
                             : [{ type: entityName, id: 'LIST' }],
                 }),
-                listArchived: builder.query<
-                    EntityCollection<T>,
-                    CollectionQuery | undefined
-                >({
-                    query: (collectionQuery) => {
+
+                listChildren: builder.query<EntityCollection<any>, { subEntityName: string, id: string, collectionQuery?: CollectionQuery }>({
+                    query: ({ id, subEntityName, collectionQuery }) => {
                         let q = '';
                         if (collectionQuery) {
                             const query = encodeCollectionQuery(collectionQuery);
@@ -50,41 +48,46 @@ export const createEntitySlice = <T extends Entity>(
                         }
 
                         return {
-                            url: `/${entityName.toLowerCase()}/archived/items${q}`,
+                            url: `/${entityName.toLowerCase()}/${id}/${subEntityName}${q}`,
                             method: 'GET',
                         };
                     },
-                    providesTags: (result) =>
+                    providesTags: (result, entity, args) =>
                         result
                             ? [
-                                ...result.items.map(({ id }) => ({ type: entityName, id })),
-                                { type: entityName, id: 'LIST' },
+                                ...result?.items?.map(({ id }) => ({ type: args.subEntityName, id })),
+                                { type: args.subEntityName, id: 'LIST' },
                             ]
-                            : [{ type: entityName, id: 'LIST' }],
+                            : [{ type: args.subEntityName, id: 'LIST' }],
                 }),
 
-                listArchivedById: builder.query<
-                    EntityCollection<T>,
-                    { id: string; collectionQuery: CollectionQuery | undefined }
+                readChild: builder.query<
+                    T,
+                    { id: string, subEntityName: string, subItemId: string, collectionQuery?: CollectionQuery | undefined }
                 >({
-                    query: ({ id, collectionQuery }) => {
+                    query: ({ id, subEntityName, collectionQuery, subItemId }) => {
                         let q = '';
                         if (collectionQuery) {
                             const query = encodeCollectionQuery(collectionQuery);
                             q = `?q=${query}`;
                         }
                         return {
-                            url: `/${entityName.toLowerCase()}/list/archived/items/${id}${q}`,
+                            url: `/${entityName.toLowerCase()}/${id}/${subEntityName}/${subItemId}${q}`,
                             method: 'GET',
                         };
                     },
-                    providesTags: (result) =>
-                        result
-                            ? [
-                                ...result.items.map(({ id }) => ({ type: entityName, id })),
-                                { type: entityName, id: 'LIST' },
-                            ]
-                            : [{ type: entityName, id: 'LIST' }],
+                    providesTags: (result, entity, args) => [{ type: args.subEntityName, id: args.subItemId }],
+                }),
+
+                createChild: builder.mutation<any, { body: Partial<any>, subEntityName: string, id: string }>({
+                    query({ body, subEntityName, id }) {
+                        return {
+                            url: `/${entityName.toLowerCase()}/${id}/${subEntityName}`,
+                            method: 'POST',
+                            body,
+                        };
+                    },
+                    invalidatesTags: (result, r, args) => [{ type: args.subEntityName, id: 'LIST' }],
                 }),
 
                 read: builder.query<T, string>({
@@ -94,6 +97,7 @@ export const createEntitySlice = <T extends Entity>(
                     }),
                     providesTags: (result, error, id) => [{ type: entityName, id }],
                 }),
+
                 create: builder.mutation<T, Partial<T>>({
                     query(body) {
                         return {
@@ -104,7 +108,22 @@ export const createEntitySlice = <T extends Entity>(
                     },
                     invalidatesTags: [{ type: entityName, id: 'LIST' }],
                 }),
+
                 update: builder.mutation<T, Partial<T>>({
+                    query(data) {
+                        const { id, ...body } = data;
+                        return {
+                            url: `/${entityName.toLowerCase()}/${id}`,
+                            method: 'PATCH',
+                            body,
+                        };
+                    },
+                    invalidatesTags: (result, error, { id }) => [
+                        { type: entityName, id },
+                    ],
+                }),
+
+                wholeUpdate: builder.mutation<T, Partial<T>>({
                     query(data) {
                         const { id, ...body } = data;
                         return {
@@ -117,15 +136,7 @@ export const createEntitySlice = <T extends Entity>(
                         { type: entityName, id },
                     ],
                 }),
-                restore: builder.mutation<T, string>({
-                    query(id) {
-                        return {
-                            url: `/${entityName.toLowerCase()}/restore/${id}`,
-                            method: 'PATCH',
-                        };
-                    },
-                    invalidatesTags: (result, error, id) => [{ type: entityName, id }],
-                }),
+
                 delete: builder.mutation<{ success: boolean; id: string }, string>({
                     query(id) {
                         return {
@@ -134,29 +145,6 @@ export const createEntitySlice = <T extends Entity>(
                         };
                     },
                     invalidatesTags: (result, error, id) => [{ type: entityName, id }],
-                }),
-                listById: builder.query<
-                    EntityCollection<T>,
-                    { id: string; collectionQuery: CollectionQuery | undefined }
-                >({
-                    query: ({ id, collectionQuery }) => {
-                        let q = '';
-                        if (collectionQuery) {
-                            const query = encodeCollectionQuery(collectionQuery);
-                            q = `?q=${query}`;
-                        }
-                        return {
-                            url: `/${entityName.toLowerCase()}/list/${id}${q}`,
-                            method: 'GET',
-                        };
-                    },
-                    providesTags: (result) =>
-                        result
-                            ? [
-                                ...result.items.map(({ id }) => ({ type: entityName, id })),
-                                { type: entityName, id: 'LIST' },
-                            ]
-                            : [{ type: entityName, id: 'LIST' }],
                 }),
             };
         },
