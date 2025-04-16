@@ -30,6 +30,6 @@ export const ENTITY_LIST: EntityStoreConfig[] = [
     },
     {
         entity: 'donation-centers',
-        baseUrl: `${constants.apiBaseUrl}/donation-centers`,
+        baseUrl: `${constants.apiBaseUrl}`,
     }
 ]

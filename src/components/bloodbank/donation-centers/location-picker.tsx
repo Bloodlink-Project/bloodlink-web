@@ -1,8 +1,14 @@
-import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
-import dynamic from "next/dynamic";
-import "leaflet/dist/leaflet.css";
-import { Icon } from "leaflet";
-
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  useMapEvents,
+  useMap,
+} from 'react-leaflet';
+import dynamic from 'next/dynamic';
+import 'leaflet/dist/leaflet.css';
+import { Icon } from 'leaflet';
+import { useEffect } from 'react';
 
 interface LocationPickerProps {
   latitude: number | null;
@@ -10,10 +16,7 @@ interface LocationPickerProps {
   onLocationSelect: (lat: number, lng: number) => void;
 }
 
-const MapSearch = dynamic(
-  () => import('./search-control'),
-  { ssr: false }
-);
+const MapSearch = dynamic(() => import('./search-control'), { ssr: false });
 
 const LocationPicker = ({
   latitude,
@@ -33,11 +36,23 @@ const LocationPicker = ({
     return null;
   };
 
+  const MapUpdater = () => {
+    const map = useMap();
+
+    useEffect(() => {
+      if (latitude !== null && longitude !== null) {
+        map.flyTo([latitude, longitude], map.getZoom());
+      }
+    }, [map]);
+
+    return null;
+  };
+
   return (
     <MapContainer
       center={[9.03, 38.74]}
       zoom={7}
-      style={{ height: "400px", width: "100%", zIndex: 0, margin:"0.8rem" }}
+      style={{ height: '400px', width: '100%', zIndex: 0, margin: '0.8rem' }}
     >
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -48,7 +63,7 @@ const LocationPicker = ({
           position={position}
           icon={
             new Icon({
-              iconUrl: "/markerIcon.png",
+              iconUrl: '/markerIcon.png',
               iconSize: [25, 31],
               iconAnchor: [12, 41],
             })
@@ -56,7 +71,8 @@ const LocationPicker = ({
         />
       )}
       <MapEvents />
-      <MapSearch onLocationSelect = {onLocationSelect}/>
+      <MapUpdater />
+      <MapSearch onLocationSelect={onLocationSelect} />
     </MapContainer>
   );
 };

@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
-import { useMap } from "react-leaflet";
-import { OpenStreetMapProvider } from "leaflet-geosearch";
-import { TextInput, Loader, Paper, List, ThemeIcon } from "@mantine/core";
-import { IconPointFilled } from "@tabler/icons-react";
+import { useEffect, useState } from 'react';
+import { useMap } from 'react-leaflet';
+import { OpenStreetMapProvider } from 'leaflet-geosearch';
+import { TextInput, Loader, Paper, List, ThemeIcon } from '@mantine/core';
+import { IconPointFilled } from '@tabler/icons-react';
 
 interface SearchResult {
   x: number;
@@ -13,7 +13,7 @@ interface SearchResult {
 
 const SearchControl = ({ onLocationSelect }) => {
   const map = useMap();
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResult[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const provider = new OpenStreetMapProvider();
@@ -27,7 +27,7 @@ const SearchControl = ({ onLocationSelect }) => {
         const searchResults = await provider.search({ query });
         setResults(searchResults as SearchResult[]);
       } catch (error) {
-        console.error("Search error:", error);
+        console.error('Search error:', error);
       } finally {
         setIsLoading(false);
       }
@@ -35,7 +35,7 @@ const SearchControl = ({ onLocationSelect }) => {
 
     const debounceTimer = setTimeout(search, 500);
     return () => clearTimeout(debounceTimer);
-  }, [query]);
+  }, [provider, query]);
 
   const handleResultSelect = (result: SearchResult) => {
     setQuery(result.label);
@@ -52,7 +52,7 @@ const SearchControl = ({ onLocationSelect }) => {
         onChange={(e) => setQuery(e.currentTarget.value)}
         rightSection={isLoading ? <Loader size="sm" /> : null}
         classNames={{
-          input: "rounded-full shadow-lg border-gray-300",
+          input: 'rounded-full shadow-lg border-gray-300',
         }}
         style={{
           zIndex: 1001,
@@ -79,10 +79,10 @@ const SearchControl = ({ onLocationSelect }) => {
                 }
               >
                 <div className="text-sm font-medium text-gray-900">
-                  {result.label.split(", ").slice(0, 2).join(", ")}
+                  {result.label.split(', ').slice(0, 2).join(', ')}
                 </div>
                 <div className="text-xs text-gray-500">
-                  {result.label.split(", ").slice(2).join(", ")}
+                  {result.label.split(', ').slice(2).join(', ')}
                 </div>
               </List.Item>
             ))}
