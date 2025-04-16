@@ -35,7 +35,7 @@ export function CustomTable({ columns, data }: TableProps) {
         {data.map((row, rowIndex) => (
           <Table.Tr
             key={rowIndex}
-            onClick={() => router.push(`bloodbank/inventory/detail/${row.id}`)}
+            onClick={() => router.push(`/bloodbank/inventory/detail/${row.id}`)}
             className={`cursor-pointer transition-all duration-300 ${
               rowIndex % 2 === 0
                 ? 'bg-gray-500 hover:bg-gray-100'
