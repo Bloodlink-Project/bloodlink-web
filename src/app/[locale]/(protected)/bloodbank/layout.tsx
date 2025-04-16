@@ -38,8 +38,8 @@ const menu = [
     inactiveImage: '/InventoryInactive.png',
   },
   {
-    label: 'Donation Report',
-    url: '/bloodbank/donation-report',
+    label: 'Blood Requests',
+    url: '/bloodbank/blood-requests',
     activeImage: '/DonationReportActive.png',
     inactiveImage: '/DonationReportInactive.png',
   },
