@@ -1,16 +1,17 @@
-'use client';
-import Image from 'next/image';
-import { useState } from 'react';
-import React from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBars, faTimes } from '@fortawesome/free-solid-svg-icons';
-import { useAppSelector } from '@/lib/hooks';
-import Footer from '@/components/common/footer';
-import CTACard from '@/components/home/cta-card';
-import CircleCard from '@/components/home/circle-card';
-import { Link } from '@/i18n/navigations';
-import NextLink from 'next/link';
-import { AccountType } from '@/lib/schemas/user/user.schema';
+"use client";
+import Image from "next/image";
+import { useState } from "react";
+import React from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faBars, faTimes } from "@fortawesome/free-solid-svg-icons";
+import { useAppSelector } from "@/lib/hooks";
+import Footer from "@/components/common/footer";
+import CTACard from "@/components/home/cta-card";
+import CircleCard from "@/components/home/circle-card";
+import { Link } from "@/i18n/navigations";
+import NextLink from "next/link";
+import { AccountType } from "@/lib/schemas/user/user.schema";
+import LocationPicker from "@/components/bloodbank/donation-centers/location-picker";
 
 const Home = () => {
   const [showMenu, setShowMenu] = useState(false);
@@ -33,10 +34,10 @@ const Home = () => {
           <div className=" hidden md:block">
             <ul className="flex justify-between items-center gap-10">
               <li className="bg-white px-4 py-1 rounded-2xl">
-                <Link href={'/'}>Home</Link>
+                <Link href={"/"}>Home</Link>
               </li>
               <li>
-                <Link href={'/about'}>About</Link>
+                <Link href={"/about"}>About</Link>
               </li>
             </ul>
           </div>
@@ -72,8 +73,8 @@ const Home = () => {
         <ul
           className={
             showMenu
-              ? 'absolute top-0 left-0 w-full h-screen bg-[#cfdbed] bg-opacity-95 backdrop-blur flex flex-col justify-center items-center'
-              : 'hidden'
+              ? "absolute top-0 left-0 w-full h-screen bg-[#cfdbed] bg-opacity-95 backdrop-blur flex flex-col justify-center items-center"
+              : "hidden"
           }
         >
           <li className="py-6 text-4xl">Home</li>
@@ -105,14 +106,14 @@ const Home = () => {
           <Link
             href={
               accountType === AccountType.Donor
-                ? '/'
+                ? "/"
                 : accountType === AccountType.Bloodbank
-                ? '/bloodbank/dashboard'
-                : '/hospital/dashboard'
+                ? "/bloodbank/dashboard"
+                : "/hospital/dashboard"
             }
           >
             <button className="bg-white py-2 px-5 rounded-xl mt-10 ml-10 shadow-md">
-              {accountType === AccountType.Donor ? 'Donate' : 'Dashboard'}
+              {accountType === AccountType.Donor ? "Donate" : "Dashboard"}
             </button>
           </Link>
           <div className="flex items-center gap-2 py-2">
@@ -196,6 +197,13 @@ const Home = () => {
           link="/"
         />
       </div>
+
+      <LocationPicker
+        points={[
+          { latitude: 8.03, longitude: 38.74, description: "Center 1" },
+          { latitude: 10.05, longitude: 38.76, description: "Center 2" },
+        ]}
+      />
 
       <div className="bg-[#791818] w-full md:w-1/2 text-white p-10 my-44 relative">
         <h1 className="font-bold text-4xl">Download the app</h1>
