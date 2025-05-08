@@ -90,7 +90,13 @@ export default function DonorDetailComponent({ id }: DonorDetailProps) {
               <Text fw={500} size="sm" c="dimmed" style={{ width: '200px' }}>
                 Eligibility Status
               </Text>
-              <Text size="sm">{donor?.is_eligible ? 'Eligible' : 'Not Eligible'}</Text>
+              <Text size="sm">
+                {donor?.is_eligible == true
+                  ? 'Eligible'
+                  : donor?.is_eligible == false
+                  ? 'Not Eligible'
+                  : 'Not Determined'}
+              </Text>
             </Group>
 
             <Group>
@@ -104,4 +110,4 @@ export default function DonorDetailComponent({ id }: DonorDetailProps) {
       </Card>
     </Stack>
   );
-} 
+}

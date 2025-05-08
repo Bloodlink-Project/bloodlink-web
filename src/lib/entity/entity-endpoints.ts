@@ -7,7 +7,12 @@ interface Entity {
 }
 interface EntityCollection<T> {
     items: T[];
-    total: number;
+    search_options?: {
+        ordering: string
+        total_count: number;
+        page: number;
+        page_size: number;
+    };
 }
 
 export const createEntitySlice = <T extends Entity>(

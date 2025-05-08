@@ -11,20 +11,21 @@ import { useAppSelector } from '@/lib/hooks';
 import { getFormattedDate } from '@/shared/date';
 import { Stack } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
-import React from 'react';
+import React, { useCallback } from 'react';
 
 export default function DonorManagement() {
   const user = useAppSelector((state) => state.auth.user);
   const [trigger, { data: donors }] = useLazyDonorListQuery();
   const [deleteDonor] = useDeleteDonorMutation();
 
-  const onRequestChange = async (collectionQuery: CollectionQuery) => {
-    if (user) {
-      await trigger(collectionQuery).unwrap();
-    }
-  };
-
-  console.log('donors', { donors, onRequestChange });
+  const onRequestChange = useCallback(
+    async (collectionQuery: CollectionQuery) => {
+      if (user) {
+        await trigger(collectionQuery);
+      }
+    },
+    [user, trigger]
+  );
 
   const onDelete = async (id: string) => {
     try {
@@ -52,7 +53,9 @@ export default function DonorManagement() {
       />
 
       <Table
-        total={donors?.items?.length ?? 0}
+        total={
+          donors?.search_options?.total_count ?? donors?.items?.length ?? 0
+        }
         data={donors?.items ?? []}
         onDelete={onDelete}
         onRequestChange={onRequestChange}
