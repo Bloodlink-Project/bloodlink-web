@@ -1,41 +1,42 @@
 import DetailHeader from '@/components/common/detail-header';
-import {
-  Button,
-  Card,
-  Flex,
-  Loader,
-  Select,
-  Stack,
-  TextInput,
-  Tooltip,
-} from '@mantine/core';
+import { Button, Card, Flex, Select, Stack, TextInput } from '@mantine/core';
 import React, { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { GenderTypes } from '@/lib/schemas/common/types';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { staffSchema, StaffSchema } from '@/lib/schemas/staff/staff.schema';
-import PhoneNumber from '@/components/common/phone-input/phone-input';
-import { useBloodBankRolesListQuery } from '@/lib/api/role/bloodbank-roles.api';
 import { useAppSelector } from '@/lib/hooks';
-import {
-  useUpdateBloodBankStaffMutation,
-  useBloodBankStaffReadQuery,
-  useCreateBloodBankStaffMutation,
-} from '@/lib/api/bloodbank-staff/bloodbank-staff.api';
 import { useRouter } from '@/i18n/navigations';
 import { notifications } from '@mantine/notifications';
+import { BloodGroup } from '@/lib/schemas/common/types';
+import {
+  useDonorReadQuery,
+  useCreateDonorMutation,
+  useUpdateDonorMutation,
+} from '@/lib/api/donor/donor.api';
+import { z } from 'zod';
 
-interface StaffFormProps {
+const donorSchema = z.object({
+  id: z.string().optional().nullable().default(null),
+  first_name: z.string().min(1, { message: 'First name is required' }),
+  last_name: z.string().min(1, { message: 'Last name is required' }),
+  email: z.string().email({ message: 'Invalid email address' }),
+  phone_number: z.string().optional().nullable(),
+  blood_group: z.nativeEnum(BloodGroup).optional().nullable(),
+  is_eligible: z.boolean().optional().nullable(),
+});
+
+type DonorSchema = z.infer<typeof donorSchema>;
+
+interface FormProps {
   mode: 'create' | 'update';
   id?: string;
 }
 
-export default function DonorFormComponent({ mode, id }: StaffFormProps) {
+export default function DonorFormComponent({ mode, id }: FormProps) {
   const config = {
-    title: mode === 'create' ? 'Add New Donor' : 'Update Donor Info',
+    title: mode === 'create' ? 'Add Donor' : 'Update Donor',
     subTitle:
       mode === 'create'
-        ? 'Send invite for first time donor'
+        ? 'Add new blood donor'
         : 'Update existing donor information',
     showBack: true,
     backUrl: '/bloodbank/donors',
@@ -43,67 +44,61 @@ export default function DonorFormComponent({ mode, id }: StaffFormProps) {
 
   const {
     handleSubmit,
-    register,
     reset,
     control,
     formState: { errors },
-  } = useForm<StaffSchema>({
-    resolver: zodResolver(staffSchema),
+  } = useForm<DonorSchema>({
+    resolver: zodResolver(donorSchema),
     defaultValues: {
       first_name: '',
       last_name: '',
-      role: '',
-      gender: '',
-      phone_number: '+251',
       email: '',
+      phone_number: '',
+      blood_group: undefined,
+      is_eligible: true,
     },
   });
 
   const user = useAppSelector((state) => state.auth.user);
-  const { data: roles, isLoading: isRoleLoading } = useBloodBankRolesListQuery(
-    undefined,
-    {
-      skip: !user,
-    }
-  );
 
-  const { data: staff } = useBloodBankStaffReadQuery(id ?? '', {
+  const { data: donor } = useDonorReadQuery(id ?? '', {
     skip: !user || !id,
   });
 
-  const [createStaff, { isLoading: isCreatingStaff }] =
-    useCreateBloodBankStaffMutation();
-  const [updateStaff, { isLoading: isUpdatingStaff }] =
-    useUpdateBloodBankStaffMutation();
+  const [createDonor, { isLoading: isCreatingDonor }] =
+    useCreateDonorMutation();
+  const [updateDonor, { isLoading: isUpdatingDonor }] =
+    useUpdateDonorMutation();
 
   const router = useRouter();
 
   useEffect(() => {
-    if (staff) {
-      reset({ ...staff, role: staff?.role?.id ?? '' });
+    if (donor) {
+      reset(donor);
     }
-  }, [staff, reset]);
+  }, [donor, reset]);
 
   const onSubmit = async (data: any) => {
     try {
       if (mode === 'update') {
-        await updateStaff({ ...data, role_id: data.role }).unwrap();
+        await updateDonor(data).unwrap();
         notifications.show({
-          message: 'User information updated successfully',
+          message: 'Donor updated successfully',
           color: 'green',
         });
       } else {
-        await createStaff({ ...data, role_id: data.role }).unwrap();
+        await createDonor(data).unwrap();
         notifications.show({
-          message: 'New user added successfully',
+          message: 'New donor added successfully',
           color: 'green',
         });
       }
 
-      router.push('/bloodbank/settings?tab=staff');
+      router.push('/bloodbank/donors');
     } catch (error) {
       notifications.show({
-        message: 'Failed to create or update user',
+        message: 'Failed to create or update donor',
+        color: 'red',
       });
       console.log(error);
     }
@@ -117,16 +112,6 @@ export default function DonorFormComponent({ mode, id }: StaffFormProps) {
         <form onSubmit={handleSubmit(onSubmit)}>
           <Stack>
             <Stack gap={'lg'}>
-              <Flex className="w-3/4 gap-4">
-                <TextInput
-                  label="Reference No"
-                  placeholder="AUTO-GENERATED"
-                  className="w-1/2"
-                  disabled
-                  {...register('id')}
-                />
-              </Flex>
-
               <Flex className="w-3/4 gap-4">
                 <Controller
                   name="first_name"
@@ -144,6 +129,7 @@ export default function DonorFormComponent({ mode, id }: StaffFormProps) {
                     />
                   )}
                 />
+
                 <Controller
                   name="last_name"
                   control={control}
@@ -171,7 +157,6 @@ export default function DonorFormComponent({ mode, id }: StaffFormProps) {
                       name={name}
                       placeholder="Email"
                       label="Email"
-                      type="email"
                       value={value}
                       className="w-1/2"
                       onChange={onChange}
@@ -185,13 +170,12 @@ export default function DonorFormComponent({ mode, id }: StaffFormProps) {
                   name="phone_number"
                   control={control}
                   render={({ field: { name, value, onChange } }) => (
-                    <PhoneNumber
+                    <TextInput
                       name={name}
                       placeholder="Phone Number"
                       label="Phone Number"
-                      value={value}
+                      value={value || ''}
                       className="w-1/2"
-                      withAsterisk
                       onChange={onChange}
                       error={errors?.phone_number?.message}
                     />
@@ -199,66 +183,31 @@ export default function DonorFormComponent({ mode, id }: StaffFormProps) {
                 />
               </Flex>
 
-              <Flex className="w-3/4 pr-4">
+              <Flex className="w-3/4 gap-4">
                 <Controller
-                  name="gender"
+                  name="blood_group"
                   control={control}
                   render={({ field: { name, value, onChange } }) => (
                     <Select
                       name={name}
-                      placeholder="Gender"
-                      label="Gender"
+                      placeholder="Blood Group"
+                      label="Blood Group"
                       value={value}
                       className="w-1/2"
-                      withAsterisk
                       onChange={onChange}
-                      data={GenderTypes}
-                      error={errors?.gender?.message}
+                      withAsterisk
+                      error={errors?.blood_group?.message}
+                      data={Object.values(BloodGroup)}
                     />
                   )}
                 />
               </Flex>
-
-              <Flex className="hidden w-3/4 pr-4">
-                <Controller
-                  name="role"
-                  disabled={isRoleLoading}
-                  control={control}
-                  render={({ field: { name, value, onChange } }) => (
-                    <Flex className="w-1/2" align={'end'} gap={'lg'}>
-                      <Tooltip
-                        label="Please create roles in settings before assigning"
-                        hidden={
-                          !isRoleLoading &&
-                          roles?.items &&
-                          roles?.items?.length > 0
-                        }
-                      >
-                        <Select
-                          name={name}
-                          placeholder="Role"
-                          label="Role"
-                          value={value}
-                          withAsterisk
-                          className="w-full"
-                          onChange={onChange}
-                          data={roles?.items?.map((role) => ({
-                            label: role.name,
-                            value: role.id,
-                          }))}
-                          error={errors?.role?.message}
-                        />
-                      </Tooltip>
-                      {isRoleLoading && <Loader size={'sm'} />}
-                    </Flex>
-                  )}
-                />
-              </Flex>
             </Stack>
+
             <Button
               type="submit"
-              loading={isCreatingStaff || isUpdatingStaff}
-              disabled={isCreatingStaff || isUpdatingStaff}
+              loading={isCreatingDonor || isUpdatingDonor}
+              disabled={isCreatingDonor || isUpdatingDonor}
               className="ml-auto hover:bg-primary-400 transition-all"
             >
               Submit

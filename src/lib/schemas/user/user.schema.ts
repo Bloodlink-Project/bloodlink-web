@@ -1,11 +1,8 @@
 import { Hospital } from "../hospital/hospital.schema";
 import { BloodBankRole, HospitalRole } from "../role/role.schema";
+import { BloodGroup } from "../common/types";
 
-export enum AccountType {
-    Bloodbank = "Bloodbank",
-    Hospital = 'Hospital',
-    Donor = 'Donor'
-};
+
 export interface User {
     id: string;
     email: string;
@@ -17,4 +14,11 @@ export interface User {
     created_at: Date | string
     hospital?: Hospital
     role?: HospitalRole | BloodBankRole
+}
+
+
+export interface Donor extends User {
+    blood_group: BloodGroup;
+    last_donation_date?: Date | string;
+    is_eligible: boolean;
 }

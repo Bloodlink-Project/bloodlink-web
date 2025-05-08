@@ -3,7 +3,7 @@
 import { Shell } from '@/components/common/shell';
 import { useRouter } from '@/i18n/navigations';
 import { useAppSelector } from '@/lib/hooks';
-import { AccountType } from '@/lib/schemas/user/user.schema';
+import { AccountType } from '@/lib/schemas/common/types';
 import { LoadingOverlay } from '@mantine/core';
 import React, { useEffect } from 'react';
 

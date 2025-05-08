@@ -22,7 +22,7 @@ export const createEntitySlice = <T extends Entity>(
                         let q = '';
                         if (collectionQuery) {
                             const query = encodeCollectionQuery(collectionQuery);
-                            q = `?q=${query}`;
+                            q = `?${query}`;
                         }
 
                         return {
@@ -44,7 +44,7 @@ export const createEntitySlice = <T extends Entity>(
                         let q = '';
                         if (collectionQuery) {
                             const query = encodeCollectionQuery(collectionQuery);
-                            q = `?q=${query}`;
+                            q = `?${query}`;
                         }
 
                         return {
@@ -69,7 +69,7 @@ export const createEntitySlice = <T extends Entity>(
                         let q = '';
                         if (collectionQuery) {
                             const query = encodeCollectionQuery(collectionQuery);
-                            q = `?q=${query}`;
+                            q = `?${query}`;
                         }
                         return {
                             url: `/${entityName.toLowerCase()}/${id}/${subEntityName}/${subItemId}${q}`,
