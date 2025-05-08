@@ -10,6 +10,7 @@ import {
   InputBase,
   Pill,
   Tooltip,
+  Loader,
 } from '@mantine/core';
 import {
   IconDots,
@@ -225,7 +226,6 @@ export function Table<T extends object>({
                 ? `Selected ${selectedRecords.length} of ${total}`
                 : `Records ${from} - ${to} of ${totalRecords}`
             }`}
-            {`${config.isFetching}`}
           </Flex>
         )}
         recordsPerPageOptions={PAGE_SIZES}
