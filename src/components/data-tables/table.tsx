@@ -10,7 +10,6 @@ import {
   InputBase,
   Pill,
   Tooltip,
-  Loader,
 } from '@mantine/core';
 import {
   IconDots,

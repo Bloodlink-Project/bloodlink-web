@@ -158,6 +158,7 @@ export default function DonorFormComponent({ mode, id }: FormProps) {
                       name={name}
                       placeholder="Email"
                       label="Email"
+                      type="email"
                       value={value}
                       className="w-1/2"
                       onChange={onChange}
