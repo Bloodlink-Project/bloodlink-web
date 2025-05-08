@@ -33,7 +33,8 @@ interface FormProps {
 
 export default function DonorFormComponent({ mode, id }: FormProps) {
   const config = {
-    title: mode === 'create' ? 'Add Donor' : 'Update Donor',
+    title:
+      mode === 'create' ? 'Register New Donor' : 'Update Donor Information',
     subTitle:
       mode === 'create'
         ? 'Add new blood donor'

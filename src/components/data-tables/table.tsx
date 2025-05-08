@@ -90,6 +90,11 @@ export function Table<T extends object>({
         });
       }
 
+      if (sortBy) {
+        query.ordering = `${sortBy.direction === 'asc' ? '' : '-'}${
+          sortBy.columnAccessor
+        }`;
+      }
       onRequestChange(query);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -214,11 +219,14 @@ export function Table<T extends object>({
         fetching={config?.isFetching}
         onPageChange={(p) => setPage(p)}
         paginationText={({ from, to, totalRecords }) => (
-          <Flex>{`${
-            selectedRecords.length > 0
-              ? `Selected ${selectedRecords.length} of ${total}`
-              : `Records ${from} - ${to} of ${totalRecords}`
-          }`}</Flex>
+          <Flex>
+            {`${
+              selectedRecords.length > 0
+                ? `Selected ${selectedRecords.length} of ${total}`
+                : `Records ${from} - ${to} of ${totalRecords}`
+            }`}
+            {`${config.isFetching}`}
+          </Flex>
         )}
         recordsPerPageOptions={PAGE_SIZES}
         onRecordsPerPageChange={setPageSize}

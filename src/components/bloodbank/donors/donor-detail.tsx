@@ -2,9 +2,18 @@ import DetailHeader from '@/components/common/detail-header';
 import { useDonorReadQuery } from '@/lib/api/donor/donor.api';
 import { useAppSelector } from '@/lib/hooks';
 import { getFormattedDate } from '@/shared/date';
-import { Button, Card, Group, Stack, Text } from '@mantine/core';
+import {
+  ActionIcon,
+  Button,
+  Card,
+  Flex,
+  Group,
+  Stack,
+  Text,
+} from '@mantine/core';
 import { useRouter } from '@/i18n/navigations';
 import React from 'react';
+import { IconEdit } from '@tabler/icons-react';
 
 interface DonorDetailProps {
   id: string;
@@ -36,7 +45,9 @@ export default function DonorDetailComponent({ id }: DonorDetailProps) {
       <Card shadow="sm" radius="sm" p="lg">
         <Stack>
           <Group justify="flex-end">
-            <Button onClick={handleEdit}>Edit Donor</Button>
+            <ActionIcon onClick={handleEdit} variant="outline">
+              <IconEdit size={16} />
+            </ActionIcon>
           </Group>
 
           <Stack gap="lg">
@@ -107,6 +118,19 @@ export default function DonorDetailComponent({ id }: DonorDetailProps) {
             </Group>
           </Stack>
         </Stack>
+
+        {donor?.is_eligible !== false && (
+          <Flex mt="lg" justify={'flex-end'}>
+            <Button
+              color="red"
+              onClick={() => {
+                router.push('/bloodbank/donors');
+              }}
+            >
+              New Donation
+            </Button>
+          </Flex>
+        )}
       </Card>
     </Stack>
   );
