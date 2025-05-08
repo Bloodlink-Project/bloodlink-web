@@ -17,7 +17,7 @@ export function previousYear(date: Date | null) {
     return new Date(d.setFullYear(d.getFullYear() - 1));
 }
 
-export function getFormattedDate(date: Date | string | null) {
+export function getFormattedDate(date?: Date | string | null) {
     if (!date) return '';
 
     return new Date(date).toLocaleDateString('en-US', {

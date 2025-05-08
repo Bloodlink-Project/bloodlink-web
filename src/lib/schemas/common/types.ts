@@ -15,3 +15,79 @@ export type StatusType = typeof StatusTypes[number];
 
 export const FieldTypes = ['Text', 'Number', 'Date'] as const
 export type FieldType = typeof FieldTypes[number];
+
+
+export enum AccountType {
+    Bloodbank = "Bloodbank",
+    Hospital = 'Hospital',
+    Donor = 'Donor'
+};
+
+export enum Gender {
+    MALE = "Male",
+    FEMALE = "Female"
+}
+
+export enum BloodGroup {
+    A_POSITIVE = "A+",
+    A_NEGATIVE = "A-",
+    B_POSITIVE = "B+",
+    B_NEGATIVE = "B-",
+    AB_POSITIVE = "AB+",
+    AB_NEGATIVE = "AB-",
+    O_POSITIVE = "O+",
+    O_NEGATIVE = "O-"
+}
+
+export enum BloodComponent {
+    WHOLE_BLOOD = "Whole Blood",
+    RBCs = "Packed Red Cells (RBCs)",
+    FFP = "Plasma (FFP)",
+    PLATELETS = "Platelets",
+    CRYOPRECIPITATE = "Cryoprecipitate",
+    WBCs = "Granulocytes (WBCs)",
+}
+
+export enum BloodRequestPriority {
+    CRITICAL = "Critical",
+    HIGH = "High",
+    MEDIUM = "Medium",
+    LOW = "Low"
+}
+
+export enum HospitalAccountStatus {
+    PENDING = "Pending",
+    VERIFIED = "Verified",
+    REJECTED = "Rejected"
+}
+
+export enum BloodUnitStatus {
+    AVAILABLE = "Available",
+    USED = "Used",
+    DISCARDED = "Expired"
+}
+
+export enum BloodRequestStatus {
+    PENDING = "Pending",
+    APPROVED = "Approved",
+    REJECTED = "Rejected",
+    CANCELLED = "Cancelled",
+    DISPATCHED = "Dispatched",
+    FULFILLED = "Fulfilled"
+}
+
+export enum DonationStatus {
+    STORED = "stored",
+    TESTED = "tested",
+    QUARANTINED = "quarantined",
+    RESERVED = "reserved",
+    TRANSFERRED = "transferred",
+    USED = "used",
+    EXPIRED = "expired"
+}
+
+export enum NotificationStatus {
+    PENDING = "Pending",
+    SENT = "Sent",
+    FAILED = "Failed"
+}

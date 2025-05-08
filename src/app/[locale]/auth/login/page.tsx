@@ -17,7 +17,7 @@ import {
 } from '@mantine/core';
 import { useAppDispatch } from '@/lib/hooks';
 import { setToken, setUser } from '@/lib/state/auth/slice';
-import { AccountType } from '@/lib/schemas/user/user.schema';
+import { AccountType } from '@/lib/schemas/common/types';
 
 const Login = () => {
   const form = useForm<LoginSchema>({

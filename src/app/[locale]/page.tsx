@@ -10,7 +10,7 @@ import CTACard from '@/components/home/cta-card';
 import CircleCard from '@/components/home/circle-card';
 import { Link } from '@/i18n/navigations';
 import NextLink from 'next/link';
-import { AccountType } from '@/lib/schemas/user/user.schema';
+import { AccountType } from '@/lib/schemas/common/types';
 
 const Home = () => {
   const [showMenu, setShowMenu] = useState(false);

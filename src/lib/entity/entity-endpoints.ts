@@ -7,7 +7,12 @@ interface Entity {
 }
 interface EntityCollection<T> {
     items: T[];
-    total: number;
+    search_options?: {
+        ordering: string
+        total_count: number;
+        page: number;
+        page_size: number;
+    };
 }
 
 export const createEntitySlice = <T extends Entity>(
@@ -22,7 +27,7 @@ export const createEntitySlice = <T extends Entity>(
                         let q = '';
                         if (collectionQuery) {
                             const query = encodeCollectionQuery(collectionQuery);
-                            q = `?q=${query}`;
+                            q = `?${query}`;
                         }
 
                         return {
@@ -44,7 +49,7 @@ export const createEntitySlice = <T extends Entity>(
                         let q = '';
                         if (collectionQuery) {
                             const query = encodeCollectionQuery(collectionQuery);
-                            q = `?q=${query}`;
+                            q = `?${query}`;
                         }
 
                         return {
@@ -69,7 +74,7 @@ export const createEntitySlice = <T extends Entity>(
                         let q = '';
                         if (collectionQuery) {
                             const query = encodeCollectionQuery(collectionQuery);
-                            q = `?q=${query}`;
+                            q = `?${query}`;
                         }
                         return {
                             url: `/${entityName.toLowerCase()}/${id}/${subEntityName}/${subItemId}${q}`,

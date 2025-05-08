@@ -1,27 +1,60 @@
 'use client';
 
-import React from 'react';
+import React, { useCallback } from 'react';
 import { useAppSelector } from '@/lib/hooks';
 import { Table } from '@/components/data-tables/table';
-import { useDonationCentersListQuery } from '@/lib/api/donation-centers/donation-centers.api';
+import {
+  useDeleteDonationCentersMutation,
+  useLazyDonationCentersListQuery,
+} from '@/lib/api/donation-centers/donation-centers.api';
 import { convertToAmPm } from '@/shared/date';
+import { notifications } from '@mantine/notifications';
+import { CollectionQuery } from '@/lib/entity/query';
 
 export default function DonationCentersList() {
   const user = useAppSelector((state) => state.auth.user);
-  const { data } = useDonationCentersListQuery(undefined, {
-    skip: !user,
-  });
+  const [trigger, { data, isFetching, isLoading }] =
+    useLazyDonationCentersListQuery();
+  const [deleteDonationCenter] = useDeleteDonationCentersMutation();
+
+  const onRequestChange = useCallback(
+    async (collectionQuery: CollectionQuery) => {
+      if (user) {
+        await trigger(collectionQuery);
+      }
+    },
+    [user, trigger]
+  );
+
+  const onDelete = async (id: string) => {
+    try {
+      await deleteDonationCenter(id).unwrap();
+      notifications.show({
+        message: 'Donation center deleted successfully',
+        color: 'green',
+      });
+    } catch (error) {
+      console.log(error);
+      notifications.show({
+        message: 'Failed to delete donation center',
+        color: 'red',
+      });
+    }
+  };
 
   return (
     <Table
-      total={data?.items.length}
+      total={data?.search_options?.total_count ?? data?.items?.length ?? 0}
+      onRequestChange={onRequestChange}
+      onDelete={onDelete}
       data={data?.items ?? []}
       config={{
+        isFetching: isFetching || isLoading,
         showNewButton: true,
         baseUrl: 'bloodbank/donation-centers',
         primaryColumn: [
-          { label: 'Status', value: 'status' },
           { label: 'Center Name', value: 'name' },
+          { label: 'Location', value: 'location' },
         ],
         showActionColumn: true,
         columns: [
