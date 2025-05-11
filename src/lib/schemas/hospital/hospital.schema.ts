@@ -13,7 +13,8 @@ export const hospitalSchema = z.object({
     }),
     status: z.string().min(1, {
         message: 'Please select application status',
-    })
+    }),
+    fhir_url: z.string().optional().nullable().default(null),
 })
 export type HospitalSchema = z.infer<typeof hospitalSchema>;
 

@@ -8,6 +8,7 @@ export const cookieNames = {
     accessToken: 'ACCESS_TOKEN',
     refreshToken: 'REFRESH_TOKEN',
     refresh: 'REFRESH',
+    emrSession: 'EMR_SESSION',
 };
 
 export const headerNames = {
