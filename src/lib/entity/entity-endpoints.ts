@@ -103,6 +103,19 @@ export const createEntitySlice = <T extends Entity>(
                     providesTags: (result, error, id) => [{ type: entityName, id }],
                 }),
 
+                bulkCreate: builder.mutation<T[], Partial<T>[] | {
+                    [key: string]: Partial<T>[];
+                }>({
+                    query(body) {
+                        return {
+                            url: `/${entityName.toLowerCase()}/bulk`,
+                            method: 'POST',
+                            body,
+                        };
+                    },
+                    invalidatesTags: [{ type: entityName, id: 'LIST' }],
+                }),
+
                 create: builder.mutation<T, Partial<T>>({
                     query(body) {
                         return {
