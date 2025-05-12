@@ -27,6 +27,12 @@ const menu = [
     inactiveImage: '/InventoryInactive.png',
   },
   {
+    label: 'Patients',
+    url: '/hospital/patients',
+    activeImage: '/DonorActive.png',
+    inactiveImage: '/DonorInactive.png',
+  },
+  {
     label: 'Recommendations',
     url: '/hospital/recommendations',
     activeImage: '/RecommendationActive.png',

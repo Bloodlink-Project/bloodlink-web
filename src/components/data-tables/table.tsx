@@ -235,8 +235,8 @@ export function Table<T extends object>({
           } else if (showActionColumn) {
             router.push(
               config?.detailUrl
-                ? `/${config?.detailUrl}/${record.id}`
-                : `/${config?.baseUrl}/detail/${record.id}`
+                ? `/${config?.detailUrl}/${record.id ?? ''}`
+                : `/${config?.baseUrl}/detail/${record.id ?? ''}`
             );
           }
         }}

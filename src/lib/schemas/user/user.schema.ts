@@ -22,3 +22,18 @@ export interface Donor extends User {
     last_donation_date?: Date | string;
     is_eligible: boolean;
 }
+
+
+export interface Patient {
+    id: string;
+    first_name?: string
+    last_name?: string
+    date_of_birth?: Date | string
+    gender?: string
+    phone_number?: string
+    emr_id?: string
+    hospital_id?: string
+    hospital?: Hospital
+    transfusions?: any[]
+    user_info?: Donor
+}

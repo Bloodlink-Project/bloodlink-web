@@ -1,4 +1,5 @@
 'use client';
+import OpenEMRConnect from '@/components/hospital/data-management/openemr';
 import Profile from '@/components/hospital/profile-settings/profile';
 import RoleManagement from '@/components/hospital/roles/role-management';
 import HospitalStaffManagement from '@/components/hospital/staff-management/staff-management';
@@ -22,7 +23,11 @@ export default function Settings() {
 
   return (
     <div>
-      <Tabs value={currentTab} onChange={(value) => setCurrentTab(value)}>
+      <Tabs
+        value={currentTab}
+        onChange={(value) => setCurrentTab(value)}
+        keepMounted={false}
+      >
         <Tabs.List>
           <Tabs.Tab value="profile">Profile</Tabs.Tab>
           <Tabs.Tab value="roles">Roles and Permissions</Tabs.Tab>
@@ -44,7 +49,7 @@ export default function Settings() {
           Notification settings (Coming Soon)
         </Tabs.Panel>
         <Tabs.Panel value="data" mt="xl">
-          Data management settings (Coming Soon)
+          <OpenEMRConnect />
         </Tabs.Panel>
       </Tabs>
     </div>
