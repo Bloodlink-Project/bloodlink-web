@@ -1,6 +1,7 @@
 import entityApi from "@/lib/entity/api";
 import { createEntitySlice } from "@/lib/entity/entity-endpoints";
 import { Hospital, HospitalAccountStatus } from "@/lib/schemas/hospital/hospital.schema";
+import { FHIRPatientResource } from "@/lib/schemas/types";
 import { User } from "@/lib/schemas/user/user.schema";
 
 const hospitalApi = entityApi.entitySliceApi["hospitals"];
@@ -100,6 +101,39 @@ export const hospitalSliceApi = slice.injectEndpoints({
                 { type: 'hospitals' as any, id: 'LIST' },
             ],
         }),
+
+        registerFhir: builder.mutation<{ client_id: string }, { hospitalId: string, emrBaseUrl: string }>({
+            query: (data) => ({
+                url: `/fhir/${data?.hospitalId}/register`,
+                method: "POST",
+                body: {
+                    emr_base_url: data?.emrBaseUrl,
+                }
+            }),
+            invalidatesTags: (result, error, { hospitalId }) => [
+                { type: 'hospitals' as any, id: hospitalId },
+                { type: 'hospitals' as any, id: 'LIST' },
+            ],
+        }),
+
+        getFhirToken: builder.mutation<{ client_id: string, url: string, access_token: string, refresh_token: string }, { hospitalId: string, username: string, password: string }>({
+            query: (data) => ({
+                url: `/fhir/${data?.hospitalId}/token`,
+                method: "POST",
+                body: {
+                    username: data?.username,
+                    password: data?.password,
+                }
+            }),
+        }),
+
+        getFhirPatients: builder.query<FHIRPatientResource, { hospitalId: string, accessToken: string }>({
+            query: (data) => `/fhir/${data?.hospitalId}/patients?access_token=${data?.accessToken}`,
+            providesTags: (result, error, { hospitalId }) => [
+                { type: 'hospital-patients' as any, id: hospitalId },
+                { type: 'hospital-patients' as any, id: 'LIST' },
+            ],
+        }),
     })
 });
 
@@ -119,5 +153,9 @@ export const {
     useGetHospitalRolesQuery,
     useCreateHospitalStaffMutation,
     useUpdateHospitalStaffMutation,
-    useDeleteHospitalStaffMutation
+    useDeleteHospitalStaffMutation,
+    useRegisterFhirMutation,
+    useGetFhirTokenMutation,
+    useGetFhirPatientsQuery,
+    useLazyGetFhirPatientsQuery,
 } = hospitalSliceApi;

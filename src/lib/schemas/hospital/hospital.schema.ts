@@ -30,5 +30,6 @@ export interface Hospital {
     license_document: string;
     status: HospitalAccountStatus;
     created_at: string | Date;
+    fhir_url?: string;
 }
 

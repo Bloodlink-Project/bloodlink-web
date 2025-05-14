@@ -2,75 +2,110 @@
 
 import { NotificationData } from '@mantine/notifications';
 import { useCallback, useEffect, useState } from 'react';
+import { useGetFhirTokenMutation, useLazyGetFhirPatientsQuery, useRegisterFhirMutation } from '../hospital/hospital.api';
+import { useAppSelector } from '@/lib/hooks';
 
 export const useEmr = (onConnect: () => void) => {
     const [url, setUrl] = useState('');
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
-    const [clientId, setClientId] = useState('');
     const [connected, setConnected] = useState(false);
     const [message, setMessage] = useState<NotificationData>({
         message: '',
     });
-    const [data, setData] = useState<any>(null);
     const [isLoading, setIsLoading] = useState(false);
 
-    useEffect(() => {
-        setIsLoading(true);
-        fetch('/api/openemr/session').then((res) => {
-            if (res.ok) {
-                res.json().then((session) => {
-                    setUrl(session.emrBaseUrl);
-                })
-                setConnected(true);
-                setMessage({ message: 'Connected! You can now import patients.', color: 'green' });
-            }
-            else {
-                setConnected(false);
-            }
-        }).catch((error) => {
-            console.error('Error checking connection:', error);
-            setConnected(false);
-        }).finally(() => {
-            setIsLoading(false);
+    const [accessToken, setAccessToken] = useState<string | null>(null);
+
+    const user = useAppSelector((state) => state.auth.user);
+    const [register] = useRegisterFhirMutation()
+    const [getToken] = useGetFhirTokenMutation()
+    const [getFhirPatients, { data }] = useLazyGetFhirPatientsQuery()
+
+    const loadSession = () => fetch('/api/openemr/session').then((res) => {
+        if (res.ok) {
+            res.json().then((session) => {
+                console.log('Session:', session);
+                setUrl(session.url);
+                setAccessToken(session.access_token);
+            })
+            setConnected(true);
+            setMessage({ message: 'Connected! You can now import patients.', color: 'green' });
         }
-        );
-    }, []);
+        else {
+            setAccessToken(null);
+            setConnected(false);
+        }
+    }).catch((error) => {
+        console.error('Error checking connection:', error);
+        setConnected(false);
+    }).finally(() => {
+        setIsLoading(false);
+    });
+
+    useEffect(() => {
+        if (!user) return;
+
+        if (user?.hospital?.fhir_url) {
+            setUrl(user?.hospital?.fhir_url);
+        }
+
+        setIsLoading(true);
+        loadSession();
+
+    }, [user]);
 
     const handleRegister = useCallback(async () => {
+        if (!user?.hospital?.id) {
+            setMessage({ message: 'Please select a hospital first.' });
+            return;
+        }
+
         setIsLoading(true);
 
         try {
-            const res = await fetch('/api/openemr/register', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ emrBaseUrl: url, username, password }),
-            });
-            const data = await res.json();
-            if (res.ok) {
-                setClientId(data.client_id);
+            console.log('Registering EMR with URL:', url);
+            const { data, error } = await register({
+                emrBaseUrl: url,
+                hospitalId: user?.hospital?.id,
+            })
+
+            if (data) {
                 setMessage({ message: 'Registered successfully. Now approve on OpenEMR dashboard.', color: 'green' });
             } else {
-                setMessage({ message: `Registration failed: ${data.error || 'Unknown error'}` });
+                console.log('Registration error:', error);
+                setMessage({ message: `Registration failed: ${error || 'Unknown error'}` });
             }
         } catch (error) {
             console.error('Error during registration:', error);
         } finally {
             setIsLoading(false);
         }
-    }, [url, username, password]);
+    }, [register, url, user?.hospital?.id]);
 
     const handleToken = useCallback(async () => {
+        if (!user?.hospital?.id) {
+            setMessage({ message: 'Please select a hospital first.' });
+            return;
+        }
+
         setIsLoading(true)
         try {
-            const res = await fetch('/api/openemr/token', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ client_id: clientId, username, password }),
+            const { data } = await getToken({
+                hospitalId: user?.hospital?.id,
+                username,
+                password,
             });
-            await res.json();
-            if (res.ok) {
+
+            if (data) {
+                await fetch('/api/openemr/session', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data),
+                })
+
                 setConnected(true);
+                setAccessToken(data.access_token);
                 setMessage({ message: 'Connected! You can now import patients.', color: 'green' });
                 onConnect()
             } else {
@@ -81,7 +116,7 @@ export const useEmr = (onConnect: () => void) => {
         } finally {
             setIsLoading(false);
         }
-    }, [clientId, username, password, onConnect]);
+    }, [user?.hospital?.id, getToken, username, password, onConnect]);
 
     const handleDisconnect = () => {
         try {
@@ -107,18 +142,43 @@ export const useEmr = (onConnect: () => void) => {
     };
 
     const syncPatients = async () => {
-        setIsLoading(true);
-        setMessage({ message: 'Fetching patients...', color: 'green' });
-        try {
-            const res = await fetch('/api/openemr/patients');
+        if (!user?.hospital?.id) {
+            setMessage({ message: 'Please select a hospital first.' });
+            return;
+        }
 
-            const data = await res.json();
-
-            if (!res.ok) {
-                setMessage({ message: `Failed to fetch patients: ${data.error || 'Unknown error'}` });
+        let access_token = accessToken;
+        if (!access_token) {
+            const res = await fetch('/api/openemr/session')
+            if (res.ok) {
+                const session = await res.json();
+                setAccessToken(session.access_token);
+                access_token = session.access_token;
+            } else {
+                setMessage({ message: 'Please connect first.' });
                 return;
             }
-            setData(data);
+        }
+
+        if (!access_token) {
+            setMessage({ message: 'Please connect first.' });
+            return;
+        }
+
+        setIsLoading(true);
+        setMessage({ message: 'Fetching patients...', color: 'green' });
+
+        try {
+            const { error } = await getFhirPatients({
+                hospitalId: user?.hospital?.id,
+                accessToken: access_token,
+            });
+
+            if (error) {
+                setMessage({ message: `Failed to fetch patients: ${error || 'Unknown error'}` });
+                return;
+            }
+
             setMessage({ message: 'Patients fetched.', color: 'green' });
         } catch (error) {
             console.error('Error fetching patients:', error);
@@ -141,7 +201,6 @@ export const useEmr = (onConnect: () => void) => {
         message,
         setMessage,
         data,
-        setData,
         syncPatients,
         handleDisconnect,
         handleRegister,

@@ -1,16 +1,13 @@
-import { cookieNames } from "@/config";
+import { constants, cookieNames } from "@/config";
 import { cookies } from "next/headers";
 
 export async function GET() {
     const session = (await cookies()).get(cookieNames.emrSession)?.value;
 
     const emrBaseUrl = (session ? JSON.parse(session).url : null);
-    const client_id = (session ? JSON.parse(session).client_id : null);
-    const username = (session ? JSON.parse(session).username : null);
-    const password = (session ? JSON.parse(session).password : null);
     const accessToken = session ? JSON.parse(session).access_token : null;
 
-    if (!emrBaseUrl || !client_id || !username || !password) {
+    if (!emrBaseUrl) {
         return new Response(JSON.stringify({ error: 'Missing required parameters' }), {
             status: 400,
             headers: { 'Content-Type': 'application/json' },
@@ -40,7 +37,8 @@ export async function GET() {
         }
 
         return new Response(JSON.stringify({
-            emrBaseUrl,
+            url: emrBaseUrl,
+            access_token: accessToken,
         }), {
             status: 200,
             headers: { 'Content-Type': 'application/json' },
@@ -48,6 +46,33 @@ export async function GET() {
     } catch (error: any) {
         console.error('Error occurred during API call:', error);
         return new Response(JSON.stringify({ error: 'Internal server error', details: error.message }), {
+            status: 500,
+            headers: { 'Content-Type': 'application/json' },
+        });
+    }
+}
+
+
+
+export async function POST(req: Request) {
+    const { url, access_token, refresh_token } = await req.json();
+
+    try {
+        const emrSession = JSON.stringify({
+            url,
+            access_token,
+            refresh_token,
+        });
+
+        (await cookies()).set(cookieNames.emrSession, emrSession, {
+            httpOnly: true,
+            maxAge: constants.accessTokenMaxAge,
+        });
+
+        return new Response();
+    } catch (error: any) {
+        console.error("EMR Registration failed:", error);
+        return new Response(JSON.stringify({ error: error.message }), {
             status: 500,
             headers: { 'Content-Type': 'application/json' },
         });
