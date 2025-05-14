@@ -8,6 +8,8 @@ import {
   Stack,
   Flex,
   LoadingOverlay,
+  Divider,
+  Text,
 } from '@mantine/core';
 
 import PatientTable from './emr-patient-data';
@@ -83,8 +85,12 @@ export default function OpenEMRConnect() {
         </div>
       </Flex>
 
-      <Group mt="md" className={connected ? '' : 'hidden'}>
-        <Button onClick={syncPatients} leftSection={<IconRotateClockwise2 />}>
+      <Group mt="md">
+        <Button
+          onClick={syncPatients}
+          leftSection={<IconRotateClockwise2 />}
+          disabled={!connected}
+        >
           Sync Patients
         </Button>
       </Group>
@@ -95,21 +101,30 @@ export default function OpenEMRConnect() {
         title="Enter Credentials"
       >
         <Stack>
-          <TextInput
-            label="Username"
-            value={username}
-            onChange={(e) => setUsername(e.currentTarget.value)}
-          />
-          <TextInput
-            label="Password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.currentTarget.value)}
-          />
-          <Group>
+          <Stack mt={6}>
+            <Text className="text-center">
+              Request access from the EMR system.
+            </Text>
             <Button onClick={handleRegister}>Register App</Button>
+          </Stack>
+
+          <Divider my="sm" label="or" labelPosition="center" />
+
+          <Stack>
+            <TextInput
+              label="Username"
+              value={username}
+              onChange={(e) => setUsername(e.currentTarget.value)}
+            />
+            <TextInput
+              label="Password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.currentTarget.value)}
+            />
+
             <Button onClick={handleToken}>Connect</Button>
-          </Group>
+          </Stack>
         </Stack>
       </Modal>
 
