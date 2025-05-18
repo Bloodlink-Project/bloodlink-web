@@ -49,6 +49,7 @@ export default function Hospitals() {
             { label: 'Hospital name', value: 'name' },
             { label: 'Location', value: 'location' },
           ],
+          showDelete: false,
           showActionColumn: true,
           columns: [
             {

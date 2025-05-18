@@ -4,6 +4,7 @@ import { Shell } from '@/components/common/shell';
 import { useRouter } from '@/i18n/navigations';
 import { useAppSelector } from '@/lib/hooks';
 import { AccountType } from '@/lib/schemas/common/types';
+import { PermissionString } from '@/lib/schemas/role/role.schema';
 import { LoadingOverlay } from '@mantine/core';
 import React, { useEffect } from 'react';
 
@@ -13,30 +14,47 @@ const menu = [
     url: '/hospital/dashboard',
     activeImage: '/DashboardActive.png',
     inactiveImage: '/DashboardInactive.png',
+    permissions: [
+      'read:blood_requests',
+      'read:blood_units',
+    ] as PermissionString[],
   },
   {
     label: 'Requests',
     url: '/hospital/requests',
     activeImage: '/DonorActive.png',
     inactiveImage: '/DonorInactive.png',
+    permissions: [
+      'read:blood_requests',
+      'write:blood_requests',
+    ] as PermissionString[],
   },
   {
     label: 'Inventory',
     url: '/hospital/inventory',
     activeImage: '/InventoryActive.png',
     inactiveImage: '/InventoryInactive.png',
+    permissions: [
+      'read:blood_units',
+      'write:blood_units',
+    ] as PermissionString[],
   },
   {
     label: 'Patients',
     url: '/hospital/patients',
     activeImage: '/DonorActive.png',
     inactiveImage: '/DonorInactive.png',
+    permissions: ['read:patients', 'write:patients'] as PermissionString[],
   },
   {
     label: 'Recommendations',
     url: '/hospital/recommendations',
     activeImage: '/RecommendationActive.png',
     inactiveImage: '/RecommendationInactive.png',
+    permissions: [
+      'read:recommendations',
+      'write:recommendations',
+    ] as PermissionString[],
   },
   {
     label: 'Settings',
