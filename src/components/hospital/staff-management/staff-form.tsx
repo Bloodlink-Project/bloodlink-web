@@ -15,7 +15,10 @@ import React, { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { GenderTypes } from '@/lib/schemas/common/types';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { staffSchema, StaffSchema } from '@/lib/schemas/staff/staff.schema';
+import {
+  hospitalStaffSchema,
+  HospitalStaffSchema,
+} from '@/lib/schemas/staff/staff.schema';
 import PhoneNumber from '@/components/common/phone-input/phone-input';
 import { useAppSelector } from '@/lib/hooks';
 import {
@@ -48,12 +51,11 @@ export default function HospitalStaffFormComponent({
 
   const {
     handleSubmit,
-    register,
     control,
     reset,
     formState: { errors },
-  } = useForm<StaffSchema>({
-    resolver: zodResolver(staffSchema),
+  } = useForm<HospitalStaffSchema>({
+    resolver: zodResolver(hospitalStaffSchema),
     defaultValues: {
       first_name: '',
       last_name: '',
@@ -132,16 +134,6 @@ export default function HospitalStaffFormComponent({
         <form onSubmit={handleSubmit(onSubmit)}>
           <Stack>
             <Stack gap={'lg'}>
-              <Flex className="w-3/4 gap-4">
-                <TextInput
-                  label="Reference No"
-                  placeholder="AUTO-GENERATED"
-                  className="w-1/2"
-                  disabled
-                  {...register('id')}
-                />
-              </Flex>
-
               <Flex className="w-3/4 gap-4">
                 <Controller
                   name="first_name"

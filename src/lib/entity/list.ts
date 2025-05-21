@@ -3,6 +3,10 @@ import { EntityStoreConfig } from './api';
 
 export const ENTITY_LIST: EntityStoreConfig[] = [
     {
+        entity: 'regions',
+        baseUrl: `${constants.apiBaseUrl}`,
+    },
+    {
         entity: 'hospitals',
         baseUrl: `${constants.apiBaseUrl}`,
         tags: ['hospitals', 'hospital-staff', 'hospital-roles'],
@@ -39,5 +43,10 @@ export const ENTITY_LIST: EntityStoreConfig[] = [
     {
         entity: 'patients',
         baseUrl: `${constants.apiBaseUrl}`,
+    },
+    {
+        entity: 'donations',
+        baseUrl: `${constants.apiBaseUrl}`,
     }
+
 ]
