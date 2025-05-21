@@ -91,3 +91,20 @@ export enum NotificationStatus {
     SENT = "Sent",
     FAILED = "Failed"
 }
+
+export enum OwningEntityType {
+    BLOODBANK = "bloodbank",
+    COLLECTION_CENTER = "collection_center",
+    HOSPITAL = "hospital"
+}
+
+export enum MovementStatus {
+    INITIATED = 'initiated',
+    SENDER_PENDING = 'sender_pending',
+    READY_FOR_PICKUP = 'ready',
+    IN_TRANSIT = 'in_transit',
+    READY_FOR_RECEIVE = 'arrived',
+    COMPLETED = 'completed',
+    CANCELLED = 'cancelled',
+    REJECTED = 'rejected',
+}

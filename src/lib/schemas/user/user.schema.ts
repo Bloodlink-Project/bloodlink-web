@@ -2,6 +2,7 @@ import { Hospital } from "../hospital/hospital.schema";
 import { BloodBankRole, HospitalRole } from "../role/role.schema";
 import { BloodGroup } from "../common/types";
 import { Region } from "../region/region.schema";
+import { DonationCenter } from "../donation-center/donation-center.schema";
 
 
 export interface User {
@@ -25,8 +26,8 @@ export interface Donor extends User {
 }
 
 export interface BloodBankStaff extends User {
-    region_id: string;
     region?: Region;
+    collection_center?: DonationCenter
 }
 
 

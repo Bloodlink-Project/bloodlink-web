@@ -96,7 +96,7 @@ export default function BloodBankStaffFormComponent({
       reset({
         ...staff,
         role: staff?.role?.id ?? '',
-        region_id: staff?.region_id ?? staff?.region?.id ?? '',
+        region_id: staff?.region?.id ?? '',
       });
     }
   }, [staff, reset]);
