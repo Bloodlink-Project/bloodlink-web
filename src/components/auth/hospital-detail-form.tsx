@@ -141,7 +141,12 @@ export default function HospitalDetailForm({
         )}
       </Stack>
 
-      <Button onClick={handleContinue} mt={18} type="button">
+      <Button
+        onClick={handleContinue}
+        mt={18}
+        type="button"
+        loading={isLoading}
+      >
         Continue
       </Button>
     </div>
