@@ -1,6 +1,7 @@
 import { Hospital } from "../hospital/hospital.schema";
 import { BloodBankRole, HospitalRole } from "../role/role.schema";
 import { BloodGroup } from "../common/types";
+import { Region } from "../region/region.schema";
 
 
 export interface User {
@@ -21,6 +22,11 @@ export interface Donor extends User {
     blood_group: BloodGroup;
     last_donation_date?: Date | string;
     is_eligible: boolean;
+}
+
+export interface BloodBankStaff extends User {
+    region_id: string;
+    region?: Region;
 }
 
 

@@ -30,6 +30,7 @@ export interface HospitalRole {
 
 export const resources = [
     "blood_requests",
+    "donations",
     "blood_units",
     "blood_test_types",
     "blood_tests",

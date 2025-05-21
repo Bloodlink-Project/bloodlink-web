@@ -29,6 +29,13 @@ const menu = [
     permissions: ['read:donors'] as PermissionString[],
   },
   {
+    label: 'Donations',
+    url: '/bloodbank/donations',
+    activeImage: '/InventoryActive.png',
+    inactiveImage: '/InventoryInactive.png',
+    permissions: ['read:donations'] as PermissionString[],
+  },
+  {
     label: 'Inventory',
     url: '/bloodbank/inventory',
     activeImage: '/InventoryActive.png',
@@ -53,7 +60,7 @@ const menu = [
     permissions: ['read:blood_requests'] as PermissionString[],
   },
   {
-    label: 'Donation Center',
+    label: 'Donation Centers',
     url: '/bloodbank/donation-centers',
     activeImage: '/CollectionCenterActive.png',
     inactiveImage: '/CollectionCenterInactive.png',
@@ -66,14 +73,6 @@ const menu = [
     inactiveImage: '/RecommendationInactive.png',
     permissions: ['read:recommendations'] as PermissionString[],
   },
-
-  // {
-  //   label: 'Staff',
-  //   url: '/bloodbank/staff',
-  //   activeImage: '/AddUserActive.png',
-  //   inactiveImage: '/AddUserInactive.png',
-  // },
-
   {
     label: 'Settings',
     url: '/bloodbank/settings',

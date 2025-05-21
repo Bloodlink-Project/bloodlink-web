@@ -10,7 +10,7 @@ import { Stack } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import React from 'react';
 
-export default function BloodbankStaffManagement() {
+export default function BloodBankStaffManagement() {
   const user = useAppSelector((state) => state.auth.user);
   const { data: bloodBankStaff } = useBloodBankStaffListQuery(undefined, {
     skip: !user,
@@ -77,6 +77,12 @@ export default function BloodbankStaffManagement() {
               accessor: 'gender',
               title: 'Gender',
               sortable: true,
+            },
+            {
+              accessor: 'region_id',
+              title: 'Region',
+              sortable: true,
+              render: (row: any) => (row?.region ? row.region?.name : 'N/A'),
             },
           ],
         }}
