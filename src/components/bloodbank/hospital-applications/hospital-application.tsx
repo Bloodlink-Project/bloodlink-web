@@ -106,12 +106,14 @@ export default function HospitalApplicationReviewFormComponent({
   return (
     <Stack>
       <ConfirmDialog
+        close={closeApprove}
         confirm={onApprove}
         opened={approveOpened}
         description="Would you like to approve hospital application?"
         isActionLoading={isHospitalApprovalLoading}
       />
       <ConfirmDialog
+        close={closeReject}
         confirm={onReject}
         opened={rejectOpened}
         description="Would you like to reject hospital application?"

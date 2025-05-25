@@ -21,6 +21,7 @@ export const bloodBankStaffSchema = z.object({
         message: 'Please enter a valid phone number',
     }),
     region_id: z.string({ message: 'Please select region' }).optional().nullable(),
+    collection_center_id: z.string({ message: 'Please select collection center' }).optional().nullable(),
 })
 export type BloodBankStaffSchema = z.infer<typeof bloodBankStaffSchema>;
 

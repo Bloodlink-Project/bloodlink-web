@@ -11,6 +11,7 @@ import {
   Flex,
   Button,
   Accordion,
+  Loader,
 } from '@mantine/core';
 import {
   IconCircleCheck,
@@ -21,8 +22,10 @@ import {
 import { getLocationName, getStatusColor } from './utils';
 import { MovementStatus } from '@/lib/schemas/common/types';
 import TransferLog from './transfer-log';
-import DonationMovementModal from './donation-movement-modal';
+import DonationMovementModal from './modals/donation-movement-modal';
 import { useDisclosure } from '@mantine/hooks';
+import { useDonationMovementListQuery } from '@/lib/api/donation/donation-movement.api';
+import { useAppSelector } from '@/lib/hooks';
 
 export default function DonationMovementTracker({
   donation,
@@ -35,7 +38,20 @@ export default function DonationMovementTracker({
     { toggle: toggleTransferModal, close: closeTransferModal },
   ] = useDisclosure(false);
 
-  if (!donation?.movements?.length) {
+  const user = useAppSelector((state) => state.auth.user);
+  const { data: donationMovements, isLoading } = useDonationMovementListQuery(
+    {
+      donation_id__eq: donation.id,
+    },
+    {
+      skip:
+        Boolean(!donation?.id) ||
+        Boolean(!donation?.movements?.length) ||
+        !user,
+    }
+  );
+
+  if (!donationMovements?.items?.length) {
     return (
       <Paper p="lg" radius="md" withBorder>
         <Flex justify={'space-between'} align="center" mb="md">
@@ -46,16 +62,20 @@ export default function DonationMovementTracker({
           <DonationMovementModal
             opened={transferModalOpen}
             close={closeTransferModal}
-            donationId={donation.id}
+            donation={donation}
           />
         </Flex>
-        <Text c="dimmed">No recorded movement events for this donation.</Text>
+        {isLoading ? (
+          <Loader />
+        ) : (
+          <Text c="dimmed">No recorded movement events for this donation.</Text>
+        )}
       </Paper>
     );
   }
 
   // Sort movements by created_at date if available
-  const sortedMovements = [...donation.movements].sort((a, b) => {
+  const sortedMovements = [...donationMovements?.items].sort((a, b) => {
     const dateA = a.created_at ? new Date(a.created_at).getTime() : 0;
     const dateB = b.created_at ? new Date(b.created_at).getTime() : 0;
     return dateB - dateA; // Most recent first

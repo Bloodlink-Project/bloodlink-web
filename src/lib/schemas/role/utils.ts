@@ -75,6 +75,7 @@ export const convertToHumanReadable = (resource: string, action: string) => {
         hospital_users: 'Hospital Users',
         bloodbank_users: 'Blood Bank Users',
         patients: 'Patients',
+        tracking: 'Tracking',
     };
 
     const actionMap = {

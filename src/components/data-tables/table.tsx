@@ -55,6 +55,7 @@ export function Table<T extends object>({
     showActionColumn = true,
     showEdit = true,
     showDelete = true,
+    showSearch = true,
     primaryColumn,
   } = config;
 
@@ -120,17 +121,18 @@ export function Table<T extends object>({
     <Stack>
       <Flex justify={'space-between'} className="w-full">
         <Flex className="w-full gap-4" justify={'space-between'}>
-          <TextInput
-            placeholder={`Search from ${
-              typeof primaryColumn == 'string'
-                ? primaryColumn
-                : primaryColumn?.map((col) => col.label).join(', ')
-            }`}
-            leftSection={<IconSearch />}
-            onChange={(e) => setSearch(e.currentTarget.value)}
-            className="w-1/3"
-          />
-
+          {showSearch && (
+            <TextInput
+              placeholder={`Search from ${
+                typeof primaryColumn == 'string'
+                  ? primaryColumn
+                  : primaryColumn?.map((col) => col.label).join(', ')
+              }`}
+              leftSection={<IconSearch />}
+              onChange={(e) => setSearch(e.currentTarget.value)}
+              className="w-1/3"
+            />
+          )}
           <Flex gap="sm">
             {showNewButton && (
               <Button

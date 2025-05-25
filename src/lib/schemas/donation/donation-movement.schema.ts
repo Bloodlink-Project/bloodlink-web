@@ -1,5 +1,9 @@
 import { MovementStatus, OwningEntityType } from '@/lib/schemas/common/types';
 import { z } from 'zod';
+import { Region } from '../region/region.schema';
+import { DonationCenter } from '../donation-center/donation-center.schema';
+import { User } from '../user/user.schema';
+import { Donation } from './donation.schema';
 
 
 export const donationMovementSchema = z.object({
@@ -43,11 +47,13 @@ export const donationMovementSchema = z.object({
     notes: z.string().optional().nullable(),
 
 })
-export type DonationSchema = z.infer<typeof donationMovementSchema>;
+export type DonationMovementSchema = z.infer<typeof donationMovementSchema>;
 
 
 export interface DonationMovement {
+    id: string;
     tracking_id: string;
+    donation_id: string;
     from_type: OwningEntityType;
     from_collection_center_id?: string;
     from_bloodbank_id?: string;
@@ -56,25 +62,35 @@ export interface DonationMovement {
     to_bloodbank_id?: string;
     to_hospital_id?: string;
     status: MovementStatus;
+
     requested_by_id: string;
-    requested_by_name?: string;
+    requested_by: User;
+
     sender_confirmed: boolean;
     sender_confirmed_at?: string;
     sender_confirmed_by_id?: string;
-    sender_confirmed_by_name?: string;
+    sender_confirmed_by?: User;
+
     carrier_confirmed_pickup: boolean;
     carrier_confirmed_pickup_at?: string;
     carrier_confirmed_delivery: boolean;
     carrier_confirmed_delivery_at?: string;
     carrier_id?: string;
-    carrier_name?: string;
+    carrier?: User;
+
     receiver_confirmed: boolean;
     receiver_confirmed_at?: string;
     receiver_confirmed_by_id?: string;
-    receiver_confirmed_by_name?: string;
+    receiver_confirmed_by?: User;
+
     notes?: string;
     created_at?: string;
     completed_at?: string;
-    from_name?: string;
-    to_name?: string;
+
+
+    from_collection_center?: DonationCenter
+    from_bloodbank?: Region
+    to_collection_center?: DonationCenter
+    to_bloodbank?: Region
+    donation?: Donation
 }

@@ -22,6 +22,7 @@ export interface EntityConfigProps<T extends object> {
     showExport?: boolean;
     showEdit?: boolean;
     showDelete?: boolean;
+    showSearch?: boolean;
     onSelectedRecordsChange?: (selectedRecords: T[]) => void;
     onRowClick?: (record: T) => void;
     filterConfig?: FilterConfig[];

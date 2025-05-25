@@ -16,6 +16,8 @@ export interface User {
     created_at: Date | string
     hospital?: Hospital
     role?: HospitalRole | BloodBankRole
+    collection_center?: DonationCenter
+    region?: Region
 }
 
 

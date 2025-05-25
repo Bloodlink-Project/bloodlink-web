@@ -1,17 +1,18 @@
 import { Modal } from '@mantine/core';
 import React from 'react';
-import DonationMovementForm from './donation-movement-form';
+import DonationMovementForm from '@/components/bloodbank/donations/donation-movement-form';
+import { Donation } from '@/lib/schemas/donation/donation.schema';
 
 interface DonationMovementModalProps {
   opened: boolean;
   close: () => void;
-  donationId: string;
+  donation: Donation;
 }
 
 export default function DonationMovementModal({
   opened,
   close,
-  donationId,
+  donation,
 }: DonationMovementModalProps) {
   return (
     <Modal
@@ -22,7 +23,7 @@ export default function DonationMovementModal({
       size="lg"
       withCloseButton
     >
-      <DonationMovementForm id={donationId} />
+      <DonationMovementForm id={'+'} donation={donation} onSubmit={close} />
     </Modal>
   );
 }

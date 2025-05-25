@@ -40,7 +40,8 @@ export const resources = [
     "recommendations",
     "hospital_users",
     "bloodbank_users",
-    "patients"
+    "patients",
+    "tracking",
 ] as const
 
 export const actions = [
