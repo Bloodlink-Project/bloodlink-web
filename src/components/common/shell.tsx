@@ -111,7 +111,7 @@ export function Shell({
               {title ? title : ''}
             </Text>
 
-            <Flex align="center" gap="sm">
+            <Flex hidden={true} align="center" gap="sm">
               <TextInput
                 leftSection={<IconSearch width={16} color="#5D5FEF" />}
                 placeholder="Search for donors and hospitals"

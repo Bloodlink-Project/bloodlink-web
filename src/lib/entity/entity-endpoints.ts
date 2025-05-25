@@ -5,7 +5,7 @@ import { encodeCollectionQuery } from './query-builder';
 interface Entity {
     id: string;
 }
-interface EntityCollection<T> {
+export interface EntityCollection<T> {
     items: T[];
     search_options?: {
         ordering: string

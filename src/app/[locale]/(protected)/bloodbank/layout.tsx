@@ -74,6 +74,13 @@ const menu = [
     permissions: ['read:recommendations'] as PermissionString[],
   },
   {
+    label: 'Tracking',
+    url: '/bloodbank/tracking',
+    activeImage: '/markerIcon.png',
+    inactiveImage: '/pin.png',
+    permissions: ['read:tracking'] as PermissionString[],
+  },
+  {
     label: 'Settings',
     url: '/bloodbank/settings',
     activeImage: '/SettingActive.png',

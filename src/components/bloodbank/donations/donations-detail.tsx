@@ -7,7 +7,6 @@ import { useDonationReadQuery } from '@/lib/api/donation/donation.api';
 import DetailHeader from '@/components/common/detail-header';
 import DonationMovementTracker from './donation-movement-tracker';
 import { DonationOverview } from './donation-overview';
-import { mockDonation } from '@/mock/donation';
 
 export default function BloodDonationDetail({ id }: { id: string }) {
   const config = {
@@ -32,7 +31,6 @@ export default function BloodDonationDetail({ id }: { id: string }) {
         <Stack gap="xl">
           <DonationOverview donation={donation} />
           <DonationMovementTracker donation={donation} />
-          <DonationMovementTracker donation={mockDonation} />
         </Stack>
       )}
     </Stack>

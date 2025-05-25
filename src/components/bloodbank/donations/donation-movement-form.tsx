@@ -1,113 +1,168 @@
 'use client';
 
-import { Button, Grid, Title, Flex, Select, NumberInput } from '@mantine/core';
+import { Button, Grid, Flex, Select } from '@mantine/core';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { notifications } from '@mantine/notifications';
 import { useRouter } from '@/i18n/navigations';
-import { useAppSelector } from '@/lib/hooks';
+import { useAppDispatch, useAppSelector } from '@/lib/hooks';
 import { useEffect } from 'react';
-import {
-  useUpdateDonationMutation,
-  useCreateDonationMutation,
-  useDonationReadQuery,
-} from '@/lib/api/donation/donation.api';
-import {
-  donationSchema,
-  DonationSchema,
-} from '@/lib/schemas/donation/donation.schema';
-import { BloodGroup, OwningEntityType } from '@/lib/schemas/common/types';
-import { BloodBankStaff } from '@/lib/schemas/user/user.schema';
-import { DatePickerInput } from '@mantine/dates';
-import { useDonorListQuery } from '@/lib/api/donor/donor.api';
-import { useDonationCentersListQuery } from '@/lib/api/donation-centers/donation-centers.api';
 
-export default function DonationMovementForm({ id }: { id: string }) {
+import { OwningEntityType } from '@/lib/schemas/common/types';
+import { BloodBankStaff } from '@/lib/schemas/user/user.schema';
+import { useDonationCentersListQuery } from '@/lib/api/donation-centers/donation-centers.api';
+import {
+  donationMovementSchema,
+  DonationMovementSchema,
+} from '@/lib/schemas/donation/donation-movement.schema';
+import { useRegionListQuery } from '@/lib/api/region/region.api';
+import {
+  useCreateDonationMovementMutation,
+  useDonationMovementReadQuery,
+  useListUniqueTrackingIdsQuery,
+  useUpdateDonationMovementMutation,
+} from '@/lib/api/donation/donation-movement.api';
+import { Donation } from '@/lib/schemas/donation/donation.schema';
+import {
+  getDonationLocationId,
+  getDonationLocationType,
+  getLocationName,
+} from './utils';
+import { cleanData } from '@/components/common/utils';
+import { donationSlice } from '@/lib/api/donation/donation.api';
+
+export default function DonationMovementForm({
+  id,
+  donation,
+  onSubmit,
+}: {
+  id: string;
+  donation: Donation;
+  onSubmit?: () => void;
+}) {
   const mode = id === '+' ? 'create' : 'update';
 
   const user = useAppSelector((state) => state.auth.user);
+  const dispatch = useAppDispatch();
 
-  const form = useForm<DonationSchema>({
-    resolver: zodResolver(donationSchema),
+  const form = useForm<DonationMovementSchema>({
+    resolver: zodResolver(donationMovementSchema),
     defaultValues: {
-      blood_group: '',
-      quantity: 0,
-      collection_date: new Date().toISOString(),
-      donor_id: '',
-      collection_center_id: '',
-      current_location_type: OwningEntityType.COLLECTION_CENTER,
+      from_type: OwningEntityType.COLLECTION_CENTER,
+      from_collection_center_id: '',
+      from_bloodbank_id: '',
+
+      to_type: OwningEntityType.BLOODBANK,
+      to_collection_center_id: '',
+      to_bloodbank_id: '',
+      to_hospital_id: '',
+
+      requested_by_id: '',
+      tracking_id: '',
+      donation_id: donation.id,
+      notes: '',
     },
   });
 
   const router = useRouter();
 
-  const { data: donors, isLoading: isDonorLoading } = useDonorListQuery(
-    undefined,
-    {
-      skip: !user,
-    }
-  );
-  const { data: donationCenters, isLoading: isDonationCenterLoading } =
-    useDonationCentersListQuery(undefined, {
-      skip: !user,
-    });
+  const { data: regions } = useRegionListQuery(undefined, {
+    skip: !user,
+  });
+  const { data: donationCenters } = useDonationCentersListQuery(undefined, {
+    skip: !user,
+  });
 
-  const [createDonation, { isLoading: isCreating }] =
-    useCreateDonationMutation();
-  const [updateDonation, { isLoading: isUpdating }] =
-    useUpdateDonationMutation();
+  const [createDonationMovement, { isLoading: isCreating }] =
+    useCreateDonationMovementMutation();
+  const [updateDonationMovement, { isLoading: isUpdating }] =
+    useUpdateDonationMovementMutation();
 
-  const { data: donation } = useDonationReadQuery(id ?? '', {
+  const { data: donationMovement } = useDonationMovementReadQuery(id ?? '', {
     skip: id === '+' || !id || !user,
   });
 
+  const { data: trackingIds } = useListUniqueTrackingIdsQuery(undefined, {
+    skip: !user,
+  });
+
   useEffect(() => {
-    if (donation) {
+    if (donationMovement) {
       form.reset({
-        ...donation,
-        collection_date: new Date(donation.collection_date).toISOString(),
+        ...donationMovement,
       });
     } else if (user) {
-      form.setValue(
-        'collection_center_id',
-        (user as BloodBankStaff)?.collection_center?.id
-      );
+      form.setValue('requested_by_id', (user as BloodBankStaff)?.id);
+
+      if (
+        getDonationLocationType(donation) === OwningEntityType.COLLECTION_CENTER
+      ) {
+        form.setValue(
+          'from_collection_center_id',
+          getDonationLocationId(donation)
+        );
+      } else {
+        form.setValue('from_bloodbank_id', getDonationLocationId(donation));
+      }
     }
-  }, [user, form, donation]);
+  }, [user, form, donationMovement, donation]);
 
   const handleSubmit = async (data: any) => {
+    const cleaned = cleanData(data);
+
+    if (data.tracking_id) {
+      cleaned.carrier_id = trackingIds?.items?.find(
+        (item) => item.tracking_id === data.tracking_id
+      )?.carrier_id;
+    }
+
     try {
       if (mode === 'update') {
-        await updateDonation(data);
+        await updateDonationMovement(cleaned);
+        dispatch(
+          donationSlice.util.invalidateTags([
+            { type: 'donations', id: donation.id },
+            { type: 'donations', id: 'LIST' },
+          ])
+        );
         notifications.show({
-          message: 'Donation updated successfully',
+          message: 'Tracking log updated successfully',
           color: 'green',
         });
+        if (onSubmit) {
+          onSubmit();
+        }
       } else {
-        await createDonation(data);
+        await createDonationMovement({ ...cleaned, requested_by_id: user?.id });
+        dispatch(
+          donationSlice.util.invalidateTags([
+            { type: 'donations', id: donation.id },
+            { type: 'donations', id: 'LIST' },
+          ])
+        );
         notifications.show({
-          message: 'Donation created successfully',
+          message: 'Tracking log created successfully',
           color: 'green',
         });
+        if (onSubmit) {
+          onSubmit();
+        }
       }
 
-      router.push('/bloodbank/donations');
+      router.push(`/bloodbank/donations/detail/${donation.id}`);
     } catch (error) {
       notifications.show({
-        message: 'Failed to create or update donation',
+        message: 'Failed to create or update log',
       });
       console.log(error);
     }
   };
 
   return (
-    <div className="p-6 bg-white rounded-lg shadow-md">
-      <Title order={3} mb={8}>
-        {mode === 'create' ? 'Create' : 'Update'} Donation
-      </Title>
-
+    <div className=" bg-white rounded-lg">
       <form onSubmit={form.handleSubmit(handleSubmit)}>
         <Grid gutter="lg">
+          {/* From - To Selector */}
           <Grid.Col
             span={{
               base: 12,
@@ -115,18 +170,27 @@ export default function DonationMovementForm({ id }: { id: string }) {
             }}
           >
             <Controller
-              name="blood_group"
+              name="from_type"
               control={form.control}
               render={({ field: { name, value, onChange } }) => (
                 <Select
                   name={name}
-                  placeholder="Blood Group"
-                  label="Blood Group"
+                  placeholder="Source (current location)"
+                  label={`Current Location`}
                   value={value}
                   onChange={onChange}
                   withAsterisk
-                  error={form.formState.errors?.blood_group?.message}
-                  data={Object.values(BloodGroup)}
+                  error={form.formState.errors?.from_type?.message}
+                  data={[
+                    {
+                      value: OwningEntityType.COLLECTION_CENTER,
+                      label: 'Collection Center',
+                    },
+                    {
+                      value: OwningEntityType.BLOODBANK,
+                      label: 'Blood Bank',
+                    },
+                  ]}
                 />
               )}
             />
@@ -138,102 +202,200 @@ export default function DonationMovementForm({ id }: { id: string }) {
             }}
           >
             <Controller
-              name="quantity"
+              name="to_type"
               control={form.control}
-              render={({ field }) => (
-                <NumberInput
-                  label="Quantity"
-                  placeholder="Enter the quantity"
-                  min={0}
-                  suffix=" ml"
-                  error={form.formState.errors.quantity?.message}
-                  {...field}
-                />
-              )}
-            />
-          </Grid.Col>
-
-          <Grid.Col
-            span={{
-              base: 12,
-              sm: 6,
-            }}
-          >
-            <Controller
-              name="collection_date"
-              control={form.control}
-              render={({ field }) => (
-                <DatePickerInput
-                  label="Collection Date"
-                  placeholder="Select collection date"
-                  value={field.value ? new Date(field.value) : null}
-                  onChange={(date) => {
-                    field.onChange(date?.toISOString());
-                  }}
-                />
-              )}
-            />
-          </Grid.Col>
-
-          <Grid.Col
-            span={{
-              base: 12,
-              sm: 6,
-            }}
-          >
-            <Controller
-              name="donor_id"
-              control={form.control}
-              render={({ field }) => (
+              render={({ field: { name, value, onChange } }) => (
                 <Select
-                  label="Donor"
-                  disabled={isDonorLoading}
+                  name={name}
+                  placeholder="Destination (where to send)"
+                  label={`Destination`}
+                  value={value}
+                  onChange={onChange}
+                  withAsterisk
+                  error={form.formState.errors?.to_type?.message}
+                  data={[
+                    {
+                      value: OwningEntityType.COLLECTION_CENTER,
+                      label: 'Collection Center',
+                    },
+                    {
+                      value: OwningEntityType.BLOODBANK,
+                      label: 'Blood Bank',
+                    },
+                  ]}
+                />
+              )}
+            />
+          </Grid.Col>
+
+          {/* From selectors */}
+          <Grid.Col
+            span={{
+              base: 12,
+              sm: 6,
+            }}
+          >
+            <Controller
+              name="from_collection_center_id"
+              control={form.control}
+              render={({ field: { name, value, onChange } }) => (
+                <Select
+                  name={name}
+                  placeholder="Collection Center"
+                  label={`From (Collection Center)`}
+                  className={
+                    form.watch('from_type') === 'collection_center'
+                      ? ''
+                      : 'hidden'
+                  }
+                  value={value}
+                  onChange={onChange}
+                  withAsterisk
+                  error={
+                    form.formState.errors?.from_collection_center_id?.message
+                  }
                   data={
-                    donors?.items.map((staff) => ({
-                      value: staff.id,
-                      label: `${staff.first_name} ${staff.last_name} (${staff.email})`,
+                    donationCenters?.items.map((donationCenter) => ({
+                      value: donationCenter.id,
+                      label: `${donationCenter.name}`,
                     })) ?? []
                   }
-                  searchable
-                  placeholder="Select donor"
-                  withAsterisk
-                  error={form.formState.errors.donor_id?.message}
-                  {...field}
                 />
               )}
             />
-          </Grid.Col>
 
-          <Grid.Col span={6}>
             <Controller
-              name="collection_center_id"
+              name="from_bloodbank_id"
               control={form.control}
-              render={({ field }) => (
+              render={({ field: { name, value, onChange } }) => (
                 <Select
-                  label="Collection Center"
-                  disabled={isDonationCenterLoading}
+                  name={name}
+                  placeholder="Blood Bank"
+                  label={`From (Blood Bank)`}
+                  className={
+                    form.watch('from_type') === 'bloodbank' ? '' : 'hidden'
+                  }
+                  value={value}
+                  onChange={onChange}
+                  withAsterisk
+                  error={form.formState.errors?.from_bloodbank_id?.message}
                   data={
-                    donationCenters?.items.map((center) => ({
-                      value: center.id,
-                      label: `${center.name}`,
+                    regions?.items.map((region) => ({
+                      value: region.id,
+                      label: `${region.name}`,
                     })) ?? []
                   }
-                  searchable
-                  placeholder="Select collection center"
-                  withAsterisk
-                  error={form.formState.errors.donor_id?.message}
-                  {...field}
                 />
               )}
             />
           </Grid.Col>
 
+          {/* To selectors */}
           <Grid.Col
             span={{
               base: 12,
               sm: 6,
             }}
-          ></Grid.Col>
+          >
+            <Controller
+              name="to_collection_center_id"
+              control={form.control}
+              render={({ field: { name, value, onChange } }) => (
+                <Select
+                  name={name}
+                  placeholder="Collection Center"
+                  label={`To (Collection Center)`}
+                  className={
+                    form.watch('to_type') === 'collection_center'
+                      ? ''
+                      : 'hidden'
+                  }
+                  value={value}
+                  onChange={onChange}
+                  withAsterisk
+                  error={
+                    form.formState.errors?.to_collection_center_id?.message
+                  }
+                  data={
+                    donationCenters?.items
+                      .filter(
+                        (donationCenter) =>
+                          donationCenter.id !==
+                          form.watch('from_collection_center_id')
+                      )
+                      .map((donationCenter) => ({
+                        value: donationCenter.id,
+                        label: `${donationCenter.name}`,
+                      })) ?? []
+                  }
+                />
+              )}
+            />
+
+            <Controller
+              name="to_bloodbank_id"
+              control={form.control}
+              render={({ field: { name, value, onChange } }) => (
+                <Select
+                  name={name}
+                  placeholder="Blood Bank"
+                  label={`To (Blood Bank)`}
+                  className={
+                    form.watch('to_type') === 'bloodbank' ? '' : 'hidden'
+                  }
+                  value={value}
+                  onChange={onChange}
+                  withAsterisk
+                  error={form.formState.errors?.to_bloodbank_id?.message}
+                  data={
+                    regions?.items.map((region) => ({
+                      value: region.id,
+                      label: `${region.name}`,
+                    })) ?? []
+                  }
+                />
+              )}
+            />
+          </Grid.Col>
+
+          {trackingIds &&
+            trackingIds?.items &&
+            trackingIds?.items?.length > 0 && (
+              <Grid.Col
+                span={{
+                  base: 12,
+                }}
+              >
+                <Controller
+                  name="tracking_id"
+                  control={form.control}
+                  render={({ field: { name, value, onChange } }) => (
+                    <Select
+                      name={name}
+                      placeholder="Select existing batch"
+                      label={`Tracking ID (Optional)`}
+                      value={value}
+                      onChange={onChange}
+                      withAsterisk
+                      error={form.formState.errors?.tracking_id?.message}
+                      data={
+                        trackingIds?.items?.map((item) => {
+                          return {
+                            value: item.tracking_id,
+                            label: `${getLocationName(
+                              item,
+                              true
+                            )} to ${getLocationName(item, false)} (${
+                              item.tracking_id
+                            })`,
+                          };
+                        }) ?? []
+                      }
+                    />
+                  )}
+                />
+              </Grid.Col>
+            )}
 
           <Grid.Col
             span={{
@@ -246,7 +408,7 @@ export default function DonationMovementForm({ id }: { id: string }) {
                 disabled={isCreating || isUpdating}
                 type="submit"
               >
-                {mode === 'create' ? 'Create' : 'Update'} Donation
+                {mode === 'create' ? 'Initiate' : 'Update'} Transfer
               </Button>
             </Flex>
           </Grid.Col>
