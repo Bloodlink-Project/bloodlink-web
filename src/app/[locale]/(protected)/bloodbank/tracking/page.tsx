@@ -1,6 +1,6 @@
 'use client';
 
-import TransferTrackingList from '@/components/bloodbank/donations/tracking-list';
+import TransferTrackingList from '@/components/bloodbank/donations/movement/tracking-list';
 import DetailHeader from '@/components/common/detail-header';
 import { Stack } from '@mantine/core';
 import React from 'react';

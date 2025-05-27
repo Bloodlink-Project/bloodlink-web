@@ -13,14 +13,26 @@ export type PriorityType = typeof PriorityTypes[number];
 export const StatusTypes = ['Pending', 'Completed', 'Cancelled', 'Approved'] as const;
 export type StatusType = typeof StatusTypes[number];
 
-export const FieldTypes = ['Text', 'Number', 'Date'] as const
-export type FieldType = typeof FieldTypes[number];
+export const FieldTypes = ['Text', 'Number', 'Date', 'Select'] as const
+export enum FieldType {
+    TEXT = 'Text',
+    NUMBER = 'Number',
+    DATE = 'Date',
+    SELECT = 'Select'
+}
 
+export const TestVerdictTypes = ['Pass', 'Fail', 'Inconclusive', 'Not Applicable'] as const;
+export enum TestVerdict {
+    PASS = "Pass",
+    FAIL = "Fail",
+    INCONCLUSIVE = "Inconclusive",
+    NOT_APPLICABLE = "Not Applicable"
+}
 
 export enum AccountType {
-    Bloodbank = "Bloodbank",
-    Hospital = 'Hospital',
-    Donor = 'Donor'
+    BLOODBANK = "Bloodbank",
+    HOSPITAL = 'Hospital',
+    DONOR = 'Donor'
 };
 
 export enum Gender {

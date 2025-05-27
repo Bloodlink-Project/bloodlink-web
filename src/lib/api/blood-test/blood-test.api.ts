@@ -1,9 +1,9 @@
 import entityApi from '@/lib/entity/api';
 import { createEntitySlice } from '@/lib/entity/entity-endpoints';
-import { User } from '@/lib/schemas/user/user.schema';
+import { BloodTest } from '@/lib/schemas/blood-tests/blood-tests.schema';
 
 const bloodTestApi = entityApi.entitySliceApi['blood-tests'];
-export const bloodTestSlice = createEntitySlice<User>(bloodTestApi, 'blood-tests');
+export const bloodTestSlice = createEntitySlice<BloodTest>(bloodTestApi, 'blood-tests');
 
 export const {
     useListQuery: useBloodTestListQuery,

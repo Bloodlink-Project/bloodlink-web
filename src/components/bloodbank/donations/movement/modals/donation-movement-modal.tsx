@@ -1,7 +1,7 @@
 import { Modal } from '@mantine/core';
 import React from 'react';
-import DonationMovementForm from '@/components/bloodbank/donations/donation-movement-form';
 import { Donation } from '@/lib/schemas/donation/donation.schema';
+import DonationMovementForm from '../donation-movement-form';
 
 interface DonationMovementModalProps {
   opened: boolean;

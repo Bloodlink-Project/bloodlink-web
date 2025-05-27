@@ -92,8 +92,13 @@ export default function DonationMovementTracker({
         </Title>
         {(latestStatus === MovementStatus.COMPLETED ||
           latestStatus === MovementStatus.CANCELLED) && (
-          <Button>Add Transfer Log</Button>
+          <Button onClick={toggleTransferModal}>Add Transfer Log</Button>
         )}
+        <DonationMovementModal
+          opened={transferModalOpen}
+          close={closeTransferModal}
+          donation={donation}
+        />
       </Flex>
 
       {/* Movement History Timeline */}

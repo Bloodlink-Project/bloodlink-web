@@ -98,7 +98,7 @@ export default function BloodbankLayout({
   const { accountType } = useAppSelector((state) => state.auth);
 
   useEffect(() => {
-    if (accountType && accountType !== AccountType.Bloodbank) {
+    if (accountType && accountType !== AccountType.BLOODBANK) {
       router.push('/dashboard');
     }
   }, [accountType, router]);

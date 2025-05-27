@@ -75,7 +75,7 @@ export default function HospitalLayout({
   const router = useRouter();
 
   useEffect(() => {
-    if (accountType && accountType !== AccountType.Hospital) {
+    if (accountType && accountType !== AccountType.HOSPITAL) {
       router.push('/dashboard');
     }
   }, [accountType, router]);

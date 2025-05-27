@@ -1,6 +1,6 @@
 'use client';
 
-import TransferLog from '@/components/bloodbank/donations/transfer-log';
+import TransferLog from '@/components/bloodbank/donations/movement/transfer-log';
 import DetailHeader from '@/components/common/detail-header';
 import { Table } from '@/components/data-tables/table';
 import { useDonationMovementListQuery } from '@/lib/api/donation/donation-movement.api';

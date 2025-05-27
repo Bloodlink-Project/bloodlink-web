@@ -104,15 +104,15 @@ const Home = () => {
         <div className="flex items-end gap-10">
           <Link
             href={
-              accountType === AccountType.Donor
+              accountType === AccountType.DONOR
                 ? '/'
-                : accountType === AccountType.Bloodbank
+                : accountType === AccountType.BLOODBANK
                 ? '/bloodbank/dashboard'
                 : '/hospital/dashboard'
             }
           >
             <button className="bg-white py-2 px-5 rounded-xl mt-10 ml-10 shadow-md">
-              {accountType === AccountType.Donor ? 'Donate' : 'Dashboard'}
+              {accountType === AccountType.DONOR ? 'Donate' : 'Dashboard'}
             </button>
           </Link>
           <div className="flex items-center gap-2 py-2">

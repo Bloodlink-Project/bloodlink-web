@@ -33,7 +33,7 @@ const Signup = () => {
   const [
     accountType,
     // setAccountType
-  ] = React.useState<AccountType>(AccountType.Hospital);
+  ] = React.useState<AccountType>(AccountType.HOSPITAL);
   const [isLoading, setIsLoading] = React.useState(false);
   const [step, setStep] = React.useState('hospital_info');
   const [stepTwoEnabled, setStepTwoEnabled] = React.useState(false);
