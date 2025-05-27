@@ -47,7 +47,7 @@ export function DonationOverview({ donation }: DonationOverviewProps) {
           withBorder
           style={{
             // backgroundColor: theme.colors.red[0],
-            backgroundColor: theme.colors.violet[1],
+            backgroundImage: `linear-gradient(165deg, ${theme.colors.gray[0]} 0%, ${theme.colors.primary[1]} 80%, ${theme.colors.primary[0]} 100%)`,
             transition: 'all 200ms ease',
             '&:hover': {
               transform: 'translateY(-2px)',
@@ -87,7 +87,7 @@ export function DonationOverview({ donation }: DonationOverviewProps) {
           withBorder
           style={{
             // backgroundColor: theme.colors.blue[0],
-            backgroundColor: theme.colors.violet[1],
+            backgroundImage: `linear-gradient(165deg, ${theme.colors.gray[0]} 0%, ${theme.colors.primary[1]} 80%, ${theme.colors.primary[0]} 100%)`,
             transition: 'all 200ms ease',
             '&:hover': {
               transform: 'translateY(-2px)',
@@ -117,7 +117,7 @@ export function DonationOverview({ donation }: DonationOverviewProps) {
           withBorder
           style={{
             // backgroundColor: theme.colors.teal[0],
-            backgroundColor: theme.colors.violet[1],
+            backgroundImage: `linear-gradient(165deg, ${theme.colors.gray[0]} 0%, ${theme.colors.primary[1]} 80%, ${theme.colors.primary[0]} 100%)`,
             transition: 'all 200ms ease',
             '&:hover': {
               transform: 'translateY(-2px)',
@@ -147,7 +147,7 @@ export function DonationOverview({ donation }: DonationOverviewProps) {
           withBorder
           style={{
             // backgroundColor: theme.colors.violet[0],
-            backgroundColor: theme.colors.violet[1],
+            backgroundImage: `linear-gradient(165deg, ${theme.colors.gray[0]} 0%, ${theme.colors.primary[1]} 80%, ${theme.colors.primary[0]} 100%)`,
             transition: 'all 200ms ease',
             '&:hover': {
               transform: 'translateY(-2px)',
@@ -193,7 +193,7 @@ export function DonationOverview({ donation }: DonationOverviewProps) {
           withBorder
           style={{
             // backgroundColor: theme.colors.orange[0],
-            backgroundColor: theme.colors.violet[1],
+            backgroundImage: `linear-gradient(165deg, ${theme.colors.gray[0]} 0%, ${theme.colors.primary[1]} 80%, ${theme.colors.primary[0]} 100%)`,
             transition: 'all 200ms ease',
             '&:hover': {
               transform: 'translateY(-2px)',
@@ -232,7 +232,7 @@ export function DonationOverview({ donation }: DonationOverviewProps) {
           withBorder
           style={{
             // backgroundColor: theme.colors.green[0],
-            backgroundColor: theme.colors.violet[1],
+            backgroundImage: `linear-gradient(165deg, ${theme.colors.gray[0]} 0%, ${theme.colors.primary[1]} 80%, ${theme.colors.primary[0]} 100%)`,
             transition: 'all 200ms ease',
             '&:hover': {
               transform: 'translateY(-2px)',
