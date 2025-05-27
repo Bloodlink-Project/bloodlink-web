@@ -5,8 +5,8 @@ import { LoadingOverlay, Stack } from '@mantine/core';
 import { useAppSelector } from '@/lib/hooks';
 import { useDonationReadQuery } from '@/lib/api/donation/donation.api';
 import DetailHeader from '@/components/common/detail-header';
-import DonationMovementTracker from './donation-movement-tracker';
 import { DonationOverview } from './donation-overview';
+import DonationMovementTracker from './movement/donation-movement-tracker';
 
 export default function BloodDonationDetail({ id }: { id: string }) {
   const config = {
