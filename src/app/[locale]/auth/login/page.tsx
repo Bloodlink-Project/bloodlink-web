@@ -30,7 +30,7 @@ const Login = () => {
 
   const searchParams = useSearchParams();
   const [accountType, setAccountType] = React.useState<AccountType>(
-    AccountType.Bloodbank
+    AccountType.BLOODBANK
   );
 
   const [isLoading, setIsLoading] = React.useState(false);
