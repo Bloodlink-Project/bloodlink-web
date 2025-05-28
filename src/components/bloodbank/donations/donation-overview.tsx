@@ -255,14 +255,12 @@ export function DonationOverview({ donation }: DonationOverviewProps) {
           </Group>
           <Text size="md" fw={500}>
             {donation.current_location_type
-              ? `${donation.current_location_type}${
-                  donation.current_collection_center_id
-                    ? ` (Center ID: ${donation.current_collection_center_id})`
-                    : donation.current_bloodbank_id
-                    ? ` (Bloodbank ID: ${donation.current_bloodbank_id})`
-                    : ''
-                }`
-              : '-'}
+              ? donation.current_collection_center
+                ? donation.current_collection_center?.name
+                : donation.current_bloodbank
+                ? donation.current_bloodbank.name
+                : ''
+              : donation?.collection_center?.name || '-'}
           </Text>
         </Paper>
       </Grid.Col>

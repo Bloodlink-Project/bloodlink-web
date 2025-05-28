@@ -1,5 +1,6 @@
 import entityApi from '@/lib/entity/api';
 import { createEntitySlice, EntityCollection } from '@/lib/entity/entity-endpoints';
+import { CollectionQuery } from '@/lib/entity/query';
 import { DonationMovement } from '@/lib/schemas/donation/donation-movement.schema';
 
 const donationMovementApi = entityApi.entitySliceApi['donation-movements'];
@@ -7,10 +8,20 @@ const slice = createEntitySlice<DonationMovement>(donationMovementApi, 'donation
 
 export const donationMovementSlice = slice.injectEndpoints({
     endpoints: (build) => ({
-        listUniqueTrackingIds: build.query<EntityCollection<DonationMovement>, void>({
-            query: () => ({
-                url: 'donation-movements/tracking/unique-ids',
-            }),
+        listUniqueTrackingIds: build.query<EntityCollection<DonationMovement>, CollectionQuery | undefined>({
+            query: (query) => {
+                let q = '';
+                if (query) {
+                    const queryString = new URLSearchParams(query as Record<string, string>).toString();
+                    q = `?${queryString}`;
+                }
+                console.log('Donation Movement List Unique Tracking IDs Query:', q);
+                return {
+                    url: `donation-movements/tracking/unique-ids${q}`,
+                    method: 'GET',
+                };
+
+            },
         }),
 
         assignCarrier: build.mutation<void, { trackingId: string, carrierId: string }>({
@@ -53,6 +64,14 @@ export const donationMovementSlice = slice.injectEndpoints({
             }),
             invalidatesTags: () => [{ type: 'donation-movements', id: 'LIST' }],
         }),
+
+        cancelMovement: build.mutation<void, { trackingId: string }>({
+            query: ({ trackingId }) => ({
+                url: `donation-movements/cancel/${trackingId}`,
+                method: 'POST',
+            }),
+            invalidatesTags: () => [{ type: 'donation-movements', id: 'LIST' }],
+        }),
     })
 })
 
@@ -70,4 +89,5 @@ export const {
     usePickupConfirmationMutation,
     useDeliveryConfirmationMutation,
     useReceiverConfirmationMutation,
+    useCancelMovementMutation,
 } = donationMovementSlice;

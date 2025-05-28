@@ -4,6 +4,7 @@ import { DonationCenter } from "../donation-center/donation-center.schema";
 import { OwningEntityType } from "../common/types";
 import { BloodTest } from "../blood-tests/blood-tests.schema";
 import { DonationMovement } from "./donation-movement.schema";
+import { Region } from "../region/region.schema";
 
 
 export const donationSchema = z.object({
@@ -44,5 +45,7 @@ export interface Donation {
     blood_tests?: BloodTest[]
     units?: any[]
     movements?: DonationMovement[]
+    current_bloodbank?: Region;
+    current_collection_center?: DonationCenter;
 }
 

@@ -9,6 +9,7 @@ import {
 } from '@/lib/api/donation/donation.api';
 import { notifications } from '@mantine/notifications';
 import { CollectionQuery } from '@/lib/entity/query';
+import { OwningEntityType } from '@/lib/schemas/common/types';
 
 export default function DonationList() {
   const user = useAppSelector((state) => state.auth.user);
@@ -105,10 +106,12 @@ export default function DonationList() {
                   <span
                     className={`inline-block w-3 h-3 rounded-full mr-2 bg-[radial-gradient(circle_at_center,#05FFE1,#23D4CC,#4C9AAF)]`}
                   ></span>
-                  {value?.current_location_type}
+                  {value?.current_location_type === OwningEntityType.BLOODBANK
+                    ? value?.current_bloodbank?.name
+                    : value?.current_collection_center?.name}
                 </p>
               ) : (
-                value?.collection_center?.name
+                `${value?.collection_center?.name} (Collection Site)`
               );
             },
           },
