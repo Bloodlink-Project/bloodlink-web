@@ -8,7 +8,7 @@ import { useRouter } from '@/i18n/navigations';
 import { useAppDispatch, useAppSelector } from '@/lib/hooks';
 import { useEffect } from 'react';
 
-import { OwningEntityType } from '@/lib/schemas/common/types';
+import { MovementStatus, OwningEntityType } from '@/lib/schemas/common/types';
 import { BloodBankStaff } from '@/lib/schemas/user/user.schema';
 import { useDonationCentersListQuery } from '@/lib/api/donation-centers/donation-centers.api';
 import {
@@ -82,9 +82,16 @@ export default function DonationMovementForm({
     skip: id === '+' || !id || !user,
   });
 
-  const { data: trackingIds } = useListUniqueTrackingIdsQuery(undefined, {
-    skip: !user,
-  });
+  const { data: trackingIds } = useListUniqueTrackingIdsQuery(
+    {
+      status__in:
+        [MovementStatus.INITIATED, MovementStatus.SENDER_PENDING].join(',') ??
+        '',
+    },
+    {
+      skip: !user,
+    }
+  );
 
   useEffect(() => {
     if (donationMovement) {

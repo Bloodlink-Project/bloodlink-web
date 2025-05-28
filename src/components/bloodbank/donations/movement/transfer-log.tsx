@@ -29,6 +29,7 @@ import CarrierAssignmentModal from './modals/carrier-modal';
 import CarrierPickupConfirmationModal from './modals/pickup-confirmation-modal';
 import CarrierDeliveryConfirmationModal from './modals/delivery-confirmation-modal';
 import DestinationConfirmationModal from './modals/receiver-confirmation-modal';
+import CancelDonationMovementModal from './modals/cancel-movement-modal';
 
 interface TransferLogProps {
   movement: DonationMovement;
@@ -39,7 +40,6 @@ export default function TransferLog({ movement }: TransferLogProps) {
   const theme = useMantineTheme();
 
   const currentStep = getStatusStep(movement.status);
-
   return (
     <>
       <Box mb="xl">
@@ -103,6 +103,15 @@ export default function TransferLog({ movement }: TransferLogProps) {
                 movement.from_collection_center_id ===
                   user?.collection_center?.id) && (
                 <DonationReadyForPickupDialog
+                  trackingId={movement.tracking_id}
+                />
+              )}
+
+            {currentStep > 0 &&
+              movement.requested_by_id === user?.id &&
+              movement.status !== MovementStatus.COMPLETED &&
+              movement.status !== MovementStatus.CANCELLED && (
+                <CancelDonationMovementModal
                   trackingId={movement.tracking_id}
                 />
               )}
