@@ -15,7 +15,6 @@ export const donationMovementSlice = slice.injectEndpoints({
                     const queryString = new URLSearchParams(query as Record<string, string>).toString();
                     q = `?${queryString}`;
                 }
-                console.log('Donation Movement List Unique Tracking IDs Query:', q);
                 return {
                     url: `donation-movements/tracking/unique-ids${q}`,
                     method: 'GET',
