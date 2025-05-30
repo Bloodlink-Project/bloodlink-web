@@ -8,6 +8,7 @@ import DetailHeader from '@/components/common/detail-header';
 import { DonationOverview } from './donation-overview';
 import DonationMovementTracker from './movement/donation-movement-tracker';
 import DonationTestComponent from '../blood-tests/test-component';
+import DonationBloodUnitsComponent from '../blood-units/blood-unit-component';
 
 export default function BloodDonationDetail({ id }: { id: string }) {
   const config = {
@@ -32,6 +33,7 @@ export default function BloodDonationDetail({ id }: { id: string }) {
         <Stack gap="xl">
           <DonationOverview donation={donation} />
           <DonationTestComponent donation={donation} />
+          <DonationBloodUnitsComponent donation={donation} />
           <DonationMovementTracker donation={donation} />
         </Stack>
       )}
