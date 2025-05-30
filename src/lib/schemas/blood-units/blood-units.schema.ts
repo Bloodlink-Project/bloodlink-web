@@ -3,6 +3,7 @@ import { Donation } from "../donation/donation.schema";
 import { Region } from "../region/region.schema";
 import { Hospital } from "../hospital/hospital.schema";
 import { BloodUnitStatus, ComponentType } from "../common/types";
+import { BloodUnitMovement } from "./blood-unit-movement.schema";
 
 
 export const bloodUnitSchema = z.object({
@@ -44,4 +45,5 @@ export interface BloodUnit {
     expiry_date: string | Date;
     component_type: ComponentType
     status: BloodUnitStatus
+    movements: BloodUnitMovement[];
 }

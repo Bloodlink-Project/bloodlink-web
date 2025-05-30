@@ -18,6 +18,7 @@ import {
   IconMapPin,
   IconFlask,
 } from '@tabler/icons-react';
+import { getBloodGroupColor } from '../blood-units/utils';
 
 interface DonationOverviewProps {
   donation: Donation;
@@ -25,17 +26,6 @@ interface DonationOverviewProps {
 
 export function DonationOverview({ donation }: DonationOverviewProps) {
   const theme = useMantineTheme();
-
-  const getBloodGroupColor = (bloodGroup?: string) => {
-    if (!bloodGroup) return 'gray';
-
-    if (bloodGroup.includes('AB')) return 'grape';
-    if (bloodGroup.includes('A')) return 'red';
-    if (bloodGroup.includes('B')) return 'orange';
-    if (bloodGroup.includes('O')) return 'blue';
-
-    return 'gray';
-  };
 
   return (
     <Grid gutter="md">
