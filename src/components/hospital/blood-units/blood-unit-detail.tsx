@@ -30,7 +30,7 @@ export default function HospitalBloodUnitDetail({ id }: { id: string }) {
       {bloodUnit && (
         <Stack gap="xl">
           <HospitalBloodUnitOverview bloodUnit={bloodUnit} />
-          <BloodUnitMovementTracker bloodUnit={bloodUnit} />
+          <HospitalBloodUnitMovementTracker bloodUnit={bloodUnit} />
         </Stack>
       )}
     </Stack>
