@@ -12,13 +12,11 @@ import {
   Text,
   Group,
   Button,
-  Divider,
   Badge,
 } from '@mantine/core';
 import {
   IconChevronDown,
   IconChevronUp,
-  IconFilter,
   IconList,
   IconTable,
 } from '@tabler/icons-react';
@@ -30,7 +28,7 @@ export default function Inventory() {
     null
   );
   const [expandedView, setExpandedView] = useState(false);
-  
+
   const getFilteredUnits = () => {
     if (!selectedBloodType) return null;
     return `Showing detailed units for ${selectedBloodType}`;
@@ -46,97 +44,56 @@ export default function Inventory() {
         }}
       />
 
-      <Paper shadow="xs" p="md" radius="md" withBorder>
-        <Tabs value={activeTab} onChange={setActiveTab}>
-          <Tabs.List grow>
-            <Tabs.Tab value="summary" leftSection={<IconTable size={16} />}>
-              Inventory Summary
-            </Tabs.Tab>
-            <Tabs.Tab
-              value="details"
-              leftSection={<IconList size={16} />}
-              rightSection={
-                selectedBloodType ? (
-                  <Badge size="sm" variant="light" color="blue">
-                    {selectedBloodType}
-                  </Badge>
-                ) : null
-              }
-            >
-              Detailed Units
-            </Tabs.Tab>
-          </Tabs.List>
+      <Tabs value={activeTab} onChange={setActiveTab}>
+        <Tabs.List mb="lg">
+          <Tabs.Tab value="summary" leftSection={<IconTable size={16} />}>
+            Inventory Summary
+          </Tabs.Tab>
+          <Tabs.Tab
+            value="details"
+            leftSection={<IconList size={16} />}
+            rightSection={
+              selectedBloodType ? (
+                <Badge size="sm" variant="light" color="blue">
+                  {selectedBloodType}
+                </Badge>
+              ) : null
+            }
+          >
+            Blood Units
+          </Tabs.Tab>
+        </Tabs.List>
 
-          <Tabs.Panel value="summary" pt="md">
-            <Stack gap="md">
-              <Group justify="space-between">
-                <Text size="sm" c="dimmed">
-                  Click on any row to view detailed blood units
-                </Text>
-                <Button
-                  variant="light"
-                  size="xs"
-                  leftSection={<IconFilter size={14} />}
-                >
-                  Filter Inventory
-                </Button>
-              </Group>
+        <Tabs.Panel value="summary" pt="md">
+          <Stack gap="md">
+            <CustomTable data={mockInventory} columns={columns} />
+          </Stack>
+        </Tabs.Panel>
 
-              <CustomTable
-                data={mockInventory}
-                columns={columns}
-                
-              />
+        <Tabs.Panel value="details" pt="md">
+          <Stack gap="md">
+            <Group justify="space-between">
+              {selectedBloodType && (
+                <Group>
+                  <Text fw={500}>{getFilteredUnits()}</Text>
+                  <Button
+                    variant="subtle"
+                    size="xs"
+                    onClick={() => setSelectedBloodType(null)}
+                  >
+                    Clear Filter
+                  </Button>
+                </Group>
+              )}
+            </Group>
 
-              <Group justify="center">
-                <Button
-                  variant="subtle"
-                  onClick={() => {
-                    setActiveTab('details');
-                    setExpandedView(true);
-                  }}
-                >
-                  View All Detailed Units
-                </Button>
-              </Group>
-            </Stack>
-          </Tabs.Panel>
-
-          <Tabs.Panel value="details" pt="md">
-            <Stack gap="md">
-              <Group justify="space-between">
-                {selectedBloodType && (
-                  <Group>
-                    <Text fw={500}>{getFilteredUnits()}</Text>
-                    <Button
-                      variant="subtle"
-                      size="xs"
-                      onClick={() => setSelectedBloodType(null)}
-                    >
-                      Clear Filter
-                    </Button>
-                  </Group>
-                )}
-                <Button
-                  variant="light"
-                  size="xs"
-                  onClick={() => setActiveTab('summary')}
-                  leftSection={<IconChevronUp size={14} />}
-                >
-                  Back to Summary
-                </Button>
-              </Group>
-
-              <Divider />
-
-              <BloodUnitList
-              // bloodTypeFilter={selectedBloodType}
-              // expandedView={expandedView}
-              />
-            </Stack>
-          </Tabs.Panel>
-        </Tabs>
-      </Paper>
+            <BloodUnitList
+            // bloodTypeFilter={selectedBloodType}
+            // expandedView={expandedView}
+            />
+          </Stack>
+        </Tabs.Panel>
+      </Tabs>
 
       {activeTab === 'summary' && (
         <Paper shadow="xs" p="md" radius="md" withBorder>
@@ -166,27 +123,3 @@ export default function Inventory() {
     </Stack>
   );
 }
-
-// import BloodUnitList from '@/components/bloodbank/blood-units/blood-unit-list';
-// import DetailHeader from '@/components/common/detail-header';
-// import { CustomTable } from '@/components/data-tables/tableWithOutSearch';
-// import { columns, mockInventory } from '@/mock/inventory';
-// import { Stack } from '@mantine/core';
-// import React from 'react';
-
-// export default function Inventory() {
-//   return (
-//     <Stack gap="xl">
-//       <DetailHeader
-//         config={{
-//           title: 'Blood Component Inventory',
-//           subTitle:
-//             'Monitor and manage processed blood units derived from donations',
-//         }}
-//       />
-//       <CustomTable data={mockInventory} columns={columns} />
-
-//       <BloodUnitList />
-//     </Stack>
-//   );
-// }

@@ -58,3 +58,36 @@ export function getStatusIcon(status: string) {
       return <IconCalendar size={16} />;
   }
 }
+
+export const getBloodComponentColor = (bloodComponent?: string) => {
+  if (!bloodComponent) return 'gray';
+
+  if (bloodComponent.includes('Whole Blood')) return 'red';
+  if (
+    bloodComponent.includes('Packed Red Cells') ||
+    bloodComponent.includes('RBCs')
+  )
+    return 'crimson';
+  if (bloodComponent.includes('Plasma') || bloodComponent.includes('FFP'))
+    return 'amber';
+  if (bloodComponent.includes('Platelets')) return 'yellow';
+  if (bloodComponent.includes('Cryoprecipitate')) return 'teal';
+  if (
+    bloodComponent.includes('Granulocytes') ||
+    bloodComponent.includes('WBCs')
+  )
+    return 'silver';
+
+  return 'gray';
+};
+
+export const getBloodGroupColor = (bloodGroup?: string) => {
+  if (!bloodGroup) return 'gray';
+
+  if (bloodGroup.includes('AB')) return 'grape';
+  if (bloodGroup.includes('A')) return 'red';
+  if (bloodGroup.includes('B')) return 'orange';
+  if (bloodGroup.includes('O')) return 'blue';
+
+  return 'gray';
+};

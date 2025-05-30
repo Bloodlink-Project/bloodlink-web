@@ -1,6 +1,7 @@
 'use client';
 
-import TransferTrackingList from '@/components/bloodbank/donations/movement/tracking-list';
+import DonationTransferTrackingList from '@/components/bloodbank/donations/movement/tracking-list';
+import BloodUnitTransferTrackingList from '@/components/bloodbank/blood-units/movement/tracking-list';
 import DetailHeader from '@/components/common/detail-header';
 import { Stack } from '@mantine/core';
 import React from 'react';
@@ -10,12 +11,20 @@ export default function TrackingPage() {
     <Stack gap="xl">
       <DetailHeader
         config={{
-          title: 'Transfer Tracking',
-          subTitle: 'Track donation transfers here',
+          title: 'Donation Transfer Tracking',
+          subTitle: 'Track donations here',
         }}
       />
 
-      <TransferTrackingList />
+      <DonationTransferTrackingList />
+
+      <DetailHeader
+        config={{
+          title: 'Blood Unit Transfer Tracking',
+          subTitle: 'Track blood units here',
+        }}
+      />
+      <BloodUnitTransferTrackingList />
     </Stack>
   );
 }

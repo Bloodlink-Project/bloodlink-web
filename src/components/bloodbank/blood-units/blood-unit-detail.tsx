@@ -1,5 +1,38 @@
-import React from 'react';
+'use client';
 
-export default function TestDetail({ id }: { id: string }) {
-  return <div>TestDetail {id}</div>;
+import { LoadingOverlay, Stack } from '@mantine/core';
+
+import { useAppSelector } from '@/lib/hooks';
+import { useBloodUnitReadQuery } from '@/lib/api/blood-unit/blood-unit.api';
+import DetailHeader from '@/components/common/detail-header';
+import { BloodUnitOverview } from './blood-unit-overview';
+import BloodUnitMovementTracker from './movement/blood-unit-movement-tracker';
+
+export default function BloodUnitDetail({ id }: { id: string }) {
+  const config = {
+    title: 'Blood Unit',
+    subTitle: 'View blood unit details',
+    showBack: true,
+    backUrl: '/bloodbank/inventory',
+  };
+
+  const user = useAppSelector((state) => state.auth.user);
+
+  const { data: bloodUnit } = useBloodUnitReadQuery(id ?? '', {
+    skip: id === '+' || !id || !user,
+  });
+
+  return (
+    <Stack>
+      <DetailHeader config={config} />
+      <LoadingOverlay visible={!bloodUnit} />
+
+      {bloodUnit && (
+        <Stack gap="xl">
+          <BloodUnitOverview bloodUnit={bloodUnit} />
+          <BloodUnitMovementTracker bloodUnit={bloodUnit} />
+        </Stack>
+      )}
+    </Stack>
+  );
 }

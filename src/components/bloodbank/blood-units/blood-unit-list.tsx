@@ -53,7 +53,7 @@ export default function BloodUnitList() {
       config={{
         isFetching: isFetching || isLoading,
         showNewButton: false,
-        baseUrl: 'bloodbank/blood-units',
+        baseUrl: 'bloodbank/inventory',
         primaryColumn: [
           { label: 'Component Type', value: 'component_type' },
           { label: 'Component Type', value: 'blood_group' },

@@ -1,11 +1,11 @@
 'use client';
 
+import BloodUnitDetail from '@/components/bloodbank/blood-units/blood-unit-detail';
 import { useParams } from 'next/navigation';
 import React from 'react';
 
-const Detail = () => {
+export default function BloodUnitDetailPage() {
   const { id } = useParams<{ id: string }>();
-  return <div>Inventory Detail {id}</div>;
-};
 
-export default Detail;
+  return <BloodUnitDetail id={decodeURIComponent(id)} />;
+}

@@ -57,6 +57,13 @@ const menu = [
     ] as PermissionString[],
   },
   {
+    label: 'Tracking',
+    url: '/hospital/tracking',
+    activeImage: '/markerIcon.png',
+    inactiveImage: '/pin.png',
+    permissions: ['read:tracking'] as PermissionString[],
+  },
+  {
     label: 'Settings',
     url: '/hospital/settings',
     activeImage: '/SettingActive.png',
