@@ -74,7 +74,7 @@ export default function TransferTrackingList() {
       config={{
         isFetching: isFetching || isLoading,
         showNewButton: false,
-        baseUrl: 'bloodbank/tracking',
+        baseUrl: 'bloodbank/tracking/donations',
         primaryColumn: [{ value: 'status', label: 'Status' }],
         showActionColumn: true,
         showEdit: false,
