@@ -32,7 +32,7 @@ import React, { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { getExpectedComponentVolumeRange } from './utils';
 
-export default function UnitForm({
+export default function BloodUnitForm({
   id,
   donation,
   onSubmit,
@@ -113,6 +113,7 @@ export default function UnitForm({
     ? getExpectedComponentVolumeRange(donationVolume, componentType)
     : null;
   const quantity = form.watch('quantity') ?? 0;
+  const passedOrLoadedDonation = donation || donationData;
 
   return (
     <div className=" rounded-lg">
@@ -233,13 +234,14 @@ export default function UnitForm({
                   ? `Normal range for ${componentType}: ${expectedRange.min} - ${expectedRange.max} ml`
                   : undefined}
               </p>
-              {donation?.quantity && quantity > donation?.quantity && (
-                <p className="border-amber-100 bg-amber-50 p-3 rounded-lg">
-                  Warning: The total quantity of units derived from this
-                  donation exceeds the donation&apos;s original volume. Please
-                  review the quantities.
-                </p>
-              )}
+              {passedOrLoadedDonation?.quantity &&
+                quantity > passedOrLoadedDonation?.quantity && (
+                  <p className="border-amber-100 bg-amber-50 p-3 rounded-lg">
+                    Warning: The total quantity of units derived from this
+                    donation exceeds the donation&apos;s original volume. Please
+                    review the quantities.
+                  </p>
+                )}
             </div>
           </Grid.Col>
 

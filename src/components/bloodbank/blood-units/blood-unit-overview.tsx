@@ -204,8 +204,8 @@ export function BloodUnitOverview({ bloodUnit }: BloodUnitOverviewProps) {
                 ? bloodUnit.current_hospital?.name
                 : bloodUnit.current_bloodbank
                 ? bloodUnit.current_bloodbank.name
-                : ''
-              : bloodUnit?.donation?.current_bloodbank?.name || '-'}
+                : 'N/A'
+              : bloodUnit?.donation?.current_bloodbank?.name || 'N/A'}
           </Text>
         </Paper>
       </Grid.Col>

@@ -162,7 +162,7 @@ export default function DonationBloodUnitsComponent({
 
                 <Grid.Col span={{ base: 12, md: 4 }}>
                   <Stack gap="xs" align="flex-end">
-                    <Link href={`/bloodbank/blood-units/${unit.id}`}>
+                    <Link href={`/bloodbank/inventory/${unit.id}`}>
                       <ActionIcon variant="subtle" color="gray">
                         <IconEdit size={20} color={theme.colors.primary[3]} />
                       </ActionIcon>

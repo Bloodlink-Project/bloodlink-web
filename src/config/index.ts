@@ -1,5 +1,6 @@
 export const constants = {
     apiBaseUrl: process.env.NEXT_PUBLIC_API_URL ?? '/api',
+    modelBaseUrl: process.env.NEXT_PUBLIC_MODEL_URL ?? '/model',
     accessTokenMaxAge: 1000 * 60 * 60 * 24 * 30,
     refreshTokenMaxAge: 1000 * 60 * 60 * 24 * 30,
 };
