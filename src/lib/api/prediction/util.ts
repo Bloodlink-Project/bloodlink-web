@@ -17,8 +17,12 @@ export function convertToDemandWithBreakdown(
         throw new Error('Invalid start date');
     }
 
+    const predictionWindow = Math.max(
+        ...Object.values(predictions).map(values => values.length)
+    );
+
     // Initialize daily data structure
-    const dailyData = Array(7).fill(null).map((_, index) => ({
+    const dailyData = Array(predictionWindow).fill(null).map((_, index) => ({
         day: `Day +${index + 1}`,
         date: new Date(start),
         demand: 0,

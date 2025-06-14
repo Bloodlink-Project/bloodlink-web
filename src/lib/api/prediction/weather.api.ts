@@ -32,6 +32,7 @@ export const useTemperature = () => {
 
             if (!response.ok) {
                 setError(`Error: ${response.status} ${response.statusText}`);
+                return
             }
             const result = await response.json();
 
