@@ -1,5 +1,63 @@
 import { BloodGroup } from "@/lib/schemas/common/types";
 import { Hospital } from "@/lib/schemas/hospital/hospital.schema";
+import { BloodDemandPredictionItemBase, Prediction } from "@/lib/schemas/prediction/prediction.schema";
+
+
+export function convertPredictionsToDBFormat({
+    predictions,
+    hospitals,
+    predictionDate,
+    dates = [],
+    temperatures = [],
+    events = []
+}:
+    {
+        predictions: Record<string, number[]>,
+        hospitals: Hospital[],
+        dates: string[],
+        temperatures: number[],
+        events: number[],
+        predictionDate?: string
+    }
+): Prediction {
+    const prediction_date = predictionDate || new Date().toISOString();
+
+    // Create hospital name to ID mapping
+    const hospitalMap = new Map<string, string>(
+        hospitals.map(h => [h.name, h.id])
+    );
+
+    // Process each prediction
+    const items: BloodDemandPredictionItemBase[] = [];
+    for (const [key, predictedUnits] of Object.entries(predictions)) {
+        const [hospitalName, bloodGroup] = key.split('_');
+        const hospitalId = hospitalMap.get(hospitalName);
+
+        if (!hospitalId) {
+            console.warn(`Hospital not found: ${hospitalName}`);
+            continue;
+        }
+
+        if (predictedUnits.length !== 7) {
+            console.warn(`Prediction data for ${key} has incorrect length (expected 7, got ${predictedUnits.length})`);
+            continue;
+        }
+
+        items.push({
+            hospital_id: hospitalId,
+            blood_group: bloodGroup as BloodGroup,
+            dates: [...dates],
+            predicted_units: [...predictedUnits],
+        });
+    }
+
+    return {
+        temperature: temperatures.length > 0 ? temperatures[0] : 0,
+        events: events.length > 0 ? events[0] : 0,
+        prediction_date,
+        items
+    };
+}
 
 export function convertToDemandWithBreakdown(
     predictions: Record<string, number[]>,
@@ -64,13 +122,18 @@ export function convertToDemandWithBreakdown(
 type HospitalPrediction = Record<BloodGroup, number[]>;
 type HospitalPredictions = Record<string, HospitalPrediction>;
 
-export function convertToHospitalFormat(predictions: Record<string, number[]>, hospitalsInfo: Hospital[]): Array<{
+export function convertToHospitalFormat(predictions: Record<string, number[]>, hospitalsInfo: Hospital[], startDate: string | Date): Array<{
     id: string;
     name: string;
     location: string;
     bloodGroups: Record<BloodGroup, number>;
     dailyDemand: Array<Record<string, number | string>>;
 }> {
+    const start = new Date(startDate);
+    if (isNaN(start.getTime())) {
+        throw new Error('Invalid start date');
+    }
+
     // First, organize predictions by hospital
     const hospitalData: HospitalPredictions = {};
 
@@ -101,7 +164,8 @@ export function convertToHospitalFormat(predictions: Record<string, number[]>, h
         // Initialize dailyDemand for 7 days
         for (let day = 0; day < 7; day++) {
             dailyDemand.push({
-                day: `Day +${day + 1}`
+                day: `Day +${day + 1}`,
+                date: new Date(start).setDate(start.getDate() + day),
             });
         }
 
