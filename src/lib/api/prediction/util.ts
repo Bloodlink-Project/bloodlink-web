@@ -27,6 +27,10 @@ export function convertPredictionsToDBFormat({
         hospitals.map(h => [h.name, h.id])
     );
 
+    const predictionWindow = Math.max(
+        ...Object.values(predictions).map(values => values.length)
+    );
+
     // Process each prediction
     const items: BloodDemandPredictionItemBase[] = [];
     for (const [key, predictedUnits] of Object.entries(predictions)) {
@@ -38,8 +42,8 @@ export function convertPredictionsToDBFormat({
             continue;
         }
 
-        if (predictedUnits.length !== 7) {
-            console.warn(`Prediction data for ${key} has incorrect length (expected 7, got ${predictedUnits.length})`);
+        if (predictedUnits.length !== predictionWindow) {
+            console.warn(`Prediction data for ${key} has incorrect length (expected ${predictionWindow}, got ${predictedUnits.length})`);
             continue;
         }
 
