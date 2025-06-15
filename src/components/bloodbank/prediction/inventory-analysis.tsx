@@ -77,8 +77,6 @@ export default function InventoryAnalysis({
 
   const availableInventory = hospitalInventory?.items || [];
 
-  console.log(availableInventory, '<<<', hospitalData?.id);
-
   const analysisData = Object.entries(hospitalData.bloodGroups).map(
     ([bloodGroup, demand]) => {
       const available = getInventoryByBloodGroup(

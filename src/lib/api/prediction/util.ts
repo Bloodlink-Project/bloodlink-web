@@ -163,9 +163,12 @@ export function convertToHospitalFormat(predictions: Record<string, number[]>, h
 
         // Initialize dailyDemand for 7 days
         for (let day = 0; day < 7; day++) {
+            const adjustedDate = new Date(start);
+            adjustedDate.setDate(start.getDate() + day);
+
             dailyDemand.push({
                 day: `Day +${day + 1}`,
-                date: new Date(start).setDate(start.getDate() + day),
+                date: adjustedDate.toISOString(),
             });
         }
 
