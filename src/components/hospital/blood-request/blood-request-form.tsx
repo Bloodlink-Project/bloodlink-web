@@ -8,25 +8,40 @@ import {
   Stack,
   Textarea,
   TextInput,
+  Title,
 } from '@mantine/core';
 import { IconCalendar } from '@tabler/icons-react';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { DateInput } from '@mantine/dates';
-import { parseDate } from '@/shared/date';
-import { BloodTypes, ComponentTypes } from '@/lib/schemas/common/types';
+import { DatePickerInput } from '@mantine/dates';
+import {
+  BloodRequestPriority,
+  BloodTypes,
+  ComponentTypes,
+  PriorityTypes,
+} from '@/lib/schemas/common/types';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   BloodRequestSchema,
   bloodRequestSchema,
 } from '@/lib/schemas/blood-request/blood-request.schema';
+import { useAppSelector } from '@/lib/hooks';
+import {
+  useBloodRequestReadQuery,
+  useCreateBloodRequestMutation,
+  useUpdateBloodRequestMutation,
+} from '@/lib/api/blood-request/blood-request.api';
+import { useRouter } from '@/i18n/navigations';
+import { notifications } from '@mantine/notifications';
 
 interface BloodRequestFormProps {
   mode: 'create' | 'update';
+  id?: string;
 }
 
 export default function BloodRequestFormComponent({
   mode,
+  id,
 }: BloodRequestFormProps) {
   const config = {
     title: mode === 'create' ? 'Request Blood Supply' : 'Update Blood Request',
@@ -38,22 +53,114 @@ export default function BloodRequestFormComponent({
     backUrl: '/hospital/requests',
   };
 
+  const user = useAppSelector((state) => state.auth.user);
+
+  const { data: bloodRequest } = useBloodRequestReadQuery(id ?? '', {
+    skip: !user || !id,
+  });
+
   const {
     handleSubmit,
     register,
-    setValue,
     control,
+    getValues,
     formState: { errors },
+    reset,
   } = useForm<BloodRequestSchema>({
     resolver: zodResolver(bloodRequestSchema),
     defaultValues: {
-      blood_type: '',
-      component_type: '',
-      units: 0,
+      hospital_id: user?.hospital?.id ?? '',
+      due_date: '',
+      items: [
+        {
+          blood_group: '',
+          component_type: '',
+          quantity: 1,
+          priority: BloodRequestPriority.MEDIUM,
+        },
+      ],
+      remark: '',
     },
   });
 
-  const onSubmit = () => {};
+  const [createRequest, { isLoading: isCreatingRequest }] =
+    useCreateBloodRequestMutation();
+  const [updateRequest, { isLoading: isUpdatingRequest }] =
+    useUpdateBloodRequestMutation();
+
+  const router = useRouter();
+
+  useEffect(() => {
+    if (bloodRequest) {
+      reset({
+        ...bloodRequest,
+        items: bloodRequest.items || [
+          {
+            blood_group: '',
+            component_type: '',
+            quantity: 1,
+            priority: BloodRequestPriority.MEDIUM,
+          },
+        ],
+      });
+    }
+  }, [bloodRequest, reset]);
+
+  const onSubmit = async (data: any) => {
+    try {
+      if (mode === 'update') {
+        await updateRequest({
+          ...data,
+          hospital_id: data?.hospital_id ?? user?.hospital?.id ?? '',
+        }).unwrap();
+        notifications.show({
+          message: 'Blood request updated successfully',
+          color: 'green',
+        });
+      } else {
+        await createRequest({
+          ...data,
+          hospital_id: user?.hospital?.id ?? '',
+        }).unwrap();
+        notifications.show({
+          message: 'New blood request sent successfully',
+          color: 'green',
+        });
+      }
+
+      router.push('/hospital/requests');
+    } catch (error) {
+      notifications.show({
+        message: 'Failed to create or update blood request',
+      });
+      console.log(error);
+    }
+  };
+
+  const handleItemChange = ({
+    index,
+    value,
+    prev,
+    onChange,
+  }: {
+    index: number;
+    value: any;
+    prev: {
+      blood_group?: string | undefined;
+      component_type?: string | undefined;
+      quantity?: number | undefined;
+    };
+    onChange: (value: any) => void;
+  }) => {
+    const updatedItems = [...(getValues('items') || [])];
+    updatedItems[index] = {
+      ...prev,
+      ...value,
+    };
+    onChange(updatedItems);
+  };
+
+  console.log(errors);
 
   return (
     <Stack>
@@ -73,72 +180,12 @@ export default function BloodRequestFormComponent({
                 />
               </Flex>
 
-              <Flex className="w-3/4 gap-4">
-                <Controller
-                  name="blood_type"
-                  control={control}
-                  render={({ field: { name, value, onChange } }) => (
-                    <Select
-                      name={name}
-                      placeholder="Blood Type"
-                      label="Blood Type"
-                      value={value}
-                      className="w-1/2"
-                      onChange={onChange}
-                      withAsterisk
-                      data={BloodTypes}
-                      error={errors?.blood_type?.message}
-                    />
-                  )}
-                />
-
-                <Controller
-                  name="component_type"
-                  control={control}
-                  render={({ field: { name, value, onChange } }) => (
-                    <Select
-                      name={name}
-                      placeholder="Component Type"
-                      label="Component Type"
-                      value={value}
-                      className="w-1/2"
-                      withAsterisk
-                      onChange={onChange}
-                      data={ComponentTypes}
-                      error={errors?.component_type?.message}
-                    />
-                  )}
-                />
-              </Flex>
-
-              <Flex className="w-3/4 pr-4">
-                <Controller
-                  name="units"
-                  control={control}
-                  render={({ field: { name, value, onChange } }) => (
-                    <NumberInput
-                      name={name}
-                      withAsterisk
-                      label="Blood Units (in units/450ml)"
-                      placeholder="Enter units"
-                      value={value}
-                      className="w-1/2"
-                      onChange={onChange}
-                      clampBehavior="strict"
-                      min={1}
-                      suffix=" units"
-                      error={errors?.units?.message}
-                    />
-                  )}
-                />
-              </Flex>
-
-              <Flex className="w-3/4 pr-4">
+              <Flex className="w-3/4">
                 <Controller
                   name="due_date"
                   control={control}
-                  render={({ field: { name, value } }) => (
-                    <DateInput
+                  render={({ field: { name, value, onChange } }) => (
+                    <DatePickerInput
                       name={name}
                       withAsterisk
                       rightSection={<IconCalendar />}
@@ -147,8 +194,8 @@ export default function BloodRequestFormComponent({
                       placeholder="Due Date"
                       value={value ? new Date(value) : null}
                       className="w-1/2"
-                      onChange={(value) => {
-                        setValue('due_date', parseDate(value));
+                      onChange={(date) => {
+                        onChange(date?.toISOString());
                       }}
                       error={errors?.due_date?.message}
                     />
@@ -156,7 +203,126 @@ export default function BloodRequestFormComponent({
                 />
               </Flex>
 
-              <Flex className="w-3/4 gap-4 mb-2">
+              <Flex className="w-3/4">
+                <Title size={'lg'}>Items</Title>
+              </Flex>
+
+              <Controller
+                name="items"
+                control={control}
+                render={({ field: { value, onChange } }) => {
+                  console.log('Items:', value);
+                  return (
+                    <div className="space-y-4">
+                      {value.map((item, index) => (
+                        <Flex
+                          key={`blood_unit_${index}`}
+                          className="w-3/4 gap-4"
+                        >
+                          <Select
+                            placeholder="Blood Type"
+                            label="Blood Type"
+                            value={item?.blood_group}
+                            className="w-1/2"
+                            onChange={(value) => {
+                              handleItemChange({
+                                index,
+                                value: { blood_group: value },
+                                prev: item,
+                                onChange,
+                              });
+                            }}
+                            withAsterisk
+                            data={BloodTypes}
+                            error={errors?.items?.[index]?.blood_group?.message}
+                          />
+
+                          <Select
+                            placeholder="Component Type"
+                            label="Component Type"
+                            value={item?.component_type}
+                            className="w-1/2"
+                            withAsterisk
+                            onChange={(value) => {
+                              handleItemChange({
+                                index,
+                                value: { component_type: value },
+                                prev: item,
+                                onChange,
+                              });
+                            }}
+                            data={ComponentTypes}
+                            error={
+                              errors?.items?.[index]?.component_type?.message
+                            }
+                          />
+
+                          <NumberInput
+                            withAsterisk
+                            label="Blood Units (in units/450ml)"
+                            placeholder="Enter units"
+                            value={item?.quantity}
+                            className="w-1/2"
+                            onChange={(value) => {
+                              handleItemChange({
+                                index,
+                                value: { quantity: value },
+                                prev: item,
+                                onChange,
+                              });
+                            }}
+                            clampBehavior="strict"
+                            min={1}
+                            suffix=" units"
+                            error={errors?.items?.[index]?.quantity?.message}
+                          />
+
+                          <Select
+                            placeholder="Priority"
+                            label="Priority"
+                            value={item?.priority}
+                            className="w-1/2"
+                            withAsterisk
+                            onChange={(value) => {
+                              handleItemChange({
+                                index,
+                                value: { priority: value },
+                                prev: item,
+                                onChange,
+                              });
+                            }}
+                            data={PriorityTypes}
+                            error={errors?.items?.[index]?.priority?.message}
+                          />
+                        </Flex>
+                      ))}
+
+                      <Button
+                        variant="outline"
+                        type="button"
+                        loading={isCreatingRequest || isUpdatingRequest}
+                        disabled={isCreatingRequest || isUpdatingRequest}
+                        className="mt-4 hover:bg-primary-400 transition-all"
+                        onClick={() => {
+                          onChange([
+                            ...value,
+                            {
+                              blood_group: '',
+                              component_type: '',
+                              quantity: 1,
+                              priority: BloodRequestPriority.MEDIUM,
+                            },
+                          ]);
+                        }}
+                      >
+                        Add Another Item
+                      </Button>
+                    </div>
+                  );
+                }}
+              />
+
+              <Flex className="w-3/4 gap-4 my-6">
                 <Textarea
                   label="Additional Instructions (Optional)"
                   className="w-full"
@@ -168,6 +334,8 @@ export default function BloodRequestFormComponent({
             </Stack>
             <Button
               type="submit"
+              loading={isCreatingRequest || isUpdatingRequest}
+              disabled={isCreatingRequest || isUpdatingRequest}
               className="ml-auto hover:bg-primary-400 transition-all"
             >
               Submit
