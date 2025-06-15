@@ -23,7 +23,7 @@ export default function HospitalBloodUnitList() {
         await trigger({
           ...collectionQuery,
           current_location_type__eq: OwningEntityType.HOSPITAL,
-          current_location_id__eq: user?.hospital?.id,
+          current_hospital_id__eq: user?.hospital?.id,
         });
       }
     },

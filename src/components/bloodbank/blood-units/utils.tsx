@@ -91,3 +91,78 @@ export const getBloodGroupColor = (bloodGroup?: string) => {
 
   return 'gray';
 };
+
+export function getBloodUnitStatus({
+  referenceDate = new Date(),
+  expiry_date,
+  component_type,
+  collection_date,
+}: {
+  referenceDate: Date;
+  component_type: ComponentType;
+  expiry_date?: Date | string;
+  collection_date: Date | string;
+}): string {
+  const expiryDate = expiry_date
+    ? new Date(expiry_date)
+    : calculateExpiryDate(component_type, new Date(collection_date as Date));
+
+  // Calculate days remaining
+  const timeDiff = expiryDate.getTime() - referenceDate.getTime();
+  const daysRemaining = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+
+  // Determine status based on blood type and days remaining
+  switch (component_type) {
+    case 'Packed Red Cells (RBCs)':
+      if (daysRemaining <= 0) return 'red';
+      if (daysRemaining <= 7) return 'orange'; // Last week
+      return 'green';
+
+    case 'Whole Blood':
+      if (daysRemaining <= 0) return 'red';
+      if (daysRemaining <= 3) return 'orange'; // Last 3 days
+      return 'green';
+
+    case 'Platelets':
+      if (daysRemaining <= 0) return 'red';
+      if (daysRemaining <= 1) return 'orange'; // Last day
+      return 'green';
+
+    case 'Plasma (FFP)':
+      // Frozen plasma lasts 1 year (365 days) when stored at -18°C or colder
+      if (daysRemaining <= 0) return 'red';
+      if (daysRemaining <= 30) return 'orange'; // Last month
+      return 'green';
+
+    case 'Cryoprecipitate':
+      // Cryoprecipitate lasts 1 year when frozen
+      if (daysRemaining <= 0) return 'red';
+      if (daysRemaining <= 30) return 'orange'; // Last month
+      return 'green';
+
+    default:
+      return 'red';
+  }
+}
+
+function calculateExpiryDate(type: ComponentType, collectionDate: Date): Date {
+  const expiryDate = new Date(collectionDate);
+
+  switch (type) {
+    case 'Packed Red Cells (RBCs)':
+      expiryDate.setDate(expiryDate.getDate() + 42);
+      break;
+    case 'Whole Blood':
+      expiryDate.setDate(expiryDate.getDate() + 21);
+      break;
+    case 'Platelets':
+      expiryDate.setDate(expiryDate.getDate() + 5);
+      break;
+    case 'Plasma (FFP)':
+    case 'Cryoprecipitate':
+      expiryDate.setFullYear(expiryDate.getFullYear() + 1);
+      break;
+  }
+
+  return expiryDate;
+}
