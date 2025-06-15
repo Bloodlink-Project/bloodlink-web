@@ -84,7 +84,7 @@ export const getBloodComponentColor = (bloodComponent?: string) => {
 export const getBloodGroupColor = (bloodGroup?: string) => {
   if (!bloodGroup) return 'gray';
 
-  if (bloodGroup.includes('AB')) return 'grape';
+  if (bloodGroup.includes('AB')) return 'purple';
   if (bloodGroup.includes('A')) return 'red';
   if (bloodGroup.includes('B')) return 'orange';
   if (bloodGroup.includes('O')) return 'blue';

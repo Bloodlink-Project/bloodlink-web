@@ -9,6 +9,7 @@ export default function BloodRequestForm() {
   return (
     <BloodRequestFormComponent
       mode={decodeURIComponent(id) === '+' ? 'create' : 'update'}
+      id={decodeURIComponent(id) === '+' ? undefined : decodeURIComponent(id)}
     />
   );
 }

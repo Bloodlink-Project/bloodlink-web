@@ -7,7 +7,7 @@ export type ComponentType = typeof ComponentTypes[number];
 export const GenderTypes = ['Male', 'Female'] as const;
 export type GenderType = typeof GenderTypes[number];
 
-export const PriorityTypes = ['High', 'Medium', 'Low'] as const;
+export const PriorityTypes = ['Critical', 'High', 'Medium', 'Low'] as const;
 export type PriorityType = typeof PriorityTypes[number];
 
 export const StatusTypes = ['Pending', 'Completed', 'Cancelled', 'Approved'] as const;
