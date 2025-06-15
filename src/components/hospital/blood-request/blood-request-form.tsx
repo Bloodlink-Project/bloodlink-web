@@ -160,8 +160,6 @@ export default function BloodRequestFormComponent({
     onChange(updatedItems);
   };
 
-  console.log(errors);
-
   return (
     <Stack>
       <DetailHeader config={config} />
