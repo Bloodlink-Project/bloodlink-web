@@ -37,7 +37,7 @@ export interface BloodRequest {
     status?: BloodRequestStatus;
     notes?: string | null;
     rejectedReason?: string | null;
-    dueDate: Date;
+    due_date: string;
 
     // Relations
     hospital?: Hospital;
@@ -63,6 +63,7 @@ export interface BloodRequestItem {
 export interface BloodResponse {
     id: string;
     request_id: string;
+    tracking_id: string;
 
     request?: BloodRequest;
     units?: BloodUnit[];

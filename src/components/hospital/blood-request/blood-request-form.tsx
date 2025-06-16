@@ -10,7 +10,7 @@ import {
   TextInput,
   Title,
 } from '@mantine/core';
-import { IconCalendar } from '@tabler/icons-react';
+import { IconCalendar, IconX } from '@tabler/icons-react';
 import React, { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { DatePickerInput } from '@mantine/dates';
@@ -33,6 +33,7 @@ import {
 } from '@/lib/api/blood-request/blood-request.api';
 import { useRouter } from '@/i18n/navigations';
 import { notifications } from '@mantine/notifications';
+import { mergeBloodRequestItems } from './utils';
 
 interface BloodRequestFormProps {
   mode: 'create' | 'update';
@@ -106,12 +107,18 @@ export default function BloodRequestFormComponent({
     }
   }, [bloodRequest, reset]);
 
-  const onSubmit = async (data: any) => {
+  const onSubmit = async (formData: any) => {
+    const data = {
+      ...formData,
+      items: mergeBloodRequestItems(formData.items ?? []),
+    };
+
     try {
       if (mode === 'update') {
         await updateRequest({
           ...data,
           hospital_id: data?.hospital_id ?? user?.hospital?.id ?? '',
+          request_id: id,
         }).unwrap();
         notifications.show({
           message: 'Blood request updated successfully',
@@ -209,13 +216,12 @@ export default function BloodRequestFormComponent({
                 name="items"
                 control={control}
                 render={({ field: { value, onChange } }) => {
-                  console.log('Items:', value);
                   return (
                     <div className="space-y-4">
                       {value.map((item, index) => (
                         <Flex
                           key={`blood_unit_${index}`}
-                          className="w-3/4 gap-4"
+                          className="items-end gap-4"
                         >
                           <Select
                             placeholder="Blood Type"
@@ -292,6 +298,20 @@ export default function BloodRequestFormComponent({
                             data={PriorityTypes}
                             error={errors?.items?.[index]?.priority?.message}
                           />
+
+                          <div>
+                            <IconX
+                              className="cursor-pointer hover:text-red-500"
+                              size={24}
+                              onClick={() => {
+                                const updatedItems = [
+                                  ...(getValues('items') || []),
+                                ];
+                                updatedItems.splice(index, 1);
+                                onChange(updatedItems);
+                              }}
+                            />
+                          </div>
                         </Flex>
                       ))}
 

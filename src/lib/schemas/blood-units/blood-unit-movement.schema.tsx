@@ -62,7 +62,7 @@ export type BloodUnitMovementSchema = z.infer<typeof bloodUnitMovementSchema>;
 export interface BloodUnitMovement {
   id: string;
   tracking_id: string;
-  bloodUnit_id: string;
+  blood_unit_id: string;
   from_type: OwningEntityType;
   from_hospital_id?: string;
   from_bloodbank_id?: string;

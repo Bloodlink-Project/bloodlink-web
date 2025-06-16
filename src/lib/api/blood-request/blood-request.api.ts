@@ -4,7 +4,25 @@ import { BloodRequest } from '@/lib/schemas/blood-request/blood-request.schema';
 
 
 const bloodRequestApi = entityApi.entitySliceApi['blood-requests'];
-export const bloodRequestSlice = createEntitySlice<BloodRequest>(bloodRequestApi, 'blood-requests');
+const slice = createEntitySlice<BloodRequest>(bloodRequestApi, 'blood-requests');
+export const bloodRequestSlice = slice.injectEndpoints({
+    endpoints: (build) => ({
+        approve: build.mutation<BloodRequest[], {
+            request_id: string;
+            tracking_id: string;
+            units: string[]
+        }>({
+            query: (data) => ({
+                url: `/blood-requests/${data.request_id}/approve`,
+                method: 'POST',
+                body: data
+            }),
+            invalidatesTags: () => [{ type: 'blood-requests', id: 'LIST' }],
+        }),
+    }),
+})
+
+
 
 export const {
     useListQuery: useBloodRequestListQuery,
@@ -15,4 +33,5 @@ export const {
     useWholeUpdateMutation: useWholeUpdateBloodRequestMutation,
     useUpdateMutation: useUpdateBloodRequestMutation,
     useDeleteMutation: useDeleteBloodRequestMutation,
+    useApproveMutation: useApproveBloodRequestMutation,
 } = bloodRequestSlice;
