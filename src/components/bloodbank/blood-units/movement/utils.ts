@@ -25,15 +25,15 @@ export const getBloodUnitLocationType = (donation: BloodUnit) => {
 export const getLocationName = (movement: BloodUnitMovement, isSource: boolean) => {
     if (isSource) {
         if (movement.from_type === OwningEntityType.HOSPITAL)
-            return `${movement.from_hospital?.name} (H)`;
+            return `${movement.from_hospital?.name ?? ''} (H)`;
         if (movement.from_type === OwningEntityType.BLOODBANK)
-            return `${movement.from_bloodbank?.name} (BB)`;
+            return `${movement.from_bloodbank?.name ?? ''} (BB)`;
         return 'Unknown Source';
     } else {
         if (movement.to_type === OwningEntityType.HOSPITAL)
-            return `${movement.to_hospital?.name} (H)`;
+            return `${movement.to_hospital?.name ?? ''} (H)`;
         if (movement.to_type === OwningEntityType.BLOODBANK)
-            return `${movement.to_bloodbank?.name} (BB)`;
+            return `${movement.to_bloodbank?.name ?? ''} (BB)`;
         return 'Unknown Destination';
     }
 };

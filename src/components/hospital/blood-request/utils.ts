@@ -1,3 +1,4 @@
+import { BloodRequestItem } from "@/lib/schemas/blood-request/blood-request.schema"
 import { BloodRequestPriority, BloodRequestStatus } from "@/lib/schemas/common/types"
 
 export const getStatusColor = (status: BloodRequestStatus) => {
@@ -33,4 +34,21 @@ export const getPriorityColor = (priority: BloodRequestPriority) => {
         default:
             return "gray"
     }
+}
+
+
+export function mergeBloodRequestItems(items: BloodRequestItem[]): BloodRequestItem[] {
+    const mergedMap = new Map<string, BloodRequestItem>();
+
+    for (const item of items) {
+        const key = `${item.blood_group}__${item.component_type}__${item.priority}`;
+
+        if (mergedMap.has(key)) {
+            mergedMap.get(key)!.quantity += item.quantity;
+        } else {
+            mergedMap.set(key, { ...item });
+        }
+    }
+
+    return Array.from(mergedMap.values());
 }

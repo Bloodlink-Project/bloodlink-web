@@ -51,14 +51,17 @@ export default function HospitalBloodUnitList() {
       total={data?.search_options?.total_count ?? data?.items?.length ?? 0}
       onRequestChange={onRequestChange}
       onDelete={onDelete}
-      data={data?.items ?? []}
+      data={
+        data?.items?.filter(
+          (item) => item.current_hospital_id === user?.hospital?.id
+        ) ?? []
+      }
       config={{
         isFetching: isFetching || isLoading,
         showNewButton: false,
         baseUrl: 'hospital/inventory',
         primaryColumn: [
           { label: 'Component Type', value: 'component_type' },
-          { label: 'Component Type', value: 'blood_group' },
           { label: 'Quantity', value: 'quantity' },
           { label: 'Location', value: 'current_location_type' },
         ],
