@@ -104,7 +104,9 @@ export function selectRequiredBloodUnits(
             (unit) =>
                 unit.donation?.blood_group === blood_group &&
                 unit.component_type === component_type &&
-                unit.status === "Available" // Optional: adjust based on your status enums
+                unit.status === BloodUnitStatus.AVAILABLE &&
+                new Date(unit.expiry_date) > new Date() &&
+                !unit.response
         );
 
         selected.push(...matching.slice(0, needed));
