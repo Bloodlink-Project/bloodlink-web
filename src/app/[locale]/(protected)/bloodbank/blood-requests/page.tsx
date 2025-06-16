@@ -7,15 +7,18 @@ import {
   getPriorityColor,
   getStatusColor,
 } from '@/components/hospital/blood-request/utils';
+import { Link } from '@/i18n/navigations';
 import {
   useDeleteBloodRequestMutation,
   useLazyBloodRequestListQuery,
 } from '@/lib/api/blood-request/blood-request.api';
 import { CollectionQuery } from '@/lib/entity/query';
 import { useAppSelector } from '@/lib/hooks';
+import { BloodRequestStatus } from '@/lib/schemas/common/types';
 import { getFormattedDate } from '@/shared/date';
-import { Badge, Group, Pill, Stack } from '@mantine/core';
+import { Badge, Flex, Group, Pill, Stack } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
+import { IconLink } from '@tabler/icons-react';
 import React, { useCallback } from 'react';
 
 export default function Requests() {
@@ -90,15 +93,31 @@ export default function Requests() {
                 if (!value.status) return '-';
 
                 return (
-                  <Badge
-                    variant="light"
-                    color={getStatusColor(value.status)}
-                    size="sm"
-                    radius="md"
-                  >
-                    {value.status.charAt(0).toUpperCase() +
-                      value.status.slice(1).replace('_', ' ')}
-                  </Badge>
+                  <Flex align="center" gap="xs">
+                    <Badge
+                      variant="light"
+                      color={getStatusColor(value.status)}
+                      size="sm"
+                      radius="md"
+                    >
+                      {value.status.charAt(0).toUpperCase() +
+                        value.status.slice(1).replace('_', ' ')}
+                    </Badge>
+                    {value?.status === BloodRequestStatus.APPROVED &&
+                      value?.response &&
+                      value?.response?.length > 0 && (
+                        <Link
+                          href={`/bloodbank/tracking/blood-units/detail/${value?.response?.[0]?.tracking_id}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="flex gap-3"
+                        >
+                          <IconLink
+                            size={16}
+                            className="inline-block ml-1 text-gray-500 hover:text-gray-700"
+                          />
+                        </Link>
+                      )}
+                  </Flex>
                 );
               },
             },
