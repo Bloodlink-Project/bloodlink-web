@@ -13,7 +13,12 @@ import {
 import React, { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { RoleSchema, roleSchema } from '@/lib/schemas/role/role.schema';
+import {
+  ActionString,
+  ResourceString,
+  RoleSchema,
+  roleSchema,
+} from '@/lib/schemas/role/role.schema';
 import {
   hasPermission,
   humanReadablePermissions,
@@ -182,7 +187,10 @@ export default function HospitalRoleFormComponent({
                   <Grid.Col span={1} key={permission.value}>
                     <Checkbox
                       checked={hasPermission(
-                        watch('permissions'),
+                        watch('permissions') as Record<
+                          ResourceString,
+                          ActionString[]
+                        >,
                         permission.resource,
                         permission.action
                       )}

@@ -1,15 +1,15 @@
 'use client';
-import BloodBankStaffFormComponent from '@/components/bloodbank/staff-management/staff-form';
+import BloodTestTypeFormComponent from '@/components/bloodbank/blood-test-types/blood-test-type-form';
 import { useParams } from 'next/navigation';
 import React from 'react';
 
-export default function DonorDetail() {
+export default function BloodTestTypeForm() {
   const { id } = useParams<{ id: string }>();
 
   return (
-    <BloodBankStaffFormComponent
-      id={decodeURIComponent(id)}
+    <BloodTestTypeFormComponent
       mode={decodeURIComponent(id) === '+' ? 'create' : 'update'}
+      id={decodeURIComponent(id)}
     />
   );
 }

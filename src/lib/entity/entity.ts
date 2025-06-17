@@ -1,6 +1,6 @@
 import { DataTableColumn } from "mantine-datatable";
 import { ReactNode } from "react";
-import { CollectionQuery, FilterOperator } from "./query";
+import { CollectionQuery } from "./query";
 
 export interface EntityProps<T extends object> {
     data: T[];
@@ -22,6 +22,7 @@ export interface EntityConfigProps<T extends object> {
     showExport?: boolean;
     showEdit?: boolean;
     showDelete?: boolean;
+    showSearch?: boolean;
     onSelectedRecordsChange?: (selectedRecords: T[]) => void;
     onRowClick?: (record: T) => void;
     filterConfig?: FilterConfig[];
@@ -30,7 +31,6 @@ export interface EntityConfigProps<T extends object> {
 export interface FilterConfig {
     label: string;
     column: string;
-    operator: FilterOperator;
     options: Record<string, string | boolean>[];
 }
 

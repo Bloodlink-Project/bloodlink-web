@@ -1,5 +1,13 @@
 import DetailHeader from '@/components/common/detail-header';
-import { Button, Card, Flex, Select, Stack, TextInput } from '@mantine/core';
+import {
+  Button,
+  Card,
+  Flex,
+  Grid,
+  Select,
+  Stack,
+  TextInput,
+} from '@mantine/core';
 import React, { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -16,7 +24,11 @@ import {
   useCreateBloodTestTypeMutation,
   useUpdateBloodTestTypeMutation,
 } from '@/lib/api/blood-test/blood-test-type.api';
-import { FieldTypes } from '@/lib/schemas/common/types';
+import {
+  FieldType,
+  FieldTypes,
+  TestVerdictTypes,
+} from '@/lib/schemas/common/types';
 import { IconTrash } from '@tabler/icons-react';
 
 interface FormProps {
@@ -72,13 +84,38 @@ export default function BloodTestTypeFormComponent({ mode, id }: FormProps) {
   const onSubmit = async (data: any) => {
     try {
       if (mode === 'update') {
-        await updateTestType({ ...data, role_id: data.role }).unwrap();
+        await updateTestType({
+          ...data,
+          role_id: data.role,
+          fields: {
+            ...data.fields,
+            verdict: {
+              name: 'Verdict',
+              type: FieldType.SELECT,
+              options: TestVerdictTypes.map((type) => ({
+                value: type,
+                label: type,
+              })),
+            },
+          },
+        }).unwrap();
         notifications.show({
           message: 'Blood test type updated successfully',
           color: 'green',
         });
       } else {
-        await createTestType({ ...data, role_id: data.role }).unwrap();
+        await createTestType({
+          ...data,
+          role_id: data.role,
+          verdict: {
+            name: 'Verdict',
+            type: FieldType.SELECT,
+            options: TestVerdictTypes.map((type) => ({
+              value: type,
+              label: type,
+            })),
+          },
+        }).unwrap();
         notifications.show({
           message: 'New blood test type added successfully',
           color: 'green',
@@ -129,61 +166,114 @@ export default function BloodTestTypeFormComponent({ mode, id }: FormProps) {
                 return (
                   <>
                     {Object.keys(value).map((key, index) => {
+                      const options = value[key]?.['options'] || [];
+
                       return (
-                        <Flex
+                        <Grid
+                          columns={13}
                           className="w-3/4 gap-4 items-end"
                           key={`${index}`}
                         >
-                          <TextInput
-                            placeholder="Field Name"
-                            label="Field Name"
-                            value={value[key]?.['name'] ?? ''}
-                            onChange={(e) => {
-                              const newFields = { ...value };
-                              newFields[key] = {
-                                ...newFields[key],
-                                name: e.target.value,
-                              };
-                              onChange(newFields);
-                            }}
-                            className="w-1/2"
-                            withAsterisk
-                          />
-
-                          <Select
-                            placeholder="Field Type"
-                            label="Field Type"
-                            value={value[key]?.['type'] ?? ''}
-                            onChange={(type) => {
-                              const newFields = { ...value };
-                              newFields[key] = {
-                                ...newFields[key],
-                                type: type ?? '',
-                              };
-                              onChange(newFields);
-                            }}
-                            className="w-1/2"
-                            data={FieldTypes}
-                          />
-
-                          <div
-                            className="group rounded-full p-2 bg-[#ffece6] hover:bg-[#df2804] cursor-pointer"
-                            onClick={() => {
-                              const newFields = { ...value };
-                              delete newFields[key];
-                              onChange(newFields);
-                            }}
+                          <Grid.Col
+                            span={4}
+                            className="flex items-center gap-4"
                           >
-                            <IconTrash
-                              color="#df2804"
-                              className="group-hover:hidden"
+                            <TextInput
+                              placeholder="Field Name"
+                              label="Field Name"
+                              value={value[key]?.['name'] ?? ''}
+                              onChange={(e) => {
+                                const newFields = { ...value };
+                                newFields[key] = {
+                                  ...newFields[key],
+                                  name: e.target.value,
+                                };
+                                onChange(newFields);
+                              }}
+                              className="w-full"
+                              withAsterisk
                             />
-                            <IconTrash
-                              color="#fff"
-                              className="hidden group-hover:block"
+                          </Grid.Col>
+
+                          <Grid.Col
+                            span={4}
+                            className="flex items-center gap-4"
+                          >
+                            <Select
+                              placeholder="Field Type"
+                              label="Field Type"
+                              value={value[key]?.['type'] ?? ''}
+                              onChange={(type) => {
+                                const newFields = { ...value };
+                                newFields[key] = {
+                                  ...newFields[key],
+                                  type: type ?? '',
+                                };
+                                onChange(newFields);
+                              }}
+                              className="w-full"
+                              data={FieldTypes}
                             />
-                          </div>
-                        </Flex>
+                          </Grid.Col>
+
+                          <Grid.Col
+                            span={4}
+                            className="flex items-center gap-4"
+                          >
+                            {value[key]?.['type'] === FieldType.SELECT && (
+                              <TextInput
+                                placeholder="Options (Comma separated)"
+                                label="Options"
+                                value={
+                                  Array.isArray(options)
+                                    ? typeof options[0] === 'object'
+                                      ? options
+                                          .map((o: any) => o.value)
+                                          .join(',')
+                                      : options.join(',')
+                                    : ''
+                                }
+                                onChange={(e) => {
+                                  const newFields = { ...value };
+                                  newFields[key] = {
+                                    ...newFields[key],
+                                    options: e.target.value
+                                      ?.split(',')
+                                      .map((opt) => ({
+                                        value: opt,
+                                        label: opt,
+                                      })),
+                                  };
+                                  onChange(newFields);
+                                }}
+                                className="w-full"
+                              />
+                            )}
+                          </Grid.Col>
+
+                          <Grid.Col
+                            span={1}
+                            className="flex items-center justify-center"
+                          >
+                            <div
+                              className="group rounded-full p-2 bg-[#ffece6] hover:bg-[#df2804] cursor-pointer"
+                              onClick={() => {
+                                const newFields = { ...value };
+                                delete newFields[key];
+                                onChange(newFields);
+                              }}
+                            >
+                              <IconTrash
+                                color="#df2804"
+                                className="group-hover:hidden"
+                              />
+                              <IconTrash
+                                color="#fff"
+                                className="hidden group-hover:block"
+                              />
+                            </div>
+                          </Grid.Col>
+                        </Grid>
                       );
                     })}
                   </>
@@ -203,6 +293,7 @@ export default function BloodTestTypeFormComponent({ mode, id }: FormProps) {
                     [`field-${Date.now()}`]: {
                       name: '',
                       type: '',
+                      options: [],
                     },
                   })
                 }

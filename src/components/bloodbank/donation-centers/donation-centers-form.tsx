@@ -2,15 +2,15 @@
 
 import {
   TextInput,
-  Textarea,
   Button,
   Grid,
   Title,
   Flex,
   NumberInput,
+  Select,
+  Loader,
 } from '@mantine/core';
 import { TimeInput } from '@mantine/dates';
-import LocationPicker from './location-picker';
 import PhoneNumber from '@/components/common/phone-input/phone-input';
 import { Controller, useForm } from 'react-hook-form';
 import {
@@ -27,6 +27,19 @@ import { notifications } from '@mantine/notifications';
 import { useRouter } from '@/i18n/navigations';
 import { useAppSelector } from '@/lib/hooks';
 import { useEffect } from 'react';
+import { useRegionListQuery } from '@/lib/api/region/region.api';
+import { useBloodBankStaffListQuery } from '@/lib/api/bloodbank-staff/bloodbank-staff.api';
+
+import dynamic from 'next/dynamic';
+
+const LocationPicker = dynamic(() => import('./location-picker'), {
+  ssr: false,
+  loading: () => (
+    <Grid.Col span={12}>
+      <Loader />
+    </Grid.Col>
+  ),
+});
 
 export default function DonationCentersForm({ id }: { id: string }) {
   const mode = id === '+' ? 'create' : 'update';
@@ -46,6 +59,17 @@ export default function DonationCentersForm({ id }: { id: string }) {
   });
 
   const router = useRouter();
+
+  const { data: regions, isLoading: isRegionLoading } = useRegionListQuery(
+    undefined,
+    {
+      skip: !user,
+    }
+  );
+  const { data: staff, isLoading: isBloodBankStaffLoading } =
+    useBloodBankStaffListQuery(undefined, {
+      skip: !user,
+    });
 
   const [createDonationCenter, { isLoading: isCreating }] =
     useCreateDonationCentersMutation();
@@ -96,13 +120,18 @@ export default function DonationCentersForm({ id }: { id: string }) {
 
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
-      <Title order={3}>
+      <Title order={3} mb={8}>
         {mode === 'create' ? 'Create' : 'Update'} Donation Center
       </Title>
 
       <form onSubmit={form.handleSubmit(handleSubmit)}>
         <Grid gutter="lg">
-          <Grid.Col span={12}>
+          <Grid.Col
+            span={{
+              base: 12,
+              sm: 6,
+            }}
+          >
             <Controller
               name="name"
               control={form.control}
@@ -116,12 +145,17 @@ export default function DonationCentersForm({ id }: { id: string }) {
               )}
             />
           </Grid.Col>
-          <Grid.Col>
+          <Grid.Col
+            span={{
+              base: 12,
+              sm: 6,
+            }}
+          >
             <Controller
               name="location"
               control={form.control}
               render={({ field }) => (
-                <Textarea
+                <TextInput
                   label="Location"
                   placeholder="Enter the full address"
                   error={form.formState.errors.location?.message}
@@ -131,14 +165,24 @@ export default function DonationCentersForm({ id }: { id: string }) {
             />
           </Grid.Col>
 
-          <p className="ml-2.5 font-medium text-sm">Pick the location</p>
-          <LocationPicker
-            latitude={form.watch('latitude')}
-            longitude={form.watch('longitude')}
-            onLocationSelect={handleLocationSelect}
-          />
+          <Grid.Col span={12}>
+            <p className="font-medium text-sm">Pick the location</p>
+          </Grid.Col>
 
-          <Grid.Col span={6}>
+          <Grid.Col span={12}>
+            <LocationPicker
+              latitude={form.watch('latitude')}
+              longitude={form.watch('longitude')}
+              onLocationSelect={handleLocationSelect}
+            />
+          </Grid.Col>
+
+          <Grid.Col
+            span={{
+              base: 12,
+              sm: 6,
+            }}
+          >
             <Controller
               name="latitude"
               control={form.control}
@@ -152,7 +196,12 @@ export default function DonationCentersForm({ id }: { id: string }) {
               )}
             />
           </Grid.Col>
-          <Grid.Col span={6}>
+          <Grid.Col
+            span={{
+              base: 12,
+              sm: 6,
+            }}
+          >
             <Controller
               name="longitude"
               control={form.control}
@@ -161,6 +210,61 @@ export default function DonationCentersForm({ id }: { id: string }) {
                   label="Longitude"
                   placeholder="Enter longitude"
                   error={form.formState.errors.longitude?.message}
+                  {...field}
+                />
+              )}
+            />
+          </Grid.Col>
+
+          <Grid.Col
+            span={{
+              base: 12,
+              sm: 6,
+            }}
+          >
+            <Controller
+              name="region_id"
+              control={form.control}
+              render={({ field }) => (
+                <Select
+                  label="Region"
+                  placeholder="Select region"
+                  data={
+                    regions?.items.map((region) => ({
+                      value: region.id,
+                      label: region.name,
+                    })) ?? []
+                  }
+                  searchable
+                  error={form.formState.errors.region_id?.message}
+                  disabled={isRegionLoading}
+                  {...field}
+                />
+              )}
+            />
+          </Grid.Col>
+          <Grid.Col
+            span={{
+              base: 12,
+              sm: 6,
+            }}
+          >
+            <Controller
+              name="manager_id"
+              control={form.control}
+              render={({ field }) => (
+                <Select
+                  label="Manager"
+                  disabled={isBloodBankStaffLoading}
+                  data={
+                    staff?.items.map((staff) => ({
+                      value: staff.id,
+                      label: `${staff.first_name} ${staff.last_name} (${staff.email})`,
+                    })) ?? []
+                  }
+                  searchable
+                  placeholder="Select manager"
+                  error={form.formState.errors.manager_id?.message}
                   {...field}
                 />
               )}
@@ -182,9 +286,19 @@ export default function DonationCentersForm({ id }: { id: string }) {
             />
           </Grid.Col>
 
-          <Grid.Col span={6}></Grid.Col>
+          <Grid.Col
+            span={{
+              base: 12,
+              sm: 6,
+            }}
+          ></Grid.Col>
 
-          <Grid.Col span={6}>
+          <Grid.Col
+            span={{
+              base: 12,
+              sm: 6,
+            }}
+          >
             <Controller
               name="opens_at"
               control={form.control}
@@ -199,7 +313,12 @@ export default function DonationCentersForm({ id }: { id: string }) {
             />
           </Grid.Col>
 
-          <Grid.Col span={6}>
+          <Grid.Col
+            span={{
+              base: 12,
+              sm: 6,
+            }}
+          >
             <Controller
               name="closes_at"
               control={form.control}
@@ -213,7 +332,11 @@ export default function DonationCentersForm({ id }: { id: string }) {
               )}
             />
           </Grid.Col>
-          <Grid.Col span={12}>
+          <Grid.Col
+            span={{
+              base: 12,
+            }}
+          >
             <Flex justify="end" mt="md">
               <Button
                 loading={isCreating || isUpdating}

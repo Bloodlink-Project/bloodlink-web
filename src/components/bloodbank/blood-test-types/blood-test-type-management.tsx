@@ -3,21 +3,30 @@
 import DetailHeader from '@/components/common/detail-header';
 import { Table } from '@/components/data-tables/table';
 import {
-  useBloodTestTypeListQuery,
   useDeleteBloodTestTypeMutation,
+  useLazyBloodTestTypeListQuery,
 } from '@/lib/api/blood-test/blood-test-type.api';
+import { CollectionQuery } from '@/lib/entity/query';
 import { useAppSelector } from '@/lib/hooks';
 import { getFormattedDate } from '@/shared/date';
 import { Stack } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
-import React from 'react';
+import React, { useCallback } from 'react';
 
 export default function BloodTestTypeManagement() {
   const user = useAppSelector((state) => state.auth.user);
-  const { data: bloodTestTypes } = useBloodTestTypeListQuery(undefined, {
-    skip: !user,
-  });
+  const [trigger, { data, isLoading, isFetching }] =
+    useLazyBloodTestTypeListQuery();
   const [deleteBloodTestType] = useDeleteBloodTestTypeMutation();
+
+  const onRequestChange = useCallback(
+    async (collectionQuery: CollectionQuery) => {
+      if (user) {
+        await trigger(collectionQuery);
+      }
+    },
+    [user, trigger]
+  );
 
   const onDelete = async (id: string) => {
     try {
@@ -45,10 +54,12 @@ export default function BloodTestTypeManagement() {
       />
 
       <Table
-        total={bloodTestTypes?.items?.length ?? 0}
-        data={bloodTestTypes?.items ?? []}
+        total={data?.search_options?.total_count ?? data?.items?.length ?? 0}
+        data={data?.items ?? []}
         onDelete={onDelete}
+        onRequestChange={onRequestChange}
         config={{
+          isFetching: isFetching || isLoading,
           baseUrl: `bloodbank/blood-test-types`,
           detailUrl: `bloodbank/blood-test-types/detail`,
           primaryColumn: [{ label: 'Name', value: 'name' }],

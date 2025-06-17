@@ -1,4 +1,4 @@
-"use client"
+'use client';
 
 import {
   Button,
@@ -26,18 +26,10 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useDebouncedState } from '@mantine/hooks';
 import Papa from 'papaparse';
-import { Where } from '@/lib/entity/query';
 import { EntityProps } from '@/lib/entity/entity';
+import { CollectionQuery } from '@/lib/entity/query';
 
 const PAGE_SIZES = [10, 15, 20];
-
-// function calculateTotalPages(totalItems: number, itemsPerPage: number): number {
-//   if (totalItems <= 0 || itemsPerPage <= 0) {
-//     return 0;
-//   }
-
-//   return Math.ceil(totalItems / itemsPerPage);
-// }
 
 const downloadCSV = (csv: string, filename: string) => {
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -63,6 +55,7 @@ export function Table<T extends object>({
     showActionColumn = true,
     showEdit = true,
     showDelete = true,
+    showSearch = true,
     primaryColumn,
   } = config;
 
@@ -81,94 +74,32 @@ export function Table<T extends object>({
     direction: 'asc' | 'desc';
   }>({ columnAccessor: 'created_at', direction: 'desc' });
 
-  //   const totalPages = calculateTotalPages(total, pageSize);
-
   useEffect(() => {
-    const from = (page - 1) * pageSize;
+    if (onRequestChange) {
+      const query: CollectionQuery = {
+        page: page,
+        page_size: pageSize,
+      };
 
-    const where: Where[][] = [];
+      if (typeof primaryColumn == 'string' && search) {
+        query[`${primaryColumn}__like`] = search;
+      }
 
-    if (typeof primaryColumn == 'string' && search) {
-      where.push([
-        {
-          column: `${primaryColumn}`,
-          value: search,
-          operator: 'ILIKE',
-        },
-      ]);
+      if (Array.isArray(primaryColumn) && search) {
+        primaryColumn.forEach((key) => {
+          query[`${key.value}__like`] = search;
+        });
+      }
+
+      if (sortBy) {
+        query.ordering = `${sortBy.direction === 'asc' ? '' : '-'}${
+          sortBy.columnAccessor
+        }`;
+      }
+      onRequestChange(query);
     }
-
-    if (Array.isArray(primaryColumn) && search) {
-      where.push(
-        primaryColumn.map((column) => ({
-          column: column.value,
-          value: search,
-          operator: 'ILIKE',
-        }))
-      );
-    }
-
-    if (selectedFilters.length > 0) {
-      selectedFilters.forEach((filter) => {
-        where.push([
-          {
-            column: filter.field,
-            value: filter.value,
-            operator: filter.operator,
-          },
-        ]);
-      });
-    }
-
-    onRequestChange?.({
-      skip: from,
-      take: pageSize,
-      where: where,
-      orderBy: [
-        {
-          column: sortBy.columnAccessor,
-          direction: sortBy.direction.toUpperCase() as 'ASC' | 'DESC',
-        },
-      ],
-    });
-  }, [
-    page,
-    search,
-    sortBy,
-    pageSize,
-    selectedFilters,
-    primaryColumn,
-    onRequestChange,
-  ]);
-
-  useEffect(() => {
-    if (page === 1) {
-      const from = (page - 1) * pageSize;
-      onRequestChange?.({
-        skip: from,
-        take: pageSize,
-        where: search
-          ? [
-              [
-                {
-                  column: `${primaryColumn}`,
-                  value: search,
-                  operator: 'ILIKE',
-                },
-              ],
-            ]
-          : [],
-        orderBy: [
-          {
-            column: sortBy.columnAccessor,
-            direction: sortBy.direction.toUpperCase() as 'ASC' | 'DESC',
-          },
-        ],
-      });
-    } else {
-      setPage(1);
-    }
-  }, [search, sortBy, pageSize, page, onRequestChange, primaryColumn]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onRequestChange, page, pageSize, search, sortBy]);
 
   const handleSort = (sortStatus: any) => {
     setSortBy({
@@ -190,17 +121,18 @@ export function Table<T extends object>({
     <Stack>
       <Flex justify={'space-between'} className="w-full">
         <Flex className="w-full gap-4" justify={'space-between'}>
-          <TextInput
-            placeholder={`Search from ${
-              typeof primaryColumn == 'string'
-                ? primaryColumn
-                : primaryColumn?.map((col) => col.label).join(', ')
-            }`}
-            leftSection={<IconSearch />}
-            onChange={(e) => setSearch(e.currentTarget.value)}
-            className="w-1/3"
-          />
-
+          {showSearch && (
+            <TextInput
+              placeholder={`Search from ${
+                typeof primaryColumn == 'string'
+                  ? primaryColumn
+                  : primaryColumn?.map((col) => col.label).join(', ')
+              }`}
+              leftSection={<IconSearch />}
+              onChange={(e) => setSearch(e.currentTarget.value)}
+              className="w-1/3"
+            />
+          )}
           <Flex gap="sm">
             {showNewButton && (
               <Button
@@ -289,11 +221,13 @@ export function Table<T extends object>({
         fetching={config?.isFetching}
         onPageChange={(p) => setPage(p)}
         paginationText={({ from, to, totalRecords }) => (
-          <Flex>{`${
-            selectedRecords.length > 0
-              ? `Selected ${selectedRecords.length} of ${total}`
-              : `Records ${from} - ${to} of ${totalRecords}`
-          }`}</Flex>
+          <Flex>
+            {`${
+              selectedRecords.length > 0
+                ? `Selected ${selectedRecords.length} of ${total}`
+                : `Records ${from} - ${to} of ${totalRecords}`
+            }`}
+          </Flex>
         )}
         recordsPerPageOptions={PAGE_SIZES}
         onRecordsPerPageChange={setPageSize}
@@ -303,8 +237,8 @@ export function Table<T extends object>({
           } else if (showActionColumn) {
             router.push(
               config?.detailUrl
-                ? `/${config?.detailUrl}/${record.id}`
-                : `/${config?.baseUrl}/detail/${record.id}`
+                ? `/${config?.detailUrl}/${record.id ?? ''}`
+                : `/${config?.baseUrl}/detail/${record.id ?? ''}`
             );
           }
         }}

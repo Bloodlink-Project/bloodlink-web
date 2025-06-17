@@ -13,7 +13,10 @@ import React, { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { GenderTypes } from '@/lib/schemas/common/types';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { staffSchema, StaffSchema } from '@/lib/schemas/staff/staff.schema';
+import {
+  bloodBankStaffSchema,
+  BloodBankStaffSchema,
+} from '@/lib/schemas/staff/staff.schema';
 import PhoneNumber from '@/components/common/phone-input/phone-input';
 import { useBloodBankRolesListQuery } from '@/lib/api/role/bloodbank-roles.api';
 import { useAppSelector } from '@/lib/hooks';
@@ -24,6 +27,9 @@ import {
 } from '@/lib/api/bloodbank-staff/bloodbank-staff.api';
 import { useRouter } from '@/i18n/navigations';
 import { notifications } from '@mantine/notifications';
+import { useRegionListQuery } from '@/lib/api/region/region.api';
+import { cleanData } from '@/components/common/utils';
+import { useDonationCentersListQuery } from '@/lib/api/donation-centers/donation-centers.api';
 
 interface StaffFormProps {
   mode: 'create' | 'update';
@@ -46,12 +52,11 @@ export default function BloodBankStaffFormComponent({
 
   const {
     handleSubmit,
-    register,
     reset,
     control,
     formState: { errors },
-  } = useForm<StaffSchema>({
-    resolver: zodResolver(staffSchema),
+  } = useForm<BloodBankStaffSchema>({
+    resolver: zodResolver(bloodBankStaffSchema),
     defaultValues: {
       first_name: '',
       last_name: '',
@@ -59,6 +64,8 @@ export default function BloodBankStaffFormComponent({
       gender: '',
       phone_number: '+251',
       email: '',
+      region_id: '',
+      collection_center_id: '',
     },
   });
 
@@ -69,7 +76,16 @@ export default function BloodBankStaffFormComponent({
       skip: !user,
     }
   );
-
+  const { data: regions, isLoading: isRegionLoading } = useRegionListQuery(
+    undefined,
+    {
+      skip: !user,
+    }
+  );
+  const { data: collectionCenters, isLoading: isCollectionCenterLoading } =
+    useDonationCentersListQuery(undefined, {
+      skip: !user,
+    });
   const { data: staff } = useBloodBankStaffReadQuery(id ?? '', {
     skip: !user || !id,
   });
@@ -83,20 +99,27 @@ export default function BloodBankStaffFormComponent({
 
   useEffect(() => {
     if (staff) {
-      reset({ ...staff, role: staff?.role?.id ?? '' });
+      reset({
+        ...staff,
+        role: staff?.role?.id ?? '',
+        region_id: staff?.region?.id ?? '',
+        collection_center_id: staff?.collection_center?.id ?? '',
+      });
     }
   }, [staff, reset]);
 
   const onSubmit = async (data: any) => {
+    const cleaned = cleanData(data);
+
     try {
       if (mode === 'update') {
-        await updateStaff({ ...data, role_id: data.role }).unwrap();
+        await updateStaff({ ...cleaned, role_id: cleaned.role }).unwrap();
         notifications.show({
           message: 'User information updated successfully',
           color: 'green',
         });
       } else {
-        await createStaff({ ...data, role_id: data.role }).unwrap();
+        await createStaff({ ...cleaned, role_id: cleaned.role }).unwrap();
         notifications.show({
           message: 'New user added successfully',
           color: 'green',
@@ -120,16 +143,6 @@ export default function BloodBankStaffFormComponent({
         <form onSubmit={handleSubmit(onSubmit)}>
           <Stack>
             <Stack gap={'lg'}>
-              <Flex className="w-3/4 gap-4">
-                <TextInput
-                  label="Reference No"
-                  placeholder="AUTO-GENERATED"
-                  className="w-1/2"
-                  disabled
-                  {...register('id')}
-                />
-              </Flex>
-
               <Flex className="w-3/4 gap-4">
                 <Controller
                   name="first_name"
@@ -202,7 +215,7 @@ export default function BloodBankStaffFormComponent({
                 />
               </Flex>
 
-              <Flex className="w-3/4 pr-4">
+              <Flex className="w-3/4 gap-4">
                 <Controller
                   name="gender"
                   control={control}
@@ -220,9 +233,7 @@ export default function BloodBankStaffFormComponent({
                     />
                   )}
                 />
-              </Flex>
 
-              <Flex className="w-3/4 pr-4">
                 <Controller
                   name="role"
                   disabled={isRoleLoading}
@@ -257,7 +268,80 @@ export default function BloodBankStaffFormComponent({
                   )}
                 />
               </Flex>
+
+              <Flex className="w-3/4 gap-4">
+                <Controller
+                  name="region_id"
+                  disabled={isRegionLoading}
+                  control={control}
+                  render={({ field: { name, value, onChange } }) => (
+                    <Flex className="w-1/2" align={'end'} gap={'lg'}>
+                      <Tooltip
+                        label="Please create region in settings before assigning"
+                        hidden={
+                          !isRegionLoading &&
+                          regions?.items &&
+                          regions?.items?.length > 0
+                        }
+                      >
+                        <Select
+                          name={name}
+                          placeholder="Region"
+                          label="Region"
+                          value={value}
+                          withAsterisk
+                          className="w-full"
+                          onChange={onChange}
+                          data={regions?.items?.map((region) => ({
+                            label: region.name,
+                            value: region.id,
+                          }))}
+                          error={errors?.region_id?.message}
+                        />
+                      </Tooltip>
+                      {isRegionLoading && <Loader size={'sm'} />}
+                    </Flex>
+                  )}
+                />
+
+                <Controller
+                  name="collection_center_id"
+                  disabled={isRegionLoading}
+                  control={control}
+                  render={({ field: { name, value, onChange } }) => (
+                    <Flex className="w-1/2" align={'end'} gap={'lg'}>
+                      <Tooltip
+                        label="Please create collection center before assigning"
+                        hidden={
+                          !isRegionLoading &&
+                          regions?.items &&
+                          regions?.items?.length > 0
+                        }
+                      >
+                        <Select
+                          name={name}
+                          placeholder="Collection Center"
+                          label="Collection Center"
+                          value={value}
+                          withAsterisk
+                          className="w-full"
+                          onChange={onChange}
+                          data={collectionCenters?.items?.map(
+                            (collectionCenter) => ({
+                              label: collectionCenter.name,
+                              value: collectionCenter.id,
+                            })
+                          )}
+                          error={errors?.collection_center_id?.message}
+                        />
+                      </Tooltip>
+                      {isCollectionCenterLoading && <Loader size={'sm'} />}
+                    </Flex>
+                  )}
+                />
+              </Flex>
             </Stack>
+
             <Button
               type="submit"
               loading={isCreatingStaff || isUpdatingStaff}

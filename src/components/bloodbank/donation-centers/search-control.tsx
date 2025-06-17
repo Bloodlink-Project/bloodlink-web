@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useMap } from 'react-leaflet';
 import { OpenStreetMapProvider } from 'leaflet-geosearch';
 import { TextInput, Loader, Paper, List, ThemeIcon } from '@mantine/core';
@@ -16,7 +16,7 @@ const SearchControl = ({ onLocationSelect }) => {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResult[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const provider = new OpenStreetMapProvider();
+  const provider = useMemo(() => new OpenStreetMapProvider(), []);
 
   useEffect(() => {
     const search = async () => {

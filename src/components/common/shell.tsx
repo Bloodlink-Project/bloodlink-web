@@ -26,6 +26,12 @@ import DashboardButton from './dashboard-button';
 import ContactDeveloper from './contact-developer';
 import { useAppSelector } from '@/lib/hooks';
 import { usePathname } from '@/i18n/navigations';
+import {
+  ActionString,
+  PermissionString,
+  ResourceString,
+} from '@/lib/schemas/role/role.schema';
+import { hasPermission } from '@/lib/schemas/role/utils';
 
 export function Shell({
   title,
@@ -34,7 +40,13 @@ export function Shell({
 }: {
   title?: string;
   children: ReactNode;
-  menu: any[];
+  menu: {
+    label: string;
+    url: string;
+    activeImage: string;
+    inactiveImage: string;
+    permissions?: PermissionString[];
+  }[];
 }) {
   const [mobileOpened, { toggle: toggleMobile }] = useDisclosure(false);
   const [desktopOpened, { toggle: toggleDesktop }] = useDisclosure(true);
@@ -99,7 +111,7 @@ export function Shell({
               {title ? title : ''}
             </Text>
 
-            <Flex align="center" gap="sm">
+            <Flex hidden={true} align="center" gap="sm">
               <TextInput
                 leftSection={<IconSearch width={16} color="#5D5FEF" />}
                 placeholder="Search for donors and hospitals"
@@ -212,18 +224,37 @@ export function Shell({
         <ScrollArea className={`${classes.links}`}>
           <div className="mt-4 min-h-[50vh]">
             {menu.map(
-              ({ label, url, activeImage, inactiveImage }, index: number) => (
-                <div key={`${label}-${index}`} className="px-4 mb-2">
-                  <DashboardButton
-                    text={label}
-                    active={pathname === url}
-                    href={url}
-                    activeImage={activeImage}
-                    inactiveImage={inactiveImage}
-                    sideBarOpen={desktopOpened}
-                  />
-                </div>
-              )
+              (
+                { label, url, activeImage, inactiveImage, permissions },
+                index: number
+              ) => {
+                if (permissions) {
+                  const allow = permissions.some((p: PermissionString) =>
+                    hasPermission(
+                      user?.role?.permissions ??
+                        ({} as Record<ResourceString, ActionString[]>),
+                      p.split(':')[1] as ResourceString,
+                      p.split(':')[0] as ActionString
+                    )
+                  );
+
+                  if (!allow) {
+                    return null;
+                  }
+                }
+                return (
+                  <div key={`${label}-${index}`} className="px-4 mb-2">
+                    <DashboardButton
+                      text={label}
+                      active={pathname === url}
+                      href={url}
+                      activeImage={activeImage}
+                      inactiveImage={inactiveImage}
+                      sideBarOpen={desktopOpened}
+                    />
+                  </div>
+                );
+              }
             )}
           </div>
 

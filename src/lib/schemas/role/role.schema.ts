@@ -13,7 +13,7 @@ export type RoleSchema = z.infer<typeof roleSchema>;
 export interface BloodBankRole {
     id: string;
     name: string;
-    permissions: Record<string, string[]>;
+    permissions: Record<ResourceString, ActionString[]>;
     created_at: string | Date;
     updated_at: string | Date;
 }
@@ -21,7 +21,7 @@ export interface BloodBankRole {
 export interface HospitalRole {
     id: string;
     name: string;
-    permissions: Record<string, string[]>;
+    permissions: Record<ResourceString, ActionString[]>;
     hospital_id: string;
     created_at: string | Date;
     updated_at: string | Date;
@@ -30,17 +30,26 @@ export interface HospitalRole {
 
 export const resources = [
     "blood_requests",
+    "donations",
     "blood_units",
+    "blood_test_types",
+    "blood_tests",
     "collection_centers",
     "donors",
     "hospitals",
     "recommendations",
     "hospital_users",
     "bloodbank_users",
-]
+    "patients",
+    "tracking",
+] as const
 
 export const actions = [
     "read",
     "write",
     "delete"
-]
+] as const
+
+export type ResourceString = typeof resources[number];
+export type ActionString = typeof actions[number];
+export type PermissionString = `${typeof actions[number]}:${typeof resources[number]}`;

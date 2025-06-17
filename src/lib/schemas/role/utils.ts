@@ -1,9 +1,9 @@
-import { actions, resources } from "./role.schema";
+import { actions, ActionString, PermissionString, resources, ResourceString } from "./role.schema";
 
 export const hasPermission = (
-    permissions: Record<string, string[]>,
-    resource: string,
-    action: string
+    permissions: Record<ResourceString, ActionString[]>,
+    resource: ResourceString,
+    action: ActionString
 ) => {
     if (permissions['*']) return true;
 
@@ -13,13 +13,13 @@ export const hasPermission = (
 }
 
 
-export const getPermissions = (permissions: Record<string, string[]>) => {
+export const getPermissions = (permissions: Record<ResourceString, ActionString[]>) => {
     return Object.entries(permissions).reduce((acc, [resource, actions]) => {
         actions.forEach((action) => {
-            acc.push(`${resource}:${action}`);
+            acc.push(`${action}:${resource as ResourceString}`);
         });
         return acc;
-    }, [] as string[]);
+    }, [] as PermissionString[]);
 };
 
 
@@ -66,12 +66,16 @@ export const convertToHumanReadable = (resource: string, action: string) => {
     const resourceMap = {
         blood_requests: 'Blood Requests',
         blood_units: 'Blood Units',
+        blood_test_types: 'Blood Test Types',
+        blood_tests: 'Blood Tests',
         collection_centers: 'Collection Centers',
         donors: 'Donors',
         hospitals: 'Hospitals',
         recommendations: 'Recommendations',
         hospital_users: 'Hospital Users',
         bloodbank_users: 'Blood Bank Users',
+        patients: 'Patients',
+        tracking: 'Tracking',
     };
 
     const actionMap = {
@@ -80,15 +84,15 @@ export const convertToHumanReadable = (resource: string, action: string) => {
         delete: 'Delete',
     };
 
-    return `${actionMap[action]} ${resourceMap[resource]}`;
+    return `${actionMap[action]} ${resourceMap[resource] ?? resource}`;
 }
 
 export const listHumanReadable = () => {
     const humanReadablePermissions: {
         label: string;
         value: string;
-        resource: string;
-        action: string;
+        resource: ResourceString;
+        action: ActionString;
     }[] = [];
 
     resources.forEach((resource) => {
@@ -111,7 +115,7 @@ export const listHumanReadable = () => {
 export const humanReadablePermissions = listHumanReadable();
 
 export const getHumanReadablePermissions = (
-    permissions: Record<string, string[]>
+    permissions: Record<ResourceString, ActionString[]>
 ) => {
     if (permissions['*']) return ['All Permissions'];
 

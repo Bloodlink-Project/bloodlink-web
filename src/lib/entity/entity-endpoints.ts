@@ -5,9 +5,14 @@ import { encodeCollectionQuery } from './query-builder';
 interface Entity {
     id: string;
 }
-interface EntityCollection<T> {
+export interface EntityCollection<T> {
     items: T[];
-    total: number;
+    search_options?: {
+        ordering: string
+        total_count: number;
+        page: number;
+        page_size: number;
+    };
 }
 
 export const createEntitySlice = <T extends Entity>(
@@ -22,7 +27,7 @@ export const createEntitySlice = <T extends Entity>(
                         let q = '';
                         if (collectionQuery) {
                             const query = encodeCollectionQuery(collectionQuery);
-                            q = `?q=${query}`;
+                            q = `?${query}`;
                         }
 
                         return {
@@ -44,7 +49,7 @@ export const createEntitySlice = <T extends Entity>(
                         let q = '';
                         if (collectionQuery) {
                             const query = encodeCollectionQuery(collectionQuery);
-                            q = `?q=${query}`;
+                            q = `?${query}`;
                         }
 
                         return {
@@ -69,7 +74,7 @@ export const createEntitySlice = <T extends Entity>(
                         let q = '';
                         if (collectionQuery) {
                             const query = encodeCollectionQuery(collectionQuery);
-                            q = `?q=${query}`;
+                            q = `?${query}`;
                         }
                         return {
                             url: `/${entityName.toLowerCase()}/${id}/${subEntityName}/${subItemId}${q}`,
@@ -96,6 +101,19 @@ export const createEntitySlice = <T extends Entity>(
                         method: 'GET',
                     }),
                     providesTags: (result, error, id) => [{ type: entityName, id }],
+                }),
+
+                bulkCreate: builder.mutation<T[], Partial<T>[] | {
+                    [key: string]: Partial<T>[];
+                }>({
+                    query(body) {
+                        return {
+                            url: `/${entityName.toLowerCase()}/bulk`,
+                            method: 'POST',
+                            body,
+                        };
+                    },
+                    invalidatesTags: [{ type: entityName, id: 'LIST' }],
                 }),
 
                 create: builder.mutation<T, Partial<T>>({

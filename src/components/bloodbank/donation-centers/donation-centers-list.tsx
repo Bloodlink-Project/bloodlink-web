@@ -1,27 +1,61 @@
 'use client';
 
-import React from 'react';
+import React, { useCallback } from 'react';
 import { useAppSelector } from '@/lib/hooks';
 import { Table } from '@/components/data-tables/table';
-import { useDonationCentersListQuery } from '@/lib/api/donation-centers/donation-centers.api';
+import {
+  useDeleteDonationCentersMutation,
+  useLazyDonationCentersListQuery,
+} from '@/lib/api/donation-centers/donation-centers.api';
 import { convertToAmPm } from '@/shared/date';
+import { notifications } from '@mantine/notifications';
+import { CollectionQuery } from '@/lib/entity/query';
+import { Tooltip } from '@mantine/core';
 
 export default function DonationCentersList() {
   const user = useAppSelector((state) => state.auth.user);
-  const { data } = useDonationCentersListQuery(undefined, {
-    skip: !user,
-  });
+  const [trigger, { data, isFetching, isLoading }] =
+    useLazyDonationCentersListQuery();
+  const [deleteDonationCenter] = useDeleteDonationCentersMutation();
+
+  const onRequestChange = useCallback(
+    async (collectionQuery: CollectionQuery) => {
+      if (user) {
+        await trigger(collectionQuery);
+      }
+    },
+    [user, trigger]
+  );
+
+  const onDelete = async (id: string) => {
+    try {
+      await deleteDonationCenter(id).unwrap();
+      notifications.show({
+        message: 'Donation center deleted successfully',
+        color: 'green',
+      });
+    } catch (error) {
+      console.log(error);
+      notifications.show({
+        message: 'Failed to delete donation center',
+        color: 'red',
+      });
+    }
+  };
 
   return (
     <Table
-      total={data?.items.length}
+      total={data?.search_options?.total_count ?? data?.items?.length ?? 0}
+      onRequestChange={onRequestChange}
+      onDelete={onDelete}
       data={data?.items ?? []}
       config={{
+        isFetching: isFetching || isLoading,
         showNewButton: true,
         baseUrl: 'bloodbank/donation-centers',
         primaryColumn: [
-          { label: 'Status', value: 'status' },
           { label: 'Center Name', value: 'name' },
+          { label: 'Location', value: 'location' },
         ],
         showActionColumn: true,
         columns: [
@@ -49,6 +83,32 @@ export default function DonationCentersList() {
           { accessor: 'name', title: 'Donation Center Name', sortable: true },
           { accessor: 'location', title: 'Location', sortable: true },
           {
+            accessor: 'manager_id',
+            title: 'Manager',
+            sortable: true,
+            render: (value) => {
+              return value?.manager
+                ? value?.manager.first_name + ' ' + value?.manager.last_name
+                : 'N/A';
+            },
+          },
+          {
+            accessor: 'region_id',
+            title: 'Region',
+            sortable: true,
+            render: (value) => {
+              return value?.region ? (
+                <Tooltip label={value?.region.name}>
+                  <span className="text-sm font-semibold text-gray-700">
+                    {value?.region.code}
+                  </span>
+                </Tooltip>
+              ) : (
+                'N/A'
+              );
+            },
+          },
+          {
             accessor: 'opens_at',
             title: 'Operation Time',
             sortable: true,
@@ -56,14 +116,6 @@ export default function DonationCentersList() {
               return `${convertToAmPm(value.opens_at)} - ${convertToAmPm(
                 value.closes_at
               )}`;
-            },
-          },
-          {
-            accessor: 'created_at',
-            title: 'Date of Opening',
-            sortable: true,
-            render: (value) => {
-              return new Date(value.created_at).toLocaleDateString();
             },
           },
         ],

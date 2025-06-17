@@ -4,16 +4,28 @@ import DetailHeader from '@/components/common/detail-header';
 import { Table } from '@/components/data-tables/table';
 import { theme } from '@/config/theme';
 import { useRouter } from '@/i18n/navigations';
-import { useGetHospitalsQuery } from '@/lib/api/hospital/hospital.api';
+import { useLazyGetHospitalsQuery } from '@/lib/api/hospital/hospital.api';
+import { CollectionQuery } from '@/lib/entity/query';
 import { useAppSelector } from '@/lib/hooks';
 import { statusColors } from '@/shared/status-colors';
 import { Badge, Stack } from '@mantine/core';
-import React from 'react';
+import React, { useCallback } from 'react';
 
 export default function Hospitals() {
   const user = useAppSelector((state) => state.auth.user);
-  const { data } = useGetHospitalsQuery(undefined, { skip: !user });
+  // const { data } = useGetHospitalsQuery(undefined, { skip: !user });
   const router = useRouter();
+
+  const [trigger, { data, isLoading, isFetching }] = useLazyGetHospitalsQuery();
+
+  const onRequestChange = useCallback(
+    async (collectionQuery: CollectionQuery) => {
+      if (user) {
+        await trigger(collectionQuery);
+      }
+    },
+    [user, trigger]
+  );
 
   return (
     <Stack gap="xl">
@@ -25,16 +37,19 @@ export default function Hospitals() {
       />
 
       <Table
-        total={data?.items?.length}
+        total={data?.search_options?.total_count ?? data?.items?.length}
         data={data?.items ?? []}
+        onRequestChange={onRequestChange}
         config={{
+          isFetching: isFetching || isLoading,
           showNewButton: false,
           baseUrl: `bloodbank/hospitals`,
           detailUrl: `bloodbank/hospitals/detail`,
           primaryColumn: [
-            { label: 'Hospital name', value: 'hospital_name' },
-            { label: 'Status', value: 'status' },
+            { label: 'Hospital name', value: 'name' },
+            { label: 'Location', value: 'location' },
           ],
+          showDelete: false,
           showActionColumn: true,
           columns: [
             {

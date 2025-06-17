@@ -3,6 +3,7 @@ import React from 'react';
 
 interface ConfirmDialogProps {
   opened: boolean;
+  close: () => void;
   confirm: () => void;
   description: string;
   confirmText?: string;
@@ -12,6 +13,7 @@ interface ConfirmDialogProps {
 export function ConfirmDialog({
   opened,
   confirm,
+  close,
   description,
   confirmText,
   isActionLoading,
@@ -20,7 +22,7 @@ export function ConfirmDialog({
     <Modal
       opened={opened}
       withCloseButton
-      onClose={confirm}
+      onClose={close}
       size="lg"
       radius="md"
       title={'Confirm Action'}

@@ -2,7 +2,7 @@
 
 import { constants, cookieNames } from '@/config';
 import { LoginSchema, SignupSchema } from '@/lib/schemas/auth/auth.schema';
-import { AccountType } from '@/lib/schemas/user/user.schema';
+import { AccountType } from '@/lib/schemas/common/types';
 import { loadUser } from '@/lib/state/auth/utils';
 import { cookies } from 'next/headers';
 

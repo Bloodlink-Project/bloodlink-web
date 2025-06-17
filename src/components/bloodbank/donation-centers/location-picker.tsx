@@ -1,15 +1,31 @@
-import {
-  MapContainer,
-  TileLayer,
-  Marker,
-  useMapEvents,
-  useMap,
-  Tooltip,
+'use client';
+
+import { useMapEvents, useMap, Tooltip,
 } from "react-leaflet";
 import dynamic from "next/dynamic";
 import "leaflet/dist/leaflet.css";
 import { Icon } from "leaflet";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Loader } from '@mantine/core';
+
+const MapContainer = dynamic(
+  () => import('react-leaflet').then((mod) => mod.MapContainer),
+  {
+    ssr: false,
+    loading: () => <Loader />,
+  }
+);
+const TileLayer = dynamic(
+  () => import('react-leaflet').then((mod) => mod.TileLayer),
+  {
+    ssr: false,
+    loading: () => <Loader />,
+  }
+);
+const Marker = dynamic(
+  () => import('react-leaflet').then((mod) => mod.Marker),
+  { ssr: false, loading: () => <Loader /> }
+);
 
 interface LocationPickerProps {
   latitude?: number | null;
@@ -30,6 +46,24 @@ const LocationPicker = ({
 }: LocationPickerProps) => {
   const position: [number, number] | null =
     latitude != null && longitude != null ? [latitude, longitude] : null;
+
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return <></>;
+  }
+
+  // const [mounted, setMounted] = useState(false);
+  // useEffect(() => {
+  //   setMounted(true);
+  // }, []);
+
+  // if (!mounted) {
+  //   return <></>;
+  // }
 
   const MapEvents = () => {
     useMapEvents({

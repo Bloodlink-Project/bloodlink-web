@@ -13,7 +13,7 @@ import {
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { SignupSchema, signupSchema } from '@/lib/schemas/auth/auth.schema';
-import { AccountType } from '@/lib/schemas/user/user.schema';
+import { AccountType } from '@/lib/schemas/common/types';
 import HospitalContactPersonForm from '@/components/auth/contact-person-form';
 import HospitalDetailForm from '@/components/auth/hospital-detail-form';
 import { Link } from '@/i18n/navigations';
@@ -33,7 +33,7 @@ const Signup = () => {
   const [
     accountType,
     // setAccountType
-  ] = React.useState<AccountType>(AccountType.Hospital);
+  ] = React.useState<AccountType>(AccountType.HOSPITAL);
   const [isLoading, setIsLoading] = React.useState(false);
   const [step, setStep] = React.useState('hospital_info');
   const [stepTwoEnabled, setStepTwoEnabled] = React.useState(false);

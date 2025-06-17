@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { User } from "../user/user.schema";
+import { Region } from "../region/region.schema";
 
 export const donationCenterSchema = z.object({
     id: z.string().optional().nullable().default(null),
@@ -27,6 +29,9 @@ export const donationCenterSchema = z.object({
     manager_id: z.string().min(1, {
         message: 'Please select donation center manager',
     }),
+    region_id: z.string().min(1, {
+        message: 'Please select region',
+    }),
 })
 export type DonationCenterSchema = z.infer<typeof donationCenterSchema>;
 
@@ -42,6 +47,9 @@ export interface DonationCenter {
     latitude: number
     longitude: number
     manager_id: string
+    region_id: string;
     created_at: string | Date;
+    manager?: User
+    region?: Region;
 }
 

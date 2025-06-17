@@ -32,6 +32,13 @@ export function CustomTable({ columns, data }: TableProps) {
         </Table.Tr>
       </Table.Thead>
       <Table.Tbody>
+        {data.length === 0 && (
+          <Table.Tr className="bg-gray-100 my-8">
+            <Table.Td colSpan={columns.length} className="text-center py-8">
+              No unit available
+            </Table.Td>
+          </Table.Tr>
+        )}
         {data.map((row, rowIndex) => (
           <Table.Tr
             key={rowIndex}

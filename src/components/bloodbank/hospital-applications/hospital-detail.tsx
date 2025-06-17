@@ -6,6 +6,7 @@ import {
   Card,
   Flex,
   Grid,
+  Loader,
   LoadingOverlay,
   Stack,
   Text,
@@ -20,6 +21,7 @@ import { useAppSelector } from '@/lib/hooks';
 
 import { Link } from '@/i18n/navigations';
 import { statusColors } from '@/shared/status-colors';
+import { useHospitalApplicationDocument } from '@/lib/api/hospital/hospital-hook';
 
 interface HospitalApplicationReviewFormProps {
   id: string;
@@ -46,6 +48,9 @@ export default function HospitalDetail({
       skip: !user,
     }
   );
+
+  const { url: hospitalApplicationDocumentUrl } =
+    useHospitalApplicationDocument(hospital);
 
   return (
     <Stack>
@@ -82,16 +87,17 @@ export default function HospitalDetail({
                   </Title>
                 </Grid.Col>
                 <Grid.Col span={1}>
-                  <Link
-                    className="cursor-pointer rounded-full bg-[#fdad9d] p-2 px-4 font-semibold text-sm"
-                    href={
-                      hospital?.license_document?.startsWith('http')
-                        ? hospital?.license_document
-                        : `https://${hospital?.license_document}`
-                    }
-                  >
-                    View Document
-                  </Link>
+                  {hospitalApplicationDocumentUrl ? (
+                    <Link
+                      className="cursor-pointer rounded-full bg-[#fdad9d] p-2 px-4 font-semibold text-sm"
+                      href={hospitalApplicationDocumentUrl ?? ''}
+                      target="_blank"
+                    >
+                      View Document
+                    </Link>
+                  ) : (
+                    <Loader size="xs" color="gray" />
+                  )}
                 </Grid.Col>
 
                 <Grid.Col span={1}>

@@ -7,6 +7,7 @@ import {
   Card,
   Flex,
   Grid,
+  Loader,
   LoadingOverlay,
   Stack,
   Text,
@@ -27,6 +28,7 @@ import { ConfirmDialog } from '@/components/common/dialog';
 import { notifications } from '@mantine/notifications';
 import { HospitalAccountStatus } from '@/lib/schemas/hospital/hospital.schema';
 import { statusColors } from '@/shared/status-colors';
+import { useHospitalApplicationDocument } from '@/lib/api/hospital/hospital-hook';
 
 interface HospitalApplicationReviewFormProps {
   id: string;
@@ -62,6 +64,9 @@ export default function HospitalApplicationReviewFormComponent({
     useApproveHospitalMutation();
   const [rejectHospital, { isLoading: isHospitalRejectionLoading }] =
     useRejectHospitalMutation();
+
+  const { url: hospitalApplicationDocumentUrl } =
+    useHospitalApplicationDocument(hospital);
 
   const onApprove = async () => {
     try {
@@ -101,12 +106,14 @@ export default function HospitalApplicationReviewFormComponent({
   return (
     <Stack>
       <ConfirmDialog
+        close={closeApprove}
         confirm={onApprove}
         opened={approveOpened}
         description="Would you like to approve hospital application?"
         isActionLoading={isHospitalApprovalLoading}
       />
       <ConfirmDialog
+        close={closeReject}
         confirm={onReject}
         opened={rejectOpened}
         description="Would you like to reject hospital application?"
@@ -146,16 +153,17 @@ export default function HospitalApplicationReviewFormComponent({
                   </Title>
                 </Grid.Col>
                 <Grid.Col span={1}>
-                  <Link
-                    className="cursor-pointer rounded-full bg-[#fdad9d] p-2 px-4 font-semibold text-sm"
-                    href={
-                      hospital?.license_document?.startsWith('http')
-                        ? hospital?.license_document
-                        : `https://${hospital?.license_document}`
-                    }
-                  >
-                    View Document
-                  </Link>
+                  {hospitalApplicationDocumentUrl ? (
+                    <Link
+                      className="cursor-pointer rounded-full bg-[#fdad9d] p-2 px-4 font-semibold text-sm"
+                      href={hospitalApplicationDocumentUrl ?? ''}
+                      target="_blank"
+                    >
+                      View Document
+                    </Link>
+                  ) : (
+                    <Loader size="xs" color="gray" />
+                  )}
                 </Grid.Col>
 
                 <Grid.Col span={1}>
