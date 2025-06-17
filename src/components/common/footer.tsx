@@ -1,15 +1,16 @@
-import React from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import React from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faEnvelope,
   faLocationDot,
   faPhone,
-} from '@fortawesome/free-solid-svg-icons';
+} from "@fortawesome/free-solid-svg-icons";
+import NextLink from "next/link";
 
 const Footer = () => {
   return (
     <div className="bg-gradient-to-br from-[#FFCBD7] to-[#d6d8ff]">
-      <div className="flex flex-col gap-10 md:flex-row items-start justify-between px-20 pt-10 pb-5 flex-wrap">
+      <div className="flex flex-col gap-5 md:flex-row items-start justify-between px-20 pt-10 pb-5 flex-wrap">
         <div>
           <h1 className="font-bold text-2xl uppercase">BloodLink</h1>
           <p className="w-full md:w-96 pt-5 leading-8">
@@ -17,36 +18,30 @@ const Footer = () => {
             blood donors and hospitals, ensuring life-saving blood reaches those
             in need swiftly and efficiently. By connecting donors to nearby
             donation centers and hospitals to eligible donors, BloodLink
-            streamlines the process of blood donation and distribution.{' '}
+            streamlines the process of blood donation and distribution.{" "}
           </p>
         </div>
         <div className="flex flex-col gap-5">
           <h1 className="font-bold">Pages</h1>
-          <div>
-            <p className="text-[#04254F] text-opacity-65">Lorem ipsum</p>
-          </div>
-          <div>
-            <p className="text-[#04254F] text-opacity-65">Lorem ipsum</p>
-          </div>
-          <div>
-            <p className="text-[#04254F] text-opacity-65">Lorem ipsum</p>
-          </div>
-        </div>
-        <div className="flex flex-col gap-5">
-          <h1 className="font-bold">Contact</h1>
-          <div className="flex flex-items gap-3">
-            <FontAwesomeIcon icon={faPhone} />
-            <p className="text-[#04254F] text-opacity-65">Lorem ipsum</p>
-          </div>
-          <div className="flex flex-items gap-3">
-            <FontAwesomeIcon icon={faEnvelope} />
-            <p className="text-[#04254F] text-opacity-65">Lorem ipsum</p>
-          </div>
-          <div className="flex flex-items gap-3">
-            <FontAwesomeIcon icon={faLocationDot} />
+          <NextLink href={"/about"} className="z-10" prefetch={false}>
+            <div className=" z-20">
+              <p className="text-[#04254F] text-opacity-65">About</p>
+            </div>
+          </NextLink>
 
-            <p className="text-[#04254F] text-opacity-65">Lorem ipsum</p>
-          </div>
+          <NextLink href={"/terms"} className="z-10" prefetch={false}>
+            <div className=" z-20">
+              <p className="text-[#04254F] text-opacity-65">
+                Terms and condition
+              </p>
+            </div>
+          </NextLink>
+
+          <NextLink href={"/faq"} className="z-10" prefetch={false}>
+            <div className=" z-20">
+              <p className="text-[#04254F] text-opacity-65">FAQ</p>
+            </div>
+          </NextLink>
         </div>
       </div>
       <div className="mt-10 text-center text-sm text-[#04254F] text-opacity-65 pb-5">
