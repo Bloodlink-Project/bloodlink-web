@@ -2,6 +2,9 @@
 
 import { constants } from "@/config";
 import { useState } from "react";
+import { useCreatePredictionMutation } from "./prediction.api";
+import { convertPredictionsToDBFormat } from "./util";
+import { Hospital } from "@/lib/schemas/hospital/hospital.schema";
 
 export interface PredictionRequest {
     future_features: number[][];
@@ -18,7 +21,14 @@ export const usePrediction = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    const handlePredict = async (data: PredictionRequest) => {
+    const [savePrediction] = useCreatePredictionMutation()
+
+    const handlePredict = async (data: PredictionRequest, rawRequest: {
+        hospitals: Hospital[],
+        dates: string[],
+        temperatures: number[],
+        events: number[],
+    }) => {
         setIsLoading(true);
         setError(null);
         try {
@@ -40,7 +50,28 @@ export const usePrediction = () => {
                 return;
             }
 
-            setPrediction(result?.predictions)
+            // Rescaled for 450ml units
+            const rescaledPredictions = Object.entries(result.predictions).reduce((acc, [key, value]) => {
+                const rescaledValues = (value as number[]).map((v: number) => Math.round(v / 5));
+                acc[key] = rescaledValues;
+                return acc;
+            }, {})
+
+            setPrediction(rescaledPredictions)
+
+            try {
+                await savePrediction(convertPredictionsToDBFormat({
+                    predictions: rescaledPredictions,
+                    hospitals: rawRequest.hospitals,
+                    dates: rawRequest.dates,
+                    temperatures: rawRequest.temperatures || [],
+                    events: rawRequest.events || [],
+                    predictionDate: new Date().toISOString(),
+                })).unwrap();
+            } catch (saveError) {
+                console.error('Error saving prediction:', saveError);
+            }
+
         } catch (err) {
             console.error('Error fetching prediction:', err);
             setError("Failed to fetch prediction");

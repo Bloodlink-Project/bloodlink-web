@@ -4,6 +4,7 @@ import { Region } from "../region/region.schema";
 import { Hospital } from "../hospital/hospital.schema";
 import { BloodUnitStatus, ComponentType } from "../common/types";
 import { BloodUnitMovement } from "./blood-unit-movement.schema";
+import { BloodResponse } from "../blood-request/blood-request.schema";
 
 
 export const bloodUnitSchema = z.object({
@@ -46,4 +47,5 @@ export interface BloodUnit {
     component_type: ComponentType
     status: BloodUnitStatus
     movements: BloodUnitMovement[];
+    response: BloodResponse
 }

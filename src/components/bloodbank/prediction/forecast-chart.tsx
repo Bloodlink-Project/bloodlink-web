@@ -113,7 +113,7 @@ export default function ForecastChart({
     <Paper p="lg" withBorder>
       <Group justify="space-between" mb="md">
         <Text size="lg" fw={600}>
-          Total Blood Demand
+          Blood Demand
         </Text>
 
         <ForecastPopup

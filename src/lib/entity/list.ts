@@ -60,4 +60,13 @@ export const ENTITY_LIST: EntityStoreConfig[] = [
         entity: 'blood-unit-movements',
         baseUrl: `${constants.apiBaseUrl}`,
     },
+    {
+        entity: 'blood-demand-prediction',
+        baseUrl: `${constants.apiBaseUrl}`,
+    },
+    {
+        entity: 'blood-requests',
+        baseUrl: `${constants.apiBaseUrl}`,
+    },
+
 ]

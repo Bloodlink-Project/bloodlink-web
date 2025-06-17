@@ -55,11 +55,19 @@ export default function PredictionAndRecommendations() {
     });
 
     try {
-      await predict({
-        future_features: futureFeatures,
-        hospitals: data.hospitalNames,
-        blood_groups: ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'],
-      });
+      await predict(
+        {
+          future_features: futureFeatures,
+          hospitals: data.hospitalNames,
+          blood_groups: ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'],
+        },
+        {
+          hospitals: data.hospitals,
+          dates: dateRange.map((date) => date.toISOString()),
+          temperatures: temperature,
+          events: dateRange.map((date) => (isEthiopianHoliday(date) ? 1 : 0)),
+        }
+      );
       setHospitals(data.hospitals);
     } catch (err) {
       console.error('Error during prediction:', err);
@@ -70,7 +78,8 @@ export default function PredictionAndRecommendations() {
     if (hospitals && prediction) {
       return convertToHospitalFormat(
         prediction as PredictionResponse,
-        hospitals
+        hospitals,
+        new Date()
       );
     }
   }, [hospitals, prediction]);
