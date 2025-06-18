@@ -47,6 +47,16 @@ const menu = [
     permissions: ['read:patients', 'write:patients'] as PermissionString[],
   },
   {
+    label: 'Transfusions',
+    url: '/hospital/transfusions',
+    activeImage: '/DonorActive.png',
+    inactiveImage: '/DonorInactive.png',
+    permissions: [
+      'read:transfusions',
+      'write:transfusions',
+    ] as PermissionString[],
+  },
+  {
     label: 'Recommendations',
     url: '/hospital/recommendations',
     activeImage: '/RecommendationActive.png',

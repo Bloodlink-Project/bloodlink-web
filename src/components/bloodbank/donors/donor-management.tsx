@@ -90,14 +90,14 @@ export default function DonorManagement() {
                   : 'Never';
               },
             },
-            {
-              accessor: 'is_eligible',
-              title: 'Eligible',
-              sortable: true,
-              render: (value) => {
-                return value.is_eligible ? 'Yes' : 'No';
-              },
-            },
+            // {
+            //   accessor: 'is_eligible',
+            //   title: 'Eligible',
+            //   sortable: true,
+            //   render: (value) => {
+            //     return value.is_eligible ? 'Yes' : 'No';
+            //   },
+            // },
             {
               accessor: 'created_at',
               title: 'Created At',

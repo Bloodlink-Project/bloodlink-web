@@ -1,10 +1,10 @@
 'use client';
 
+import HospitalDashboard from '@/components/hospital/dashboard/dashboard';
 import { PendingApprovalBanner } from '@/components/hospital/dashboard/pending-approval';
 import { useAppSelector } from '@/lib/hooks';
 import { HospitalAccountStatus } from '@/lib/schemas/hospital/hospital.schema';
 import React from 'react';
-import Dashboard from '../../bloodbank/dashboard/page';
 
 export default function Hospital() {
   const user = useAppSelector((state) => state.auth.user);
@@ -17,5 +17,5 @@ export default function Hospital() {
     );
   }
 
-  return <Dashboard />;
+  return <HospitalDashboard />;
 }

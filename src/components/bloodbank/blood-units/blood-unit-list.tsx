@@ -13,7 +13,7 @@ import { OwningEntityType } from '@/lib/schemas/common/types';
 import Link from 'next/link';
 import { IconLink } from '@tabler/icons-react';
 
-export default function BloodUnitList() {
+export default function BloodUnitList({ inStock }: { inStock?: boolean }) {
   const user = useAppSelector((state) => state.auth.user);
   const [trigger, { data, isFetching, isLoading }] =
     useLazyBloodUnitListQuery();
@@ -49,17 +49,20 @@ export default function BloodUnitList() {
       total={data?.search_options?.total_count ?? data?.items?.length ?? 0}
       onRequestChange={onRequestChange}
       onDelete={onDelete}
-      data={data?.items ?? []}
+      data={
+        inStock
+          ? (data?.items ?? []).filter(
+              (item) =>
+                item.current_bloodbank_id === user?.region?.id &&
+                item.current_location_type === OwningEntityType.BLOODBANK
+            )
+          : data?.items ?? []
+      }
       config={{
         isFetching: isFetching || isLoading,
         showNewButton: false,
         baseUrl: 'bloodbank/inventory',
-        primaryColumn: [
-          { label: 'Component Type', value: 'component_type' },
-          { label: 'Component Type', value: 'blood_group' },
-          { label: 'Quantity', value: 'quantity' },
-          { label: 'Location', value: 'current_location_type' },
-        ],
+        primaryColumn: [{ label: 'Component Type', value: 'component_type' }],
         showActionColumn: true,
         columns: [
           {

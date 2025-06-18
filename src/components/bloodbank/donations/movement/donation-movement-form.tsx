@@ -108,7 +108,9 @@ export default function DonationMovementForm({
           'from_collection_center_id',
           getDonationLocationId(donation)
         );
+        form.setValue('from_type', OwningEntityType.COLLECTION_CENTER);
       } else {
+        form.setValue('from_type', OwningEntityType.BLOODBANK);
         form.setValue('from_bloodbank_id', getDonationLocationId(donation));
       }
     }

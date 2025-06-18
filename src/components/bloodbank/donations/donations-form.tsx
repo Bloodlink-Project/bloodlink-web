@@ -19,7 +19,10 @@ import {
 import { BloodGroup, OwningEntityType } from '@/lib/schemas/common/types';
 import { BloodBankStaff } from '@/lib/schemas/user/user.schema';
 import { DatePickerInput } from '@mantine/dates';
-import { useDonorListQuery } from '@/lib/api/donor/donor.api';
+import {
+  useDonorListQuery,
+  useUpdateDonorMutation,
+} from '@/lib/api/donor/donor.api';
 import { useDonationCentersListQuery } from '@/lib/api/donation-centers/donation-centers.api';
 
 export default function BloodDonationForm({ id }: { id: string }) {
@@ -61,6 +64,8 @@ export default function BloodDonationForm({ id }: { id: string }) {
     skip: id === '+' || !id || !user,
   });
 
+  const [updateDonor] = useUpdateDonorMutation();
+
   useEffect(() => {
     if (donation) {
       form.reset({
@@ -89,6 +94,16 @@ export default function BloodDonationForm({ id }: { id: string }) {
           message: 'Donation created successfully',
           color: 'green',
         });
+      }
+
+      try {
+        await updateDonor({
+          id: data.donor_id,
+          last_donation_date: new Date(data.collection_date).toISOString(),
+          blood_group: data.blood_group,
+        });
+      } catch (error) {
+        console.error('Failed to update donor:', error);
       }
 
       router.push('/bloodbank/donations');

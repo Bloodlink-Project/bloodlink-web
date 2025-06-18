@@ -69,16 +69,16 @@ export const getBloodComponentColor = (bloodComponent?: string) => {
   )
     return 'crimson';
   if (bloodComponent.includes('Plasma') || bloodComponent.includes('FFP'))
-    return 'amber';
+    return 'purple';
   if (bloodComponent.includes('Platelets')) return 'yellow';
   if (bloodComponent.includes('Cryoprecipitate')) return 'teal';
   if (
     bloodComponent.includes('Granulocytes') ||
     bloodComponent.includes('WBCs')
   )
-    return 'silver';
+    return 'blue';
 
-  return 'gray';
+  return 'black';
 };
 
 export const getBloodGroupColor = (bloodGroup?: string) => {
@@ -166,3 +166,81 @@ function calculateExpiryDate(type: ComponentType, collectionDate: Date): Date {
 
   return expiryDate;
 }
+
+export interface BloodComponentColors {
+  background: string;
+  foreground: string;
+  borderColor?: string;
+}
+
+export const getBloodComponentColorTheme = (
+  bloodComponent?: string
+): BloodComponentColors => {
+  if (!bloodComponent) {
+    return {
+      background: '#f8f9fa', // light gray
+      foreground: '#495057', // dark gray
+      borderColor: '#dee2e6',
+    };
+  }
+
+  if (bloodComponent.includes('Whole Blood')) {
+    return {
+      background: '#fee2e2', // light red background
+      foreground: '#991b1b', // dark red text
+      borderColor: '#fca5a5',
+    };
+  }
+
+  if (
+    bloodComponent.includes('Packed Red Cells') ||
+    bloodComponent.includes('RBCs')
+  ) {
+    return {
+      background: '#fecaca', // lighter red background
+      foreground: '#7f1d1d', // very dark red text
+      borderColor: '#f87171',
+    };
+  }
+
+  if (bloodComponent.includes('Plasma') || bloodComponent.includes('FFP')) {
+    return {
+      background: '#f3e8ff', // light purple background
+      foreground: '#581c87', // dark purple text
+      borderColor: '#c084fc',
+    };
+  }
+
+  if (bloodComponent.includes('Platelets')) {
+    return {
+      background: '#fef3c7', // light yellow background
+      foreground: '#92400e', // dark amber text
+      borderColor: '#fcd34d',
+    };
+  }
+
+  if (bloodComponent.includes('Cryoprecipitate')) {
+    return {
+      background: '#ccfbf1', // light teal background
+      foreground: '#134e4a', // dark teal text
+      borderColor: '#5eead4',
+    };
+  }
+
+  if (
+    bloodComponent.includes('Granulocytes') ||
+    bloodComponent.includes('WBCs')
+  ) {
+    return {
+      background: '#dbeafe', // light blue background
+      foreground: '#1e3a8a', // dark blue text
+      borderColor: '#60a5fa',
+    };
+  }
+
+  return {
+    background: '#f1f5f9', // light slate background
+    foreground: '#0f172a', // very dark slate text
+    borderColor: '#cbd5e1',
+  };
+};

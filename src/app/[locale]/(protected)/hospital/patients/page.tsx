@@ -62,6 +62,8 @@ export default function PatientsManagement() {
           isFetching: isFetching || isLoading,
           baseUrl: `hospital/patients`,
           detailUrl: `hospital/patients/detail`,
+          showNewButton: false,
+          showEdit: false,
           primaryColumn: [
             { label: 'Name', value: 'first_name' },
             { label: 'Last Name', value: 'last_name' },

@@ -13,14 +13,13 @@ import {
   //   UnstyledButton,
   //   Stack,
   //   Pagination,
-  Indicator,
   Menu,
   Box,
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { ReactNode } from 'react';
 import classes from './navbar.module.css';
-import { IconSearch, IconBell } from '@tabler/icons-react';
+import { IconSearch } from '@tabler/icons-react';
 import { LanguagePicker } from './language-picker/language-picker';
 import DashboardButton from './dashboard-button';
 import ContactDeveloper from './contact-developer';
@@ -129,21 +128,6 @@ export function Shell({
 
             <Group>
               <Menu shadow="md" width={200}>
-                <Menu.Target>
-                  <Indicator
-                    label={<Text fz="xs">{10}</Text>}
-                    processing={true}
-                  >
-                    <Avatar
-                      color="black"
-                      variant="default"
-                      className="cursor-pointer hover:bg-primary-400"
-                    >
-                      <IconBell stroke="md" />
-                    </Avatar>
-                  </Indicator>
-                </Menu.Target>
-
                 <Menu.Dropdown>
                   <Menu.Label>Notifications</Menu.Label>
                   {/* {notifications &&
