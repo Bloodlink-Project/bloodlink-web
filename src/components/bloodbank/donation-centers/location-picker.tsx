@@ -30,7 +30,7 @@ const Marker = dynamic(
 interface LocationPickerProps {
   latitude?: number | null;
   longitude?: number | null;
-  points?: Array<{ latitude: number; longitude: number; description: string }>;
+  points?: Array<{ latitude: number; longitude: number; description?: string }>;
   view?: boolean;
   onLocationSelect?: (lat: number, lng: number) => void;
 }
@@ -55,15 +55,6 @@ const LocationPicker = ({
   if (!mounted) {
     return <></>;
   }
-
-  // const [mounted, setMounted] = useState(false);
-  // useEffect(() => {
-  //   setMounted(true);
-  // }, []);
-
-  // if (!mounted) {
-  //   return <></>;
-  // }
 
   const MapEvents = () => {
     useMapEvents({

@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faTimes } from "@fortawesome/free-solid-svg-icons";
@@ -12,15 +12,43 @@ import { Link } from "@/i18n/navigations";
 import NextLink from "next/link";
 import { AccountType } from "@/lib/schemas/common/types";
 import LocationPicker from "@/components/bloodbank/donation-centers/location-picker";
+import { useLazyDonationCentersListQuery } from "@/lib/api/donation-centers/donation-centers.api";
 
 const Home = () => {
   const [showMenu, setShowMenu] = useState(false);
+  // const [points, setPoints] = useState<Array<{ latitude: number; longitude: number; description: string }>>([]);
+  const [points, setPoints] = useState<
+    { latitude: number; longitude: number; description?: string }[]
+  >([]);
   const handleClick = () => {
     setShowMenu(!showMenu);
   };
 
   const user = useAppSelector((state) => state.auth.user);
   const accountType = useAppSelector((state) => state.auth.accountType);
+
+  const [trigger, { data, isFetching, isLoading }] =
+    useLazyDonationCentersListQuery();
+
+  useEffect(() => {
+    trigger({ page: 1, limit: 100 })
+      .unwrap()
+      .then((response) => {
+        if (response?.items) {
+          const mappedPoints = response.items.map(
+            ({ latitude, longitude, name }) => ({
+              latitude,
+              longitude,
+              description: name || "Donation Center",
+            })
+          );
+          setPoints(mappedPoints);
+        }
+      })
+      .catch((error) => {
+        console.error("Failed to fetch donation centers:", error);
+      });
+  }, [trigger]);
 
   return (
     <div>
@@ -106,14 +134,14 @@ const Home = () => {
           <Link
             href={
               accountType === AccountType.DONOR
-                ? '/'
+                ? "/"
                 : accountType === AccountType.BLOODBANK
-                ? '/bloodbank/dashboard'
-                : '/hospital/dashboard'
+                ? "/bloodbank/dashboard"
+                : "/hospital/dashboard"
             }
           >
             <button className="bg-white py-2 px-5 rounded-xl mt-10 ml-10 shadow-md">
-              {accountType === AccountType.DONOR ? 'Donate' : 'Dashboard'}
+              {accountType === AccountType.DONOR ? "Donate" : "Dashboard"}
             </button>
           </Link>
           <div className="flex items-center gap-2 py-2">
@@ -198,12 +226,7 @@ const Home = () => {
         />
       </div>
 
-      <LocationPicker
-        points={[
-          { latitude: 8.03, longitude: 38.74, description: "Center 1" },
-          { latitude: 10.05, longitude: 38.76, description: "Center 2" },
-        ]}
-      />
+      <LocationPicker points={points} />
 
       <div className="bg-[#791818] w-full md:w-1/2 text-white p-10 my-44 relative">
         <h1 className="font-bold text-4xl">Download the app</h1>
