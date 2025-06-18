@@ -11,12 +11,11 @@ import CircleCard from '@/components/home/circle-card';
 import { Link } from '@/i18n/navigations';
 import NextLink from 'next/link';
 import { AccountType } from '@/lib/schemas/common/types';
-import LocationPicker from '@/components/bloodbank/donation-centers/location-picker';
 import { useLazyDonationCentersListQuery } from '@/lib/api/donation-centers/donation-centers.api';
+import LocationPicker from '@/components/bloodbank/donation-centers/location-picker';
 
 const Home = () => {
   const [showMenu, setShowMenu] = useState(false);
-  // const [points, setPoints] = useState<Array<{ latitude: number; longitude: number; description: string }>>([]);
   const [points, setPoints] = useState<
     { latitude: number; longitude: number; description?: string }[]
   >([]);
@@ -225,44 +224,48 @@ const Home = () => {
         />
       </div>
 
-      <LocationPicker points={points} />
+      <div className="flex flex-col md:flex-row  overflow-hidden bg-[#f2efe9] ">
+        <div className="bg-[#791818] w-full md:w-1/2 text-white p-10  relative">
+          <h1 className="font-bold text-4xl">Download the app</h1>
+          <div className="flex items-center gap-14 mb-80">
+            <div className="flex items-center gap-3 mt-10">
+              <Image
+                src="/appstore.png"
+                alt="this is an icon"
+                width={70}
+                height={70}
+              />
+              <div>
+                <p>DOWNLOAD ON THE</p>
+                <h1 className="font-bold text-2xl">App Store</h1>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 mt-10">
+              <Image
+                src="/playStore.png"
+                alt="this is an icon"
+                width={70}
+                height={70}
+              />
+              <div>
+                <p>GET IT ON</p>
+                <h1 className="font-bold text-2xl">Google Play</h1>
+              </div>
+            </div>
+          </div>
 
-      <div className="bg-[#791818] w-full md:w-1/2 text-white p-10 my-44 relative">
-        <h1 className="font-bold text-4xl">Download the app</h1>
-        <div className="flex items-center gap-14 mb-80">
-          <div className="flex items-center gap-3 mt-10">
-            <Image
-              src="/appstore.png"
-              alt="this is an icon"
-              width={70}
-              height={70}
-            />
-            <div>
-              <p>DOWNLOAD ON THE</p>
-              <h1 className="font-bold text-2xl">App Store</h1>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 mt-10">
-            <Image
-              src="/playStore.png"
-              alt="this is an icon"
-              width={70}
-              height={70}
-            />
-            <div>
-              <p>GET IT ON</p>
-              <h1 className="font-bold text-2xl">Google Play</h1>
-            </div>
-          </div>
+          <Image
+            src="/Device 13PM.png"
+            alt="Picture of a phone"
+            width={400}
+            height={400}
+            className="bottom-0 left-0 absolute"
+          />
         </div>
 
-        <Image
-          src="/Device 13PM.png"
-          alt="Picture of a phone"
-          width={400}
-          height={400}
-          className="bottom-0 left-0 absolute"
-        />
+        <div className="w-full md:w-1/2 flex items-center justify-center overflow-hidden">
+          <LocationPicker points={points} />
+        </div>
       </div>
       <Footer />
     </div>

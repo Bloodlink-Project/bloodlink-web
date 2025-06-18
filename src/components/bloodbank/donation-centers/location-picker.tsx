@@ -1,11 +1,10 @@
 'use client';
 
-import { useMapEvents, useMap, Tooltip,
-} from "react-leaflet";
-import dynamic from "next/dynamic";
-import "leaflet/dist/leaflet.css";
-import { Icon } from "leaflet";
-import { useEffect, useState } from "react";
+import { useMapEvents, useMap, Tooltip } from 'react-leaflet';
+import dynamic from 'next/dynamic';
+import 'leaflet/dist/leaflet.css';
+import { Icon } from 'leaflet';
+import { useEffect, useState } from 'react';
 import { Loader } from '@mantine/core';
 
 const MapContainer = dynamic(
@@ -35,7 +34,7 @@ interface LocationPickerProps {
   onLocationSelect?: (lat: number, lng: number) => void;
 }
 
-const MapSearch = dynamic(() => import("./search-control"), { ssr: false });
+const MapSearch = dynamic(() => import('./search-control'), { ssr: false });
 
 const LocationPicker = ({
   latitude,
@@ -75,7 +74,7 @@ const LocationPicker = ({
           map.flyTo([latitude, longitude], map.getZoom());
         }
       }
-    }, [map, latitude, longitude]);
+    }, [map]);
 
     return null;
   };
@@ -84,7 +83,7 @@ const LocationPicker = ({
     <MapContainer
       center={[9.03, 38.74]}
       zoom={7}
-      style={{ height: "400px", width: "100%", zIndex: 0, margin: "0.8rem" }}
+      style={{ height: '400px', width: '100%', zIndex: 0, margin: '0.8rem' }}
     >
       <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
       {points
@@ -94,7 +93,7 @@ const LocationPicker = ({
               position={[point.latitude, point.longitude]}
               icon={
                 new Icon({
-                  iconUrl: "/markerIcon.png",
+                  iconUrl: '/markerIcon.png',
                   iconSize: [25, 31],
                   iconAnchor: [12, 41],
                 })
@@ -108,7 +107,7 @@ const LocationPicker = ({
               position={position}
               icon={
                 new Icon({
-                  iconUrl: "/markerIcon.png",
+                  iconUrl: '/markerIcon.png',
                   iconSize: [25, 31],
                   iconAnchor: [12, 41],
                 })
