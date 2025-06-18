@@ -1,18 +1,18 @@
-"use client";
-import Image from "next/image";
-import { useState, useEffect } from "react";
-import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBars, faTimes } from "@fortawesome/free-solid-svg-icons";
-import { useAppSelector } from "@/lib/hooks";
-import Footer from "@/components/common/footer";
-import CTACard from "@/components/home/cta-card";
-import CircleCard from "@/components/home/circle-card";
-import { Link } from "@/i18n/navigations";
-import NextLink from "next/link";
-import { AccountType } from "@/lib/schemas/common/types";
-import LocationPicker from "@/components/bloodbank/donation-centers/location-picker";
-import { useLazyDonationCentersListQuery } from "@/lib/api/donation-centers/donation-centers.api";
+'use client';
+import Image from 'next/image';
+import { useState, useEffect } from 'react';
+import React from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBars, faTimes } from '@fortawesome/free-solid-svg-icons';
+import { useAppSelector } from '@/lib/hooks';
+import Footer from '@/components/common/footer';
+import CTACard from '@/components/home/cta-card';
+import CircleCard from '@/components/home/circle-card';
+import { Link } from '@/i18n/navigations';
+import NextLink from 'next/link';
+import { AccountType } from '@/lib/schemas/common/types';
+import LocationPicker from '@/components/bloodbank/donation-centers/location-picker';
+import { useLazyDonationCentersListQuery } from '@/lib/api/donation-centers/donation-centers.api';
 
 const Home = () => {
   const [showMenu, setShowMenu] = useState(false);
@@ -27,8 +27,7 @@ const Home = () => {
   const user = useAppSelector((state) => state.auth.user);
   const accountType = useAppSelector((state) => state.auth.accountType);
 
-  const [trigger, { data, isFetching, isLoading }] =
-    useLazyDonationCentersListQuery();
+  const [trigger] = useLazyDonationCentersListQuery();
 
   useEffect(() => {
     trigger({ page: 1, limit: 100 })
@@ -39,14 +38,14 @@ const Home = () => {
             ({ latitude, longitude, name }) => ({
               latitude,
               longitude,
-              description: name || "Donation Center",
+              description: name || 'Donation Center',
             })
           );
           setPoints(mappedPoints);
         }
       })
       .catch((error) => {
-        console.error("Failed to fetch donation centers:", error);
+        console.error('Failed to fetch donation centers:', error);
       });
   }, [trigger]);
 
@@ -62,10 +61,10 @@ const Home = () => {
           <div className=" hidden md:block">
             <ul className="flex justify-between items-center gap-10">
               <li className="bg-white px-4 py-1 rounded-2xl">
-                <Link href={"/"}>Home</Link>
+                <Link href={'/'}>Home</Link>
               </li>
               <li>
-                <Link href={"/about"}>About</Link>
+                <Link href={'/about'}>About</Link>
               </li>
             </ul>
           </div>
@@ -101,8 +100,8 @@ const Home = () => {
         <ul
           className={
             showMenu
-              ? "absolute top-0 left-0 w-full h-screen bg-[#cfdbed] bg-opacity-95 backdrop-blur flex flex-col justify-center items-center"
-              : "hidden"
+              ? 'absolute top-0 left-0 w-full h-screen bg-[#cfdbed] bg-opacity-95 backdrop-blur flex flex-col justify-center items-center'
+              : 'hidden'
           }
         >
           <li className="py-6 text-4xl">Home</li>
@@ -134,14 +133,14 @@ const Home = () => {
           <Link
             href={
               accountType === AccountType.DONOR
-                ? "/"
+                ? '/'
                 : accountType === AccountType.BLOODBANK
-                ? "/bloodbank/dashboard"
-                : "/hospital/dashboard"
+                ? '/bloodbank/dashboard'
+                : '/hospital/dashboard'
             }
           >
             <button className="bg-white py-2 px-5 rounded-xl mt-10 ml-10 shadow-md">
-              {accountType === AccountType.DONOR ? "Donate" : "Dashboard"}
+              {accountType === AccountType.DONOR ? 'Donate' : 'Dashboard'}
             </button>
           </Link>
           <div className="flex items-center gap-2 py-2">
