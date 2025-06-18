@@ -1,9 +1,9 @@
-import { Metadata } from "next";
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions | BloodLink",
+  title: 'Frequently Asked Questions | BloodLink',
   description:
-    "Find answers to common questions about BloodLink, blood donation, and our services.",
+    'Find answers to common questions about BloodLink, blood donation, and our services.',
 };
 
 export default function FAQPage() {
@@ -114,9 +114,9 @@ export default function FAQPage() {
           <section className="bg-white rounded-lg shadow-md p-6">
             <h2 className="text-2xl font-semibold mb-4">Need More Help?</h2>
             <p className="text-gray-700">
-              If you couldn't find the answer to your question, please contact
-              our support team through the contact form or email us directly.
-              We're here to help!
+              If you couldn&apos;t find the answer to your question, please
+              contact our support team through the contact form or email us
+              directly. We&apos;re here to help!
             </p>
           </section>
         </div>

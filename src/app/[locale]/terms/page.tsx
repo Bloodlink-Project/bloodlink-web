@@ -1,9 +1,9 @@
-import { Metadata } from "next";
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | BloodLink",
+  title: 'Terms & Conditions | BloodLink',
   description:
-    "Read our terms and conditions to understand the rules and guidelines for using BloodLink.",
+    'Read our terms and conditions to understand the rules and guidelines for using BloodLink.',
 };
 
 export default function TermsPage() {
@@ -85,7 +85,7 @@ export default function TermsPage() {
               </li>
               <li>Do not engage in any fraudulent or misleading activities</li>
               <li>Respect the privacy and dignity of other users</li>
-              <li>Do not misuse or abuse the platform's features</li>
+              <li>Do not misuse or abuse the platform&apos;s features</li>
             </ul>
           </section>
 

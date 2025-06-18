@@ -1,9 +1,9 @@
-import { Metadata } from "next";
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "About Us | BloodLink",
+  title: 'About Us | BloodLink',
   description:
-    "Learn more about BloodLink and our mission to connect blood donors with those in need.",
+    'Learn more about BloodLink and our mission to connect blood donors with those in need.',
 };
 
 export default function AboutPage() {
@@ -31,10 +31,11 @@ export default function AboutPage() {
               At BloodLink, we connect people who want to help with those who
               need it most. Our platform simplifies the process of finding and
               donating blood by seamlessly linking donors, hospitals, and blood
-              banks. Whether it's a scheduled donation or an emergency request,
-              BloodLink ensures the means of life-saving blood to be available
-              when and where it's needed. Through technology, we make blood
-              donation faster, more efficient, and more accessible for everyone.
+              banks. Whether it&apos;s a scheduled donation or an emergency
+              request, BloodLink ensures the means of life-saving blood to be
+              available when and where it&apos;s needed. Through technology, we
+              make blood donation faster, more efficient, and more accessible
+              for everyone.
             </p>
           </section>
 

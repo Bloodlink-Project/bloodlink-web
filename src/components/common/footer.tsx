@@ -1,11 +1,5 @@
-import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faEnvelope,
-  faLocationDot,
-  faPhone,
-} from "@fortawesome/free-solid-svg-icons";
-import NextLink from "next/link";
+import React from 'react';
+import NextLink from 'next/link';
 
 const Footer = () => {
   return (
@@ -18,18 +12,18 @@ const Footer = () => {
             blood donors and hospitals, ensuring life-saving blood reaches those
             in need swiftly and efficiently. By connecting donors to nearby
             donation centers and hospitals to eligible donors, BloodLink
-            streamlines the process of blood donation and distribution.{" "}
+            streamlines the process of blood donation and distribution.{' '}
           </p>
         </div>
         <div className="flex flex-col gap-5">
           <h1 className="font-bold">Pages</h1>
-          <NextLink href={"/about"} className="z-10" prefetch={false}>
+          <NextLink href={'/about'} className="z-10" prefetch={false}>
             <div className=" z-20">
               <p className="text-[#04254F] text-opacity-65">About</p>
             </div>
           </NextLink>
 
-          <NextLink href={"/terms"} className="z-10" prefetch={false}>
+          <NextLink href={'/terms'} className="z-10" prefetch={false}>
             <div className=" z-20">
               <p className="text-[#04254F] text-opacity-65">
                 Terms and condition
@@ -37,7 +31,7 @@ const Footer = () => {
             </div>
           </NextLink>
 
-          <NextLink href={"/faq"} className="z-10" prefetch={false}>
+          <NextLink href={'/faq'} className="z-10" prefetch={false}>
             <div className=" z-20">
               <p className="text-[#04254F] text-opacity-65">FAQ</p>
             </div>

@@ -1,26 +1,38 @@
-"use client";
-import Image from "next/image";
-import { useState } from "react";
-import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBars, faTimes } from "@fortawesome/free-solid-svg-icons";
-import { useAppSelector } from "@/lib/hooks";
-import Footer from "@/components/common/footer";
-import CTACard from "@/components/home/cta-card";
-import CircleCard from "@/components/home/circle-card";
-import { Link } from "@/i18n/navigations";
-import NextLink from "next/link";
-import { AccountType } from "@/lib/schemas/common/types";
+'use client';
+import Image from 'next/image';
+import { useEffect, useState } from 'react';
+import React from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBars, faTimes } from '@fortawesome/free-solid-svg-icons';
+import { useAppDispatch, useAppSelector } from '@/lib/hooks';
+import Footer from '@/components/common/footer';
+import CTACard from '@/components/home/cta-card';
+import CircleCard from '@/components/home/circle-card';
+import { Link } from '@/i18n/navigations';
+import NextLink from 'next/link';
+import { AccountType } from '@/lib/schemas/common/types';
+import { useSearchParams } from 'next/navigation';
+import { setAccountType, setToken, setUser } from '@/lib/state/auth/slice';
 
-const HomePage = ({ accessToken }: { accessToken?: string }) => {
+const HomePage = ({ isLoggedIn }: { isLoggedIn?: boolean }) => {
   const [showMenu, setShowMenu] = useState(false);
-  const isLoggedIn = !!accessToken;
   const handleClick = () => {
     setShowMenu(!showMenu);
   };
 
   const user = useAppSelector((state) => state.auth.user);
   const accountType = useAppSelector((state) => state.auth.accountType);
+
+  const params = useSearchParams();
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    if (params.get('loggedOut') === 'true') {
+      dispatch(setUser(null));
+      dispatch(setToken(null));
+      dispatch(setAccountType(null));
+    }
+  }, [params, dispatch]);
 
   return (
     <div>
@@ -34,10 +46,10 @@ const HomePage = ({ accessToken }: { accessToken?: string }) => {
           <div className=" hidden md:block">
             <ul className="flex justify-between items-center gap-10">
               <li className="bg-white px-4 py-1 rounded-2xl">
-                <Link href={"/"}>Home</Link>
+                <Link href={'/'}>Home</Link>
               </li>
               <li>
-                <Link href={"/about"}>About</Link>
+                <Link href={'/about'}>About</Link>
               </li>
             </ul>
           </div>
@@ -73,8 +85,8 @@ const HomePage = ({ accessToken }: { accessToken?: string }) => {
         <ul
           className={
             showMenu
-              ? "absolute top-0 left-0 w-full h-screen bg-[#cfdbed] bg-opacity-95 backdrop-blur flex flex-col justify-center items-center"
-              : "hidden"
+              ? 'absolute top-0 left-0 w-full h-screen bg-[#cfdbed] bg-opacity-95 backdrop-blur flex flex-col justify-center items-center'
+              : 'hidden'
           }
         >
           <li className="py-6 text-4xl">Home</li>
@@ -106,20 +118,20 @@ const HomePage = ({ accessToken }: { accessToken?: string }) => {
           <Link
             href={
               !isLoggedIn
-                ? "/auth/signup"
+                ? '/auth/signup'
                 : accountType === AccountType.DONOR
-                ? "/"
+                ? '/'
                 : accountType === AccountType.BLOODBANK
-                ? "/bloodbank/dashboard"
-                : "/hospital/dashboard"
+                ? '/bloodbank/dashboard'
+                : '/hospital/dashboard'
             }
           >
             <button className="bg-white py-2 px-5 rounded-xl mt-10 ml-10 shadow-md">
               {accountType === AccountType.DONOR
-                ? "Donate"
+                ? 'Donate'
                 : isLoggedIn
-                ? "Dashboard"
-                : "Get Started"}
+                ? 'Dashboard'
+                : 'Get Started'}
             </button>
           </Link>
           <div className="flex items-center gap-2 py-2">
