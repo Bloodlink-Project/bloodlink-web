@@ -18,12 +18,12 @@ const LineGraph = dynamic(() => import('@/components/dashboard/line-chart'), {
 const PieGraph = dynamic(() => import('@/components/dashboard/pie-chart'), {
   ssr: false,
 });
-const RecentCampaigns = dynamic(
-  () => import('@/components/dashboard/rec-camp'),
-  {
-    ssr: false,
-  }
-);
+// const RecentCampaigns = dynamic(
+//   () => import('@/components/dashboard/rec-camp'),
+//   {
+//     ssr: false,
+//   }
+// );
 
 const Dashboard = () => {
   return (
@@ -191,10 +191,6 @@ const Dashboard = () => {
               <PieGraph />
             </div>
           </div>
-        </div>
-        <div className="flex items-center justify-center gap-4 mx-2 mt-10">
-          <RecentCampaigns title="Recent Campaigns" />
-          <RecentCampaigns title="Upcoming Campaigns" />
         </div>
       </div>
     </div>

@@ -18,12 +18,12 @@ import {
   IconChevronDown,
   IconChevronUp,
   IconList,
-  IconTable,
+  // IconTable,
 } from '@tabler/icons-react';
 import { useState } from 'react';
 
 export default function Inventory() {
-  const [activeTab, setActiveTab] = useState<string | null>('summary');
+  const [activeTab, setActiveTab] = useState<string | null>('details');
   const [selectedBloodType, setSelectedBloodType] = useState<string | null>(
     null
   );
@@ -46,9 +46,9 @@ export default function Inventory() {
 
       <Tabs value={activeTab} onChange={setActiveTab}>
         <Tabs.List mb="lg">
-          <Tabs.Tab value="summary" leftSection={<IconTable size={16} />}>
+          {/* <Tabs.Tab value="summary" leftSection={<IconTable size={16} />}>
             Inventory Summary
-          </Tabs.Tab>
+          </Tabs.Tab> */}
           <Tabs.Tab
             value="details"
             leftSection={<IconList size={16} />}

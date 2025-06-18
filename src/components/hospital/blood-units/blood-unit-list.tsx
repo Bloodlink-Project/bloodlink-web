@@ -22,8 +22,6 @@ export default function HospitalBloodUnitList() {
       if (user) {
         await trigger({
           ...collectionQuery,
-          current_location_type__eq: OwningEntityType.HOSPITAL,
-          current_hospital_id__eq: user?.hospital?.id,
         });
       }
     },
@@ -60,12 +58,10 @@ export default function HospitalBloodUnitList() {
         isFetching: isFetching || isLoading,
         showNewButton: false,
         baseUrl: 'hospital/inventory',
-        primaryColumn: [
-          { label: 'Component Type', value: 'component_type' },
-          { label: 'Quantity', value: 'quantity' },
-          { label: 'Location', value: 'current_location_type' },
-        ],
+        primaryColumn: [{ label: 'Component Type', value: 'component_type' }],
         showActionColumn: true,
+        showEdit: false,
+        showDelete: false,
         columns: [
           {
             accessor: 'component_type',
@@ -86,6 +82,11 @@ export default function HospitalBloodUnitList() {
           {
             accessor: 'quantity',
             title: 'Quantity (ml)',
+            sortable: true,
+          },
+          {
+            accessor: 'status',
+            title: 'Status',
             sortable: true,
           },
           {

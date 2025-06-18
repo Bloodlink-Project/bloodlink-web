@@ -2,8 +2,7 @@
 
 import BloodUnitList from '@/components/bloodbank/blood-units/blood-unit-list';
 import DetailHeader from '@/components/common/detail-header';
-import { CustomTable } from '@/components/data-tables/tableWithOutSearch';
-import { columns, mockInventory } from '@/mock/inventory';
+
 import {
   Stack,
   Tabs,
@@ -23,7 +22,7 @@ import {
 import { useState } from 'react';
 
 export default function Inventory() {
-  const [activeTab, setActiveTab] = useState<string | null>('summary');
+  const [activeTab, setActiveTab] = useState<string | null>('in_stock');
   const [selectedBloodType, setSelectedBloodType] = useState<string | null>(
     null
   );
@@ -46,11 +45,11 @@ export default function Inventory() {
 
       <Tabs value={activeTab} onChange={setActiveTab}>
         <Tabs.List mb="lg">
-          <Tabs.Tab value="summary" leftSection={<IconTable size={16} />}>
-            Inventory Summary
+          <Tabs.Tab value="all" leftSection={<IconTable size={16} />}>
+            All
           </Tabs.Tab>
           <Tabs.Tab
-            value="details"
+            value="in_stock"
             leftSection={<IconList size={16} />}
             rightSection={
               selectedBloodType ? (
@@ -60,17 +59,17 @@ export default function Inventory() {
               ) : null
             }
           >
-            Blood Units
+            In Stock
           </Tabs.Tab>
         </Tabs.List>
 
-        <Tabs.Panel value="summary" pt="md">
+        <Tabs.Panel value="all" pt="md">
           <Stack gap="md">
-            <CustomTable data={mockInventory} columns={columns} />
+            <BloodUnitList />
           </Stack>
         </Tabs.Panel>
 
-        <Tabs.Panel value="details" pt="md">
+        <Tabs.Panel value="in_stock" pt="md">
           <Stack gap="md">
             <Group justify="space-between">
               {selectedBloodType && (
@@ -87,10 +86,7 @@ export default function Inventory() {
               )}
             </Group>
 
-            <BloodUnitList
-            // bloodTypeFilter={selectedBloodType}
-            // expandedView={expandedView}
-            />
+            <BloodUnitList inStock={true} />
           </Stack>
         </Tabs.Panel>
       </Tabs>

@@ -42,6 +42,7 @@ export const resources = [
     "bloodbank_users",
     "patients",
     "tracking",
+    "transfusions"
 ] as const
 
 export const actions = [
