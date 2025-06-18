@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useAppSelector } from '@/lib/hooks';
 import { useRouter } from '@/i18n/navigations';
 import { notifications } from '@mantine/notifications';
-import { BloodGroup } from '@/lib/schemas/common/types';
+import { BloodGroup, GenderTypes } from '@/lib/schemas/common/types';
 import {
   useDonorReadQuery,
   useCreateDonorMutation,
@@ -20,6 +20,7 @@ const donorSchema = z.object({
   last_name: z.string().min(1, { message: 'Last name is required' }),
   email: z.string().email({ message: 'Invalid email address' }),
   phone_number: z.string().optional().nullable(),
+  gender: z.string().optional().nullable(),
   blood_group: z.nativeEnum(BloodGroup).optional().nullable(),
   is_eligible: z.boolean().optional().nullable(),
 });
@@ -54,6 +55,7 @@ export default function DonorFormComponent({ mode, id }: FormProps) {
       first_name: '',
       last_name: '',
       email: '',
+      gender: '',
       phone_number: '',
       blood_group: undefined,
       is_eligible: true,
@@ -186,6 +188,24 @@ export default function DonorFormComponent({ mode, id }: FormProps) {
               </Flex>
 
               <Flex className="w-3/4 gap-4">
+                <Controller
+                  name="gender"
+                  control={control}
+                  render={({ field: { name, value, onChange } }) => (
+                    <Select
+                      name={name}
+                      placeholder="Gender"
+                      label="Gender"
+                      value={value}
+                      className="w-1/2"
+                      withAsterisk
+                      onChange={onChange}
+                      data={GenderTypes}
+                      error={errors?.gender?.message}
+                    />
+                  )}
+                />
+
                 <Controller
                   name="blood_group"
                   control={control}
