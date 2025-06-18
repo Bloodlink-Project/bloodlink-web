@@ -1,10 +1,11 @@
 'use client';
 
-import { useMapEvents, useMap } from 'react-leaflet';
-import dynamic from 'next/dynamic';
-import 'leaflet/dist/leaflet.css';
-import { Icon } from 'leaflet';
-import { useEffect, useState } from 'react';
+import { useMapEvents, useMap, Tooltip,
+} from "react-leaflet";
+import dynamic from "next/dynamic";
+import "leaflet/dist/leaflet.css";
+import { Icon } from "leaflet";
+import { useEffect, useState } from "react";
 import { Loader } from '@mantine/core';
 
 const MapContainer = dynamic(
@@ -27,20 +28,24 @@ const Marker = dynamic(
 );
 
 interface LocationPickerProps {
-  latitude: number | null;
-  longitude: number | null;
-  onLocationSelect: (lat: number, lng: number) => void;
+  latitude?: number | null;
+  longitude?: number | null;
+  points?: Array<{ latitude: number; longitude: number; description?: string }>;
+  view?: boolean;
+  onLocationSelect?: (lat: number, lng: number) => void;
 }
 
-const MapSearch = dynamic(() => import('./search-control'), { ssr: false });
+const MapSearch = dynamic(() => import("./search-control"), { ssr: false });
 
 const LocationPicker = ({
   latitude,
   longitude,
+  points,
+  view = true,
   onLocationSelect,
 }: LocationPickerProps) => {
   const position: [number, number] | null =
-    latitude !== null && longitude !== null ? [latitude, longitude] : null;
+    latitude != null && longitude != null ? [latitude, longitude] : null;
 
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
@@ -55,7 +60,7 @@ const LocationPicker = ({
     useMapEvents({
       click(e) {
         const { lat, lng } = e.latlng;
-        onLocationSelect(lat, lng);
+        onLocationSelect?.(lat, lng);
       },
     });
     return null;
@@ -66,9 +71,11 @@ const LocationPicker = ({
 
     useEffect(() => {
       if (latitude !== null && longitude !== null) {
-        map.flyTo([latitude, longitude], map.getZoom());
+        if (latitude !== undefined && longitude !== undefined) {
+          map.flyTo([latitude, longitude], map.getZoom());
+        }
       }
-    }, [map]);
+    }, [map, latitude, longitude]);
 
     return null;
   };
@@ -77,27 +84,40 @@ const LocationPicker = ({
     <MapContainer
       center={[9.03, 38.74]}
       zoom={7}
-      style={{ height: '400px', width: '100%', zIndex: 0 }}
+      style={{ height: "400px", width: "100%", zIndex: 0, margin: "0.8rem" }}
     >
-      <TileLayer
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        // attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      />
-      {position && (
-        <Marker
-          position={position}
-          icon={
-            new Icon({
-              iconUrl: '/markerIcon.png',
-              iconSize: [25, 31],
-              iconAnchor: [12, 41],
-            })
-          }
-        />
-      )}
-      <MapEvents />
+      <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+      {points
+        ? points.map((point, index) => (
+            <Marker
+              key={index}
+              position={[point.latitude, point.longitude]}
+              icon={
+                new Icon({
+                  iconUrl: "/markerIcon.png",
+                  iconSize: [25, 31],
+                  iconAnchor: [12, 41],
+                })
+              }
+            >
+              <Tooltip>{point.description}</Tooltip>
+            </Marker>
+          ))
+        : position && (
+            <Marker
+              position={position}
+              icon={
+                new Icon({
+                  iconUrl: "/markerIcon.png",
+                  iconSize: [25, 31],
+                  iconAnchor: [12, 41],
+                })
+              }
+            />
+          )}
+      {!points && <MapEvents />}
       <MapUpdater />
-      <MapSearch onLocationSelect={onLocationSelect} />
+      {!points && view && <MapSearch onLocationSelect={onLocationSelect} />}
     </MapContainer>
   );
 };
