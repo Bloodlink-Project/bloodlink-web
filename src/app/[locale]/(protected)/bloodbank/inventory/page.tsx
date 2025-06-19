@@ -22,7 +22,7 @@ import {
 import { useState } from 'react';
 
 export default function Inventory() {
-  const [activeTab, setActiveTab] = useState<string | null>('in_stock');
+  const [activeTab, setActiveTab] = useState<string | null>('all');
   const [selectedBloodType, setSelectedBloodType] = useState<string | null>(
     null
   );
